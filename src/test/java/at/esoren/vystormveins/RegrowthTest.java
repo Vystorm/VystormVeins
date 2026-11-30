@@ -97,6 +97,18 @@ class RegrowthTest {
         verify(player,times(3)).playSound(any(Location.class),eq("minecraft:block.note_block.bass"),eq(.8f),eq(.6f));
         verify(player,times(1)).sendMessage(contains("80%"));
     }
+    @Test void deniedRegrowthLeavesMinedCellAvailableForALaterInterval() throws Exception {
+        mine(0);
+        Location at = new Location(world, 0, 0, 0);
+        when(blocks.get(0).getLocation()).thenReturn(at);
+        when(plugin.regrowthDenied(at)).thenReturn(true, false);
+        grow();
+        assertEquals(Material.AIR, materials.get(0).get());
+        verify(plugins, never()).callEvent(any(BlockSpreadEvent.class));
+        grow();
+        assertEquals(Material.IRON_ORE, materials.get(0).get());
+    }
+
     @Test void unloadedChunksAreNeverReadOrLoaded() throws Exception {
         mine(0); when(world.isChunkLoaded(anyInt(),anyInt())).thenReturn(false);
         grow(); verify(world,never()).getBlockAt(anyInt(),anyInt(),anyInt());

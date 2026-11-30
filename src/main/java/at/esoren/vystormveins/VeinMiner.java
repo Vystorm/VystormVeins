@@ -53,7 +53,7 @@ final class VeinMiner implements Listener {
         String family = Prospecting.family(origin.getType().getKey().toString(), extra);
         if (family == null || options.excluded().contains(family)) return;
         ItemStack tool = player.getInventory().getItemInMainHand();
-        if (!origin.isPreferredTool(tool)) return;
+        if (!origin.isPreferredTool(tool) || plugin.denied(VeinsFlags.Key.VEIN_MINING, player, origin.getLocation(), true)) return;
         World world = origin.getWorld();
         List<int[]> vein = VeinMining.collect((x, y, z) -> world.isChunkLoaded(x >> 4, z >> 4)
                         ? world.getBlockAt(x, y, z).getType().getKey().toString() : null,
@@ -97,6 +97,7 @@ final class VeinMiner implements Listener {
                 if (!world.isChunkLoaded(at[0] >> 4, at[2] >> 4)) break;
                 Block block = world.getBlockAt(at[0], at[1], at[2]);
                 if (!family.equals(Prospecting.family(block.getType().getKey().toString(), extra))) continue;
+                if (plugin.denied(VeinsFlags.Key.VEIN_MINING, player, block.getLocation(), false)) continue;
                 ItemStack tool = player.getInventory().getItemInMainHand();
                 if (!block.isPreferredTool(tool)) break;
                 if (options.protectTool() && tool.getItemMeta() instanceof Damageable damage

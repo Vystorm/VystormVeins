@@ -1,3 +1,7 @@
+## 1.25.0 — 2026-11-29
+
+- With Vystorm Core 0.74.0 or newer and Vystorm Protect, server owners can open **Plugins** in Protect’s area menu to turn off vein mining, deep vein group rules and rewards, ore regrowth, new mining claims, or prospecting in an area. Vein mining checks each extra block, so an allowed break cannot mine ore inside a denied area. Without these plugins, everything works as before.
+
 ## 1.24.0 — 2026-11-27
 
 - The ore map (`/veinmap`, or Ore map in `/vmenu`) has a second tab **My mining**: a switch for your own vein mining, your mining journal with every ore family, its tier and the next goal, and your mining claim with a **Release claim** button that asks first. Until now these were only `/veinmine`, `/veinjournal` and `/veinclaim release`. The first tab is the ore map as before.

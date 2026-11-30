@@ -43,6 +43,10 @@ final class CoreLink {
                 Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage.valueOf(stage.name()), receiveCancelled, handler);
     }
 
+    VeinsFlags flags(VeinsPlugin plugin) {
+        return CoreApi.has(CoreApi.Capability.AREA_FLAGS) ? new VeinsFlags.Registered(core, plugin) : VeinsFlags.NONE;
+    }
+
     /** Update check in /vadmin. */
     void registerUpdates(VeinsPlugin plugin) { core.admin().updates().spigot(plugin, 139880); }
 

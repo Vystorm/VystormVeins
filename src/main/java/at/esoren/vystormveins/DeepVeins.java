@@ -96,7 +96,8 @@ final class DeepVeins {
         Block block = event.getBlock();
         if (!core(block)) return;
         Player breaker = event.getPlayer();
-        if (breaker.getGameMode() == GameMode.CREATIVE) return;
+        if (breaker.getGameMode() == GameMode.CREATIVE
+                || plugin.denied(VeinsFlags.Key.DEEP_VEINS, breaker, block.getLocation(), true)) return;
         List<Player> team = team(block, breaker);
         int missing = missing(team.size(), options.players());
         if (missing > 0) {
@@ -124,7 +125,8 @@ final class DeepVeins {
             return;
         }
         Player breaker = event.getPlayer();
-        if (breaker.getGameMode() == GameMode.CREATIVE) return;
+        if (breaker.getGameMode() == GameMode.CREATIVE
+                || plugin.denied(VeinsFlags.Key.DEEP_VEINS, breaker, block.getLocation(), false)) return;
         List<Player> team = team(block, breaker);
         // only if the rule in mine() was met; another plugin may have let the break through against it
         if (missing(team.size(), options.players()) > 0) return;

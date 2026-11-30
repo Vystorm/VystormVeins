@@ -186,6 +186,17 @@ class MiningSafetyTest {
             when(world.getBlockAt(2,11,0)).thenReturn(stone);
             mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null);
             verify(player,times(4)).breakBlock(ore);
+
+            Block protectedOre = mock(Block.class);
+            Location protectedAt = new Location(world, 2, 10, 0);
+            when(protectedOre.getType()).thenReturn(Material.IRON_ORE);
+            when(protectedOre.isPreferredTool(tool)).thenReturn(true);
+            when(protectedOre.getLocation()).thenReturn(protectedAt);
+            when(world.getBlockAt(2,10,0)).thenReturn(protectedOre);
+            when(plugin.denied(VeinsFlags.Key.VEIN_MINING, player, protectedAt, false)).thenReturn(true);
+            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null);
+            verify(player, never()).breakBlock(protectedOre);
+            verify(player,times(6)).breakBlock(ore);
         }
     }
 }

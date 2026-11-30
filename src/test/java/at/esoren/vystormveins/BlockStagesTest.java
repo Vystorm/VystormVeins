@@ -206,6 +206,13 @@ class BlockStagesTest {
         assertFalse(fired.fire(new BlockBreakEvent(block, first)).isCancelled());
         verify(first).giveExp(15);
         verify(second).giveExp(15);
+
+        Location coreAt = block.getLocation();
+        when(veins.denied(eq(VeinsFlags.Key.DEEP_VEINS), eq(first), eq(coreAt), anyBoolean())).thenReturn(true);
+        assertFalse(fired.fire(new BlockBreakEvent(block, first)).isCancelled());
+        verify(first, times(1)).giveExp(15);
+        when(world.getPlayers()).thenReturn(List.of(first));
+        assertFalse(fired.fire(new BlockBreakEvent(block, first)).isCancelled());
     }
 
     @Test

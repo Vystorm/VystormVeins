@@ -31,6 +31,18 @@ Core is optional. If installed, use **0.64.0+** for the Core features (with an o
 
 Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2 (Java 21 bytecode, API version 1.20.6); the build also compiles the plugin against the Paper 1.20.6 API and runs its adapter tests there (`compat1206`, `test1206`). Use the Java version required by your server. Folia is unsupported.
 
+## Area flags
+
+With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins** in Protect’s area menu. Each flag can turn off a feature that is enabled in the server config.
+
+| Flag | What denying it does |
+| --- | --- |
+| `vein-mining` | Disables vein mining at the first block and skips denied extra blocks across an area boundary. |
+| `deep-veins` | Lets players mine deep cores normally, without a group requirement or shared XP. |
+| `vein-regrowth` | Stops mined ore from growing back at denied blocks. |
+| `mining-claims` | Prevents starting a claim by clicking ore in the area. |
+| `prospecting` | Stops rod searches at the clicked block, or at the player when clicking air. |
+
 ## Switches
 
 Every feature has an on/off switch in `config.yml`. Without Core, set them there and run `/vveins reload`; with Core they are also listed in `/vadmin features`. A missing key keeps the value the plugin used before, so an old config behaves as before; the new keys are added to an existing `config.yml` with their comments (only those keys: a missing `vein-mining` or `ore-map` section of a config from before 1.5.0 still means off). Only `tutorial.enabled` needs a restart. A switched-off feature answers "This feature is switched off on this server." and its placeholders are empty.

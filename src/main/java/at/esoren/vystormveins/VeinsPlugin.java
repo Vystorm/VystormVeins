@@ -19,6 +19,13 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     private VeinsTexts texts;
     /** The link to Vystorm Core; null without Core or with a Core older than 0.64.0 (Core features off). */
     private CoreLink core;
+    private VeinsFlags flags = VeinsFlags.NONE;
+
+    boolean denied(VeinsFlags.Key key, Player player, Location at, boolean tell) {
+        return flags.denied(key, player, at, tell);
+    }
+
+    boolean regrowthDenied(Location at) { return flags.regrowthDenied(at); }
     /** Registers the block break and place handlers: through Core's stages with Core, as Bukkit listeners without. */
     private EventOrder eventOrder;
     /** Core version the optional Core features need; a plain constant so that this class links without Core. */
@@ -109,6 +116,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
             return;
         }
         texts = new VeinsTexts(this, core);
+        if (core != null) flags = core.flags(this);
         for (String preset : List.of("rare-large", "frequent-small", "mixed")) {
             String path = "presets/" + preset + ".yml";
             if (!new java.io.File(getDataFolder(), path).exists()) saveResource(path, false);
@@ -340,7 +348,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         World world = block.getWorld();
         Set<String> extra = depositOres();
         String family = Prospecting.family(block.getType().getKey().toString(), extra);
-        if (family == null) return;
+        if (family == null || denied(VeinsFlags.Key.MINING_CLAIMS, player, block.getLocation(), true)) return;
         event.setCancelled(true);
         int max = claimMaxBlocks();
         List<int[]> found = VeinMining.collect((x, y, z) -> world.isChunkLoaded(x >> 4, z >> 4) ? world.getBlockAt(x, y, z).getType().getKey().toString() : null,
@@ -449,6 +457,8 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         Player player = event.getPlayer();
         if (event.getItem() == null || event.getItem().getType() != options.item() || (options.sneak() && !player.isSneaking())
                 || !player.hasPermission("vystormveins.prospect")) return;
+        Location action = event.getClickedBlock() == null ? player.getLocation() : event.getClickedBlock().getLocation();
+        if (denied(VeinsFlags.Key.PROSPECTING, player, action, true)) return;
         long now = System.currentTimeMillis();
         Long ready = prospectCooldowns.get(player.getUniqueId());
         if (ready != null && now < ready) {
@@ -708,6 +718,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
             configureRegrowth();
             if (deepVeins != null) deepVeins.apply();
             if (texts != null) texts.reload();
+            if (core != null) flags = core.flags(this);
             applySwitches();
             applyRankings();   // rankings.enabled and mining-journal.enabled apply without a restart
             say(sender, "reloaded");

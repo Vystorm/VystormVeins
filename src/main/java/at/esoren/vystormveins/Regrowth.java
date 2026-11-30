@@ -102,7 +102,8 @@ final class Regrowth implements AutoCloseable {
     boolean lastSeed(Block block) {
         drain();
         Entry entry = entry(block);
-        return enabled && entry != null && options(entry.vein.deposit).enabled() && entry.vein.lastSeed(entry.cell);
+        return enabled && entry != null && options(entry.vein.deposit).enabled() && entry.vein.lastSeed(entry.cell)
+                && !plugin.regrowthDenied(block.getLocation());
     }
     private RegrowthOptions options(String deposit) {
         return deposit == null || deposit.isEmpty() ? defaults : options.getOrDefault(deposit, new RegrowthOptions(false, 60000, false, ""));
@@ -184,7 +185,7 @@ final class Regrowth implements AutoCloseable {
         removed(event.getBlock(), false);
         Entry entry = entry(event.getBlock());
         if (enabled && worlds.contains(event.getBlock().getWorld().getName()) && entry != null
-                && options(entry.vein.deposit).enabled() && entry.vein.warningDue()) {
+                && options(entry.vein.deposit).enabled() && !plugin.regrowthDenied(event.getBlock().getLocation()) && entry.vein.warningDue()) {
             var settings = options(entry.vein.deposit);
             var player = event.getPlayer();
             long remaining = entry.vein.cells.stream().filter(c -> c.state == 0).count();
@@ -198,7 +199,8 @@ final class Regrowth implements AutoCloseable {
                 UUID origin = player.getWorld().getUID();
                 for (long delay : new long[]{6, 12}) tasks.later(delay, () -> {
                     if (enabled && options(entry.vein.deposit).enabled() && options(entry.vein.deposit).sound()
-                            && player.isOnline() && player.getWorld().getUID().equals(origin))
+                            && player.isOnline() && player.getWorld().getUID().equals(origin)
+                            && !plugin.regrowthDenied(event.getBlock().getLocation()))
                         player.playSound(player.getLocation(), "minecraft:block.note_block.bass", 0.8f, 0.6f);
                 });
             }
@@ -295,6 +297,7 @@ final class Regrowth implements AutoCloseable {
                 cell.state = 2;
                 continue;
             }
+            if (plugin.regrowthDenied(block.getLocation())) continue;
             // Do not materialize a solid block inside an entity.
             if (!world.getNearbyEntities(new org.bukkit.util.BoundingBox(cell.x, cell.y, cell.z, cell.x + 1, cell.y + 1, cell.z + 1)).isEmpty()) continue;
             BlockSpreadEvent event = new BlockSpreadEvent(block, seedBlock(world, vein), block.getState());
