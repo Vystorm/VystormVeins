@@ -1,5 +1,5 @@
 # VystormVeins 1.1.0 – mixed
-# Vollstaendige Vorlage: als config.yml kopieren, Weltnamen pruefen, /vveins reload.
+# Preview with /veinpreset mixed and confirm with /veinpreset mixed apply.
 # replace_natural: true entfernt nur diese Vanilla-Erzfamilie. Eigene Adern bleiben unveraendert.
 # false behaelt Vanilla-Erze zusaetzlich bei. Fehlende Eintraege gelten als false.
 worlds:

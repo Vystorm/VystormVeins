@@ -13,7 +13,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 /**
  * Deep veins: rare, large veins far down (generated as the extra deposit {@code deep-vein}) whose core blocks can only
  * be mined while enough players are close together. Every miner nearby shares the reward: each gets the configured XP
- * for each core block. Core blocks a player placed are ordinary blocks (remembered until restart). Server thread.
+ * for each core block. Core blocks a player placed are ordinary blocks (remembered in the chunk). Server thread.
  */
 final class DeepVeins {
     /** Generated deposit id. */
@@ -22,9 +22,14 @@ final class DeepVeins {
     record Options(boolean enabled, Set<String> cores, int maxY, int players, int radius, int xp) {
         static Options read(ConfigurationSection config) {
             Set<String> cores = new HashSet<>();
+            Object value = config.get("deep-veins.core-blocks");
+            if (value != null && (!(value instanceof List<?> list) || list.stream().anyMatch(entry -> !(entry instanceof String))))
+                throw new IllegalArgumentException("deep-veins.core-blocks: expected a list of block names, got " + value);
             for (String name : config.getStringList("deep-veins.core-blocks")) {
                 Material material = Material.matchMaterial(name);
-                if (material != null && material.isBlock()) cores.add(material.getKey().toString());
+                if (material == null || !material.isBlock() || material.isAir() || material.isLegacy())
+                    throw new IllegalArgumentException("deep-veins.core-blocks: unknown core block " + name);
+                cores.add(material.getKey().toString());
             }
             return new Options(config.getBoolean("deep-veins.enabled", true), Set.copyOf(cores),
                     config.getInt("deep-veins.max-y", -40), Math.clamp(config.getInt("deep-veins.players", 3), 1, 16),
@@ -57,7 +62,6 @@ final class DeepVeins {
     static int missing(int nearby, int required) { return Math.max(0, required - Math.max(0, nearby)); }
 
     private final VeinsPlugin plugin;
-    private final Map<UUID, Set<Long>> placed = new HashMap<>();
     private Options options;
 
     DeepVeins(VeinsPlugin plugin) { this.plugin = plugin; apply(); }
@@ -69,7 +73,7 @@ final class DeepVeins {
         Settings settings = plugin.settings();
         return options.enabled() && settings != null && settings.worlds().contains(block.getWorld().getName())
                 && block.getY() <= options.maxY() && options.cores().contains(block.getType().getKey().toString())
-                && !placed.getOrDefault(block.getWorld().getUID(), Set.of()).contains(MiningClaims.key(block.getX(), block.getY(), block.getZ()));
+                && !ChunkMarks.placed(block) && CoreOrigins.eligible(block);
     }
 
     /**
@@ -87,8 +91,10 @@ final class DeepVeins {
     /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
     public void place(BlockPlaceEvent event) {
         Block block = event.getBlockPlaced();
-        if (options.cores().contains(block.getType().getKey().toString()))
-            placed.computeIfAbsent(block.getWorld().getUID(), w -> new HashSet<>()).add(MiningClaims.key(block.getX(), block.getY(), block.getZ()));
+        CoreOrigins.forget(block);
+        ChunkMarks.placed(block, true);
+        if (event instanceof org.bukkit.event.block.BlockMultiPlaceEvent multi)
+            for (var state : multi.getReplacedBlockStates()) ChunkMarks.placed(state.getBlock(), true);
     }
 
     /** Stage ADJUST, registered in {@link #handleBlockEvents}: a deep vein core needs enough miners nearby. */
@@ -106,6 +112,15 @@ final class DeepVeins {
         }
     }
 
+    void contact(org.bukkit.event.block.BlockDamageEvent event) {
+        Block block = event.getBlock();
+        Player player = event.getPlayer();
+        if (!core(block) || player.getGameMode() == GameMode.CREATIVE
+                || plugin.denied(VeinsFlags.Key.DEEP_VEINS, player, block.getLocation(), false)) return;
+        int nearby = team(block, player).size();
+        if (nearby < options.players()) plugin.sayBar(player, "core-contact", options.players(), options.radius(), nearby);
+    }
+
     /** The breaker and every player close enough to count. */
     private List<Player> team(Block block, Player breaker) {
         List<Player> team = nearby(block.getLocation().add(0.5, 0.5, 0.5));
@@ -119,9 +134,10 @@ final class DeepVeins {
      */
     public void mined(BlockBreakEvent event) {
         Block block = event.getBlock();
-        if (!core(block)) {
-            Set<Long> own = placed.get(block.getWorld().getUID());
-            if (own != null) own.remove(MiningClaims.key(block.getX(), block.getY(), block.getZ()));
+        boolean wasCore = core(block);
+        CoreOrigins.forget(block);
+        if (!wasCore) {
+            if (ChunkMarks.placed(block)) ChunkMarks.placed(block, false);
             return;
         }
         Player breaker = event.getPlayer();
@@ -130,11 +146,12 @@ final class DeepVeins {
         List<Player> team = team(block, breaker);
         // only if the rule in mine() was met; another plugin may have let the break through against it
         if (missing(team.size(), options.players()) > 0) return;
+        if (options.xp() == 0) return;
         for (Player miner : team) {
-            if (options.xp() > 0) miner.giveExp(options.xp());
-            plugin.sayBar(miner, "deep-shared", options.xp(), team.size());
+            miner.giveExp(options.xp());
+            plugin.queueReward(miner, options.xp());
         }
-        block.getWorld().playSound(block.getLocation(), "minecraft:block.amethyst_cluster.break", 1f, 0.6f);
+
     }
 
     private List<Player> nearby(Location at) {

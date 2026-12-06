@@ -12,7 +12,7 @@ Run `/veinjournal` to see your discoveries for ten ore families, unlocked tiers 
 
 Only the first confirmed successful survival harvest at a position is credited to its miner. Protected/cancelled breaks, creative mining, player-placed ore, piston-moved ore and repeated regrowth at the same position do not add discoveries. Extra blocks mined by the existing vein miner use the same normal break path. A later cancellation or an unchanged block is checked on the next tick. The journal never loads chunks, searches undiscovered ore or reveals new locations.
 
-`vystormveins.journal` defaults to true and controls tracking/reading. Progress is private player persistent data; placement/discovery markers are chunk persistent data. Both survive normal saves, reconnects and restarts without Core. They share the server's normal save/checkpoint durability rather than a separate fsynced transaction. A chunk ledger is capped at 4,096 marked positions; saturated chunks stop awarding journal progress without affecting mining. Existing player-placed ores from before installation and direct world edits that emit no placement event cannot be identified retroactively.
+`vystormveins.journal` defaults to true and controls tracking/reading. Progress is private player persistent data; placement/discovery markers are chunk persistent data. Both survive normal saves, reconnects and restarts without Core. They share the server's normal save/checkpoint durability rather than a separate fsynced transaction. New journal marks use one bitmap per chunk section. Chunks already marked full by an older version keep their credit restriction, and miners see an explanation. Existing player-placed ores from before installation and direct world edits that emit no placement event cannot be identified retroactively.
 
 ## Existing features
 
@@ -40,18 +40,18 @@ With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins** in Prote
 | `vein-mining` | Disables vein mining at the first block and skips denied extra blocks across an area boundary. |
 | `deep-veins` | Lets players mine deep cores normally, without a group requirement or shared XP. |
 | `vein-regrowth` | Stops mined ore from growing back at denied blocks. |
-| `mining-claims` | Prevents starting a claim by clicking ore in the area. |
-| `prospecting` | Stops rod searches at the clicked block, or at the player when clicking air. |
+| `mining-claims` | Excludes protected ore from new claims, including veins crossing the boundary. |
+| `prospecting` | Excludes restricted ore from rod results. The map withholds counts for a chunk whose survey band intersects a restricted area. |
 
 ## Switches
 
-Every feature has an on/off switch in `config.yml`. Without Core, set them there and run `/vveins reload`; with Core they are also listed in `/vadmin features`. A missing key keeps the value the plugin used before, so an old config behaves as before; the new keys are added to an existing `config.yml` with their comments (only those keys: a missing `vein-mining` or `ore-map` section of a config from before 1.5.0 still means off). Only `tutorial.enabled` needs a restart. A switched-off feature answers "This feature is switched off on this server." and its placeholders are empty.
+Every feature has an on/off switch in `config.yml`. Without Core, set them there and run `/vveins reload`; with Core they are also listed in `/vadmin features`. A missing key keeps the value the plugin used before, so an old config behaves as before; the new keys are added to an existing `config.yml` with their comments (only those keys: a missing `vein-mining` or `ore-map` section of a config from before 1.5.0 still means off). Tutorial visibility and instructions refresh on reload. A switched-off feature answers "This feature is switched off on this server." and its placeholders are empty.
 
 - Generation: `generation.enabled` (off: new chunks keep vanilla ore, nothing is removed, `/vveins preview` and `apply` are off; existing veins stay), the eleven `replace_natural.<ore>` keys and `chunk-preview.enabled`, which all need it.
 - Mining: `prospecting.enabled`, `vein-mining.enabled`, `mining-safety.enabled`, `claims.enabled`, `deep-veins.enabled`, `mining-journal.enabled`.
-- With Core: `ore-map.enabled`, `regrowth.enabled`, `rankings.enabled` (the ranking below, Core 0.67.0), `tutorial.enabled`.
+- With Core: `ore-map.enabled`, `regrowth.enabled` (deposit default), `regrowth.master` (all deposits), `rankings.enabled` (the ranking below, Core 0.67.0), `tutorial.enabled`.
 
-The presets and `/vveins status` and `reload` have no switch: the presets are files you copy yourself, and status and reload are needed to see and apply the switches.
+Use `/veinpreset mixed` (or `rare-large`, `frequent-small`) to preview deposit and replacement changes, then append `apply`. The optional `deep-rebalance` preset previews the historical change from size 48 and chance 0.02 to size 24 and chance 0.01. Existing configurations retain their values until an admin applies it.
 
 ## Placeholders (with Core 0.65.0)
 

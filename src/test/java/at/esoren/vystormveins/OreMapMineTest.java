@@ -41,10 +41,11 @@ class OreMapMineTest {
     }
 
     @Test void givenEverything_whenRendered_thenMapAndMyMiningAreTabsWithSwitchJournalAndRelease() {
-        JsonObject doc = render(new MyMining(true, true, journal(), true, new MyMining.Claim(12, "Iron", 5)), "en");
+        JsonObject doc = render(new MyMining(true, true, journal(), true, new MyMining.Claim(12, "Iron", 5, null)), "en");
         assertTrue(PanelTesting.ids(doc).containsAll(List.of("views", "chunks", "detail", "my-mining", "vein-mining", "vein-mining-off",
                 "journal-total", "journal", "claim-status", "release-claim", "refresh", "close")), doc.toString());
         assertTrue(PanelTesting.find(doc, "vein-mining").get("value").getAsBoolean());
+        assertTrue(PanelTesting.find(doc, "vein-mining").get("disabled").getAsBoolean());
         String text = doc.toString();
         assertTrue(text.contains("70 discoveries") && text.contains("64 discoveries") && text.contains("next goal: 256"), text);
         assertTrue(text.contains("12 block(s) of Iron, 5 more minute(s)"), text);
@@ -62,16 +63,16 @@ class OreMapMineTest {
         assertTrue(doc.toString().contains("You have no mining claim right now."));
     }
 
-    @Test void givenNothingAllowedOrNoMine_whenRendered_thenTheMapHasNoTabs() {
-        assertNull(PanelTesting.find(render(new MyMining(null, false, null, false, null), "en"), "views"));
-        assertNull(PanelTesting.find(render(null, "en"), "views"));
+    @Test void givenNothingAllowedOrNoMine_whenRendered_thenMapAndHubAreAvailable() {
+        assertNotNull(PanelTesting.find(render(new MyMining(null, false, null, false, null), "en"), "views"));
+        assertNotNull(PanelTesting.find(render(null, "en"), "views"));
         assertNotNull(PanelTesting.find(render(null, "en"), "chunks"));
     }
 
     @Test void givenSevenLanguages_whenRendered_thenNoKeysAndShortLabels() {
         var yamlKeys = List.of("mine-tab-map", "mine-tab", "mine-vein", "mine-release");
         for (String language : LANGUAGES) {
-            JsonObject doc = render(new MyMining(true, true, journal(), true, new MyMining.Claim(3, "Gold", 2)), language);
+            JsonObject doc = render(new MyMining(true, true, journal(), true, new MyMining.Claim(3, "Gold", 2, null)), language);
             assertFalse(doc.toString().contains("mine-") || doc.toString().contains("{0}"), language + doc);
             var t = texts(language);
             for (String key : yamlKeys) {

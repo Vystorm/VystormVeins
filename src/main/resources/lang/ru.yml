@@ -17,7 +17,7 @@ preview-needed: <red>Беги /vveins preview first Оставайтесь в о
 preview-material: '<gray>  {0}: <yellow>{1}</yellow> планируемые блоки'
 preview-material-more: <gray>  Плюс {0} других материалов.
 applied: '<green>Сделано: удалено {0} руд, размещено {1} блок.'
-usage: <gray>/vveins status | reload | preview | apply | cancel
+usage: "<gray>/{0} {1}"
 cancelled: <gray>Превью отброшено. Блоки не изменились.
 failed: <red>Это провалилось. Подробности находятся в журнале сервера.
 reload-failed: '<red>Конфигурация недействительна, предыдущие настройки остаются активными: {0}'
@@ -29,9 +29,9 @@ status-regrowth-off: '<gray>Рост: выключен.'
 status-prospecting: '<gray>Перспективный стержень: на (проникновение + правый клик с {0}, радиус {1} блоков).'
 status-prospecting-off: '<gray>Ищущий стержень: выключен.'
 status-prospecting-hidden: '<gray>Скрыто от стержня: {0}.'
-prospect-header: '<gold>Стержень дергается (радиус {0} блоков):'
-prospect-line: '<gray>  <yellow>{0}</yellow>: {1} блоков, {2} - {3} в диапазоне'
-prospect-none: '<gray>Стержень остается неподвижным: нет руд в пределах {0} блоков.'
+prospect-header: "<gold>Лоза обнаружила руду в радиусе {0} блоков."
+prospect-line: "<gray><yellow>{0}</yellow> на расстоянии {1} блоков, {2} · найдено: {3}"
+prospect-none: "Лоза ничего не обнаружила в радиусе {0} блоков."
 prospect-cooldown: <red>Для обустройства стержня требуется {0} с.
 directions:
   N: север
@@ -57,7 +57,7 @@ ore-names:
   diamond: алмаз
   emerald: Изумруд
   nether_gold: Нижнее золото
-  nether_quartz: Нижний Кварц
+  nether_quartz: Незер-кварц
   ancient_debris: Древний мусор
 veinmine-regrowth: <gray>Добыча вены оставила {0} рудных блоков стоять, чтобы эта вена могла расти.
 veinmine-tool: '<red>Добыча вейнов прекратилась после {0} блоков: ваша кирка почти сломана.'
@@ -78,9 +78,9 @@ map-cooldown: <red>Карта руды может быть перерисова�
 map-menu-title: Карта руды
 map-menu-description: Какие руды лежат в чанках вокруг вас
 map-title: Оре карта - север вверх
-map-hint: <gray>Хотите более широкую картину?
-map-button: '[Ore map]'
-map-button-hover: Покажите руды в чанках вокруг вас
+map-hint: "<gray>Открыть карту руд?"
+map-button: '[Карта руд]'
+map-button-hover: "Показать руду в соседних чанках"
 map-tile: '<yellow>{0}: {1}'
 map-here: '<green>Ты здесь - <yellow>{0}: {1}'
 map-empty: <gray>Нет руд
@@ -109,6 +109,11 @@ veinmine-server-off: <gray>Добыча Vein в настоящее время о
 veinmine-usage: <gray>/veinmine
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Все виды руды и правила журнала
     aliases: []
     usage: ""
     name: veinjournal
@@ -129,6 +134,11 @@ commands:
         name: preview
         aliases: []
         description: Предварительный просмотр регенерации руд вашего чанка (действует в течение 30 секунд)
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Открыть меню предпросмотра чанка"
       apply:
         name: apply
         aliases: []
@@ -175,6 +185,7 @@ map-panel-filter: "Фильтр руды"
 feature-off: "<red>Эта функция выключена на этом сервере."
 feature-needs: "<red>Для этого нужна функция «{1}» ({0}), а она отключена на этом сервере."
 switch-names:
+  regrowth-master: Общее восстановление
   generation: "Рудные жилы в новых чанках"
   replace-coal: "Заменять ванильный уголь"
   replace-iron: "Заменять ванильное железо"
@@ -199,6 +210,7 @@ switch-names:
   rankings: "Рейтинги"
   tutorial: "Обучение"
 switches:
+  regrowth-master: Приостанавливает или возобновляет восстановление всех залежей, включая исключения.
   generation: "Рудные жилы в новых чанках (сама генерация)"
   replace-coal: "Убирать ванильную угольную руду из новых чанков"
   replace-iron: "Убирать ванильную железную руду из новых чанков"
@@ -221,7 +233,7 @@ switches:
   regrowth: "Отрастающие жилы (нужен Vystorm Core)"
   journal: "Журнал добычи"
   rankings: "Рейтинг veins:mined для табло и плейсхолдеров (нужен Vystorm Core 0.67.0)"
-  tutorial: "Обучение в главном меню (нужен перезапуск)"
+  tutorial: Обучение в главном меню
 placeholder:
   journal_total: "Все находки руды игрока"
   journal_discovered: "Семейства руд, открытые игроком"
@@ -263,3 +275,40 @@ area-flag:
   mining-claims-desc: "Здесь игроки не могут забронировать жилу щелчком по руде."
   prospecting: "Разведка руды"
   prospecting-desc: "Здесь игроки не могут искать руду с помощью поисковой лозы."
+command-usage: "Использование: {0}"
+claim-confirm: "Открыть другим шахтёрам {0} блоков руды «{1}»? Повторите /veinclaim release в течение 15 секунд."
+claim-changed: "Ваш участок изменился. Проверьте его снова."
+map-scanning: "Сканируем соседние чанки…"
+map-scanning-busy: "Сканирование уже идёт."
+map-refresh-wait: "Сканировать ({0} с)"
+map-filter-miss: "Нет руды «{0}»"
+map-hub: "Главное меню"
+mine-description: "Настройки добычи, журнал и ваш участок."
+preview-apply: "Применить регенерацию?"
+preview-summary: "Чанк {0}/{1}: удалить {2} руд и разместить {3} блоков. Сделайте резервную копию мира перед применением."
+apply-button: "Применить"
+cancel-button: "Отмена"
+claim-replace: "Нажмите на эту руду ещё раз за 15 секунд, чтобы заменить бронь на {0} блоков {1}."
+prospect-incomplete: "Сигналов в радиусе {0} блоков нет. Некоторые чанки не были загружены."
+guard-override: "Для добычи одного блока отключите добычу жил командой /veinmine."
+batch-limit: "Достигнут предел в {0} дополнительных блоков."
+map-restricted: "Разведка ограничена"
+journal-full: "Старый журнал этого чанка заполнен."
+preview-inhabited: "В этом чанке бывали игроки. Старые постройки могут выглядеть как природный камень."
+journal-more: "Все виды и правила: /veinjournal full"
+core-contact: "Нужно {0} шахтёров в радиусе {1} блоков. Рядом: {2}."
+feedback-on: "Включено: {0}."
+feedback-off: "Отключено: {0}."
+reward-xp: "Глубинная жила: +{0} опыта"
+seed-warning: "Этот блок нужен для восстановления. Оставьте не менее {0}."
+staff-confirm: "Повторите /veinclaimadmin release для снятия брони {0}."
+staff-released: "Бронь {0} снята."
+claim-target-none: "На этом блоке нет брони."
+reconcile-usage: "Используйте /veinreconcile с именем игрока в сети при доступном рейтинге."
+reconciled: "{0}: результат изменён с {1} на {2}."
+preset-plan: "Изменений: {0}. Примените через /veinpreset {1} apply."
+guide-rod: "Нажмите ПКМ с {0} для разведки."
+guide-crouch: "При этом присядьте."
+guide-mine: "Подходящая кирка добывает до {0} дополнительных блоков. /veinmine переключает режим."
+scan-origin: "Начало разведки: чанк {0}, {1}"
+veinmine-intro: "Добыча жил разбивает до {0} дополнительных блоков, расходуя прочность на каждый. Переключение: /veinmine."

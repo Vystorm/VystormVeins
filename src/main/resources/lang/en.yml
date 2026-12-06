@@ -15,7 +15,7 @@ preview-needed: "<red>Run /vveins preview first and stay in the same chunk."
 preview-material: "<gray>  {0}: <yellow>{1}</yellow> planned blocks"
 preview-material-more: "<gray>  Plus {0} other materials."
 applied: "<green>Done: {0} ores removed, {1} blocks placed."
-usage: "<gray>/vveins status | reload | preview | apply | cancel"
+usage: "<gray>/{0} {1}"
 cancelled: "<gray>Preview discarded. No blocks changed."
 failed: "<red>That failed. Details are in the server log."
 reload-failed: "<red>Configuration invalid, the previous settings stay active: {0}"
@@ -29,7 +29,7 @@ status-prospecting-off: "<gray>Prospecting rod: off."
 status-prospecting-hidden: "<gray>Hidden from the rod: {0}."
 prospect-header: "<gold>The rod twitches (radius {0} blocks):"
 prospect-line: "<gray>  <yellow>{0}</yellow>: {1} blocks, {2} – {3} in range"
-prospect-none: "<gray>The rod stays still: no ores within {0} blocks."
+prospect-none: "The rod detected nothing within {0} blocks."
 prospect-cooldown: "<red>The rod needs {0} s to settle."
 directions:
   N: north
@@ -111,6 +111,11 @@ veinmine-usage: "<gray>/veinmine"
 
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Show every family and the journal rules
     aliases: []
     usage: ""
     name: veinjournal
@@ -131,6 +136,11 @@ commands:
         name: preview
         aliases: []
         description: "Preview regenerating the ores of your chunk (valid for 30 seconds)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Open the chunk preview menu"
       apply:
         name: apply
         aliases: []
@@ -177,6 +187,7 @@ map-panel-filter: "Ore filter"
 feature-off: "<red>This feature is switched off on this server."
 feature-needs: "<red>This needs “{1}” ({0}), which is switched off on this server."
 switch-names:
+  regrowth-master: All ore regrowth
   generation: "Ore veins in new chunks"
   replace-coal: "Replace vanilla coal ore"
   replace-iron: "Replace vanilla iron ore"
@@ -201,6 +212,7 @@ switch-names:
   rankings: "Rankings"
   tutorial: "Tutorial"
 switches:
+  regrowth-master: Pause or resume regrowth for every deposit, including overrides.
   generation: "Ore veins in new chunks (the generation itself)"
   replace-coal: "Remove vanilla coal ore from new chunks"
   replace-iron: "Remove vanilla iron ore from new chunks"
@@ -223,7 +235,7 @@ switches:
   regrowth: "Regrowing veins (needs Vystorm Core)"
   journal: "Mining journal"
   rankings: "Ranking veins:mined for boards and placeholders (needs Vystorm Core 0.67.0)"
-  tutorial: "Tutorial in the main menu (needs a restart)"
+  tutorial: Tutorial in the main menu
 placeholder:
   journal_total: "All ore discoveries of the player"
   journal_discovered: "Ore families the player discovered"
@@ -265,3 +277,40 @@ area-flag:
   mining-claims-desc: "Players cannot reserve a vein by clicking ore here."
   prospecting: "Prospecting"
   prospecting-desc: "Players cannot use the prospecting rod to search for ore here."
+command-usage: "Usage: {0}"
+claim-confirm: "Release {0} blocks of {1} for other miners? Repeat /veinclaim release within 15 seconds."
+claim-changed: "Your claim has changed. Check it again."
+map-scanning: "Scanning nearby chunks…"
+map-scanning-busy: "Scan in progress."
+map-refresh-wait: "Scan again ({0} s)"
+map-filter-miss: "No {0}"
+map-hub: "Hub"
+mine-description: "View your mining preferences, journal and claim."
+preview-apply: "Apply chunk regeneration?"
+preview-summary: "Chunk {0}/{1}: remove {2} ores and place {3} blocks. Back up the world before applying."
+apply-button: "Apply"
+cancel-button: "Cancel"
+claim-replace: "Click this ore again within 15 seconds to replace your claim on {0} {1} blocks."
+prospect-incomplete: "The rod detected nothing within {0} blocks. Some chunks were unloaded."
+guard-override: "For a single block, turn vein mining off with /veinmine."
+batch-limit: "Reached the batch limit of {0} extra blocks."
+map-restricted: "Restricted survey area"
+journal-full: "This chunk’s older discovery ledger is full."
+preview-inhabited: "Players have used this chunk. Older builds may be indistinguishable from natural stone."
+journal-more: "All families and rules: /veinjournal full"
+core-contact: "Core needs {0} miners within {1} blocks. Nearby: {2}."
+feedback-on: "Enabled {0}."
+feedback-off: "Disabled {0}."
+reward-xp: "Deep vein: +{0} XP"
+seed-warning: "Breaking this seed will exhaust the vein. Leave at least {0}."
+staff-confirm: "Repeat /veinclaimadmin release to release the claim of {0}."
+staff-released: "Released the claim of {0}."
+claim-target-none: "No active claim at the targeted block."
+reconcile-usage: "Use /veinreconcile with an online player name while rankings are available."
+reconciled: "{0}: ranking changed from {1} to {2}."
+preset-plan: "{0} changes. Apply with /veinpreset {1} apply."
+guide-rod: "Right-click with {0} to prospect."
+guide-crouch: "Sneak while doing this."
+guide-mine: "Mine with a suitable pickaxe to break up to {0} extra ore blocks. /veinmine toggles this."
+scan-origin: "Survey origin: chunk {0}, {1}"
+veinmine-intro: "Vein mining can break up to {0} extra blocks and uses your tool for each one. Toggle it with /veinmine."

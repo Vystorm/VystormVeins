@@ -1,3 +1,17 @@
+## 1.25.1 — 2026-12-06
+
+- Chunk regeneration checks the confirmed block changes, skips protected positions and known placements, and saves the previous block data before applying.
+- Claims survive restarts until their expiry. Replacing a claim takes a second click. Staff can inspect and release the claim they are looking at with `/veinclaimadmin`.
+- The rod measures its advertised radius. Surveys respect protected areas. The map remembers the ore filter and gives directions from the miner’s current chunk. Use `/veinfeedback` to change sound, trail, detail and reward preferences.
+- Vein mining protects the starting seed and the last use of a tool. Blocked regrowth cells retry after they clear. The regrowth master switch pauses every deposit.
+- The journal checks the original tool, batches discovery checks, and stores new marks by chunk section. Use `/veinjournal full` for the detailed list and `/veinreconcile` to correct a ranking from an online player’s journal.
+- Density presets preview their changes and preserve unrelated settings. Configuration errors can be fixed with a reload. Standalone players see bundled translations in their client language.
+
+- Open My mining directly from the World menu to use your mining controls without an ore scan. Both map layouts now have a route back to the hub.
+- Ore scans announce progress, keep the current map visible during refresh, and distinguish a missing filtered ore from an empty chunk.
+- Releasing a claim through chat takes two requests within 15 seconds. The chest confirmation expires too and clears when you use another control.
+- Admins can preview chunk regeneration from `/vadmin` and confirm or cancel the displayed preview. Standalone commands now show relevant usage and completions, including the claim alias.
+
 ## 1.25.0 — 2026-11-29
 
 - With Vystorm Core 0.74.0 or newer and Vystorm Protect, server owners can open **Plugins** in Protect’s area menu to turn off vein mining, deep vein group rules and rewards, ore regrowth, new mining claims, or prospecting in an area. Vein mining checks each extra block, so an allowed break cannot mine ore inside a denied area. Without these plugins, everything works as before.

@@ -5,6 +5,29 @@ import java.util.*;
 /** Persisted original cells; a mined or player-replaced cell never counts as a seed. */
 final class RegrowthState {
     List<Vein> veins = new ArrayList<>();
+    List<Vein> deferred = new ArrayList<>();
+    Map<String, long[]> exhaustedSections = new HashMap<>();
+
+    private String section(String world, Cell cell) {
+        return world + ":" + (cell.x >> 4) + "," + (cell.y >> 4) + "," + (cell.z >> 4);
+    }
+
+    private int offset(Cell cell) { return ((cell.y & 15) << 8) | ((cell.x & 15) << 4) | (cell.z & 15); }
+
+    void compact(Vein vein) {
+        for (Cell cell : vein.cells) {
+            var words = exhaustedSections.computeIfAbsent(section(vein.world, cell), key -> new long[64]);
+            int bit = offset(cell);
+            words[bit >> 6] |= 1L << bit;
+        }
+    }
+
+    boolean retired(String world, Cell cell) {
+        var words = exhaustedSections.get(section(world, cell));
+        int bit = offset(cell);
+        return words != null && (words[bit >> 6] & (1L << bit)) != 0;
+    }
+
     static final class Cell {
         int x,y,z;
         String material;
@@ -20,11 +43,12 @@ final class RegrowthState {
         List<Cell> cells = new ArrayList<>();
         boolean exhausted;
         boolean warned;
+        boolean reconcilePause;
         long nextGrowth;
         int cursor;
         int required() { return (cells.size()+9)/10; }
         void checkSeeds() {
-            if (cells.stream().filter(c -> c.state==0).count() < required()) exhausted=true;
+            if (!reconcilePause && cells.stream().filter(c -> c.state == 0).count() < required()) exhausted = true;
         }
         /** True when mining this live cell would leave fewer than the required 10% and exhaust the vein. */
         boolean lastSeed(Cell cell) {

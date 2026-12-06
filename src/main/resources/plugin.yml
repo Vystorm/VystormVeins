@@ -12,6 +12,17 @@ libraries:
 author: Esoren
 description: Independent configurable deposit generation for Paper and Purpur.
 commands:
+  veinpreset:
+    description: Preview and apply deposit and replacement settings from a density preset.
+    permission: vystormveins.admin
+  veinreconcile:
+    description: Reconcile an online player’s ranking with their journal.
+    permission: vystormveins.admin
+  veinclaimadmin:
+    description: Inspect the targeted mining claim or release it.
+    permission: vystormveins.admin
+  veinfeedback:
+    description: Toggle rod sound, trail, detailed results or deep-core reward notices.
   veinjournal:
     description: Read your personal discoveries and ore collection goals.
     permission: vystormveins.journal

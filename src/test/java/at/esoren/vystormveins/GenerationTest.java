@@ -13,6 +13,21 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class GenerationTest {
+    @Test void previewRetainsOriginalsAndExcludesProtectedPositions() {
+        var world = withVanillaOres();
+        var settings = new Settings(Set.of(), true, List.of());
+        var plan = Generation.plan(world, 17, CHUNK_X, CHUNK_Z, settings, counts -> {}, p -> true);
+        assertTrue(plan.matches(world));
+        var target = plan.changes().getFirst().at();
+        var filtered = Generation.plan(world, 17, CHUNK_X, CHUNK_Z, settings, counts -> {}, p -> !p.equals(target));
+        assertEquals(plan.changes().size() - 1, filtered.changes().size());
+        world.place(target.x(), target.y(), target.z(), "minecraft:bricks");
+        org.junit.jupiter.api.Assertions.assertFalse(plan.matches(world));
+        assertTrue(filtered.matches(world));
+        filtered.apply(world);
+        assertEquals("minecraft:bricks", world.material(target.x(), target.y(), target.z()));
+    }
+
     @Test void previewMaterialTotalsMatchActualPlanWithoutWritingOrTracking() {
         Fixture preview=withVanillaOres(), applied=withVanillaOres();
         Map<Position,String> before=Map.copyOf(preview.blocks);

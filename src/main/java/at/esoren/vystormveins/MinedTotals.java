@@ -65,6 +65,15 @@ final class MinedTotals {
         if (total > entry.mined) { entry.mined = total; dirty = true; }
     }
 
+    void reconcile(UUID player, String name, long total) {
+        update(player, name, total);
+        Entry entry = players.get(player);
+        if (entry != null && entry.mined != total) {
+            entry.mined = total;
+            dirty = true;
+        }
+    }
+
     long mined(UUID player) {
         Entry entry = players.get(player);
         return entry == null ? 0 : entry.mined;

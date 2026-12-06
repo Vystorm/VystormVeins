@@ -128,8 +128,11 @@ class VeinsRankingsTest {
     @Test void givenNoCoreAtAll_whenTheJournalChanges_thenNothingIsTouchedAndNothingFails() throws Exception {
         List<URL> urls = new ArrayList<>();
         urls.add(VeinsPlugin.class.getProtectionDomain().getCodeSource().getLocation());
-        for (String path : System.getProperty("veins.testLibraries").split(java.util.regex.Pattern.quote(File.pathSeparator)))
-            if (!new File(path).getName().toLowerCase(Locale.ROOT).contains("vystorm_core")) urls.add(new File(path).toURI().toURL());
+        URL coreJar = PlaceholderTesting.class.getProtectionDomain().getCodeSource().getLocation();
+        for (String path : System.getProperty("veins.testLibraries").split(java.util.regex.Pattern.quote(File.pathSeparator))) {
+            URL library = new File(path).toURI().toURL();
+            if (!library.equals(coreJar)) urls.add(library);
+        }
         try (URLClassLoader isolated = new URLClassLoader(urls.toArray(URL[]::new), ClassLoader.getPlatformClassLoader())) {
             assertThrows(ClassNotFoundException.class, () -> isolated.loadClass("Vystorm.vystorm_core.CoreApi"), "really without Core");
             Class<?> plugin = Class.forName("at.esoren.vystormveins.VeinsPlugin", true, isolated);

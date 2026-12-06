@@ -10,7 +10,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 /**
  * Player-visible texts. With Vystorm Core they come from {@code lang/en.yml} and {@code de.yml} in the player's
- * language; without Core in English. Texts an admin changed in config.yml (older versions kept them
+ * language; standalone players use their client language. Texts an admin changed in config.yml (older versions kept them
  * there) still win, unchanged old defaults do not.
  */
 final class VeinsTexts {
@@ -20,8 +20,27 @@ final class VeinsTexts {
     /** The link to Core; null without a usable Core. */
     private final CoreLink core;
     private Object lang;
+    private final java.util.Map<String, YamlConfiguration> bundles = new java.util.HashMap<>();
 
-    /** @param core the link to Vystorm Core 0.64.0+, or null: the texts are then English */
+    private String bundled(CommandSender viewer, String key) {
+        if (viewer instanceof org.bukkit.entity.Player player) {
+            String locale = java.util.Objects.toString(player.getLocale(), "").toLowerCase(java.util.Locale.ROOT).replace('-', '_');
+            String language = locale.split("_", 2)[0];
+            String file = switch (language) {
+                case "fr", "it", "ru", "de" -> language;
+                case "zh" -> "zh_cn";
+                case "pt" -> "pt_br";
+                default -> "en";
+            };
+            if (!file.equals("en")) {
+                var bundle = bundles.computeIfAbsent(file, id -> resource(plugin, "lang/" + id + ".yml"));
+                return bundle.getString(key, bundledEnglish.getString(key, key));
+            }
+        }
+        return bundledEnglish.getString(key, key);
+    }
+
+    /** @param core the link to Vystorm Core 0.64.0+, or null for the standalone language bundles */
     VeinsTexts(JavaPlugin plugin, CoreLink core) {
         this.core = core;
         this.plugin = plugin;
@@ -62,7 +81,7 @@ final class VeinsTexts {
         String custom = custom(key);
         if (custom != null) return custom;
         if (lang != null) return CoreTexts.plain(lang, viewer, key);
-        return bundledEnglish.getString(key, key);
+        return bundled(viewer, key);
     }
 
     /** Sends a chat line with the plugin prefix. */
@@ -76,7 +95,7 @@ final class VeinsTexts {
     Component component(CommandSender viewer, String key, Object... args) {
         String custom = custom(key);
         if (custom != null || lang == null) {
-            String text = custom != null ? custom : bundledEnglish.getString(key, key);
+            String text = custom != null ? custom : bundled(viewer, key);
             return net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(fill(text, args));
         }
         Object[] pairs = new Object[args.length * 2];

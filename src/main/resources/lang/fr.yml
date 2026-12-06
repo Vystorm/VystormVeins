@@ -17,7 +17,7 @@ preview-needed: <red>Cours /vveins preview first et rester dans le même morceau
 preview-material: '<gray>  {0}: <yellow>{1}</yellow> blocs prévus'
 preview-material-more: <gray>  Plus {0} autres matériaux.
 applied: '<green>Fait: {0} minerais enlevés, {1} blocs placés.'
-usage: <gray>/vveins status | reload | preview | apply | cancel
+usage: "<gray>/{0} {1}"
 cancelled: <gray>Aperçu rejeté. Aucun bloc n'a changé.
 failed: <red>Ça a échoué. Les détails sont dans le journal du serveur.
 reload-failed: '<red>Configuration invalide, les paramètres précédents restent actifs: {0}'
@@ -29,9 +29,9 @@ status-regrowth-off: '<gray>Recroissance: éteint.'
 status-prospecting: '<gray>Barre de prospection: marche (sneak + clic droit avec {0}, rayon {1} blocs).'
 status-prospecting-off: '<gray>Barre de prospection: éteint.'
 status-prospecting-hidden: '<gray>Caché de la tige: {0}.'
-prospect-header: '<gold>Les interrupteurs à tige (radius {0} blocs):'
-prospect-line: '<gray>  <yellow>{0}</yellow>: {1} blocs, {2} – {3} dans la gamme'
-prospect-none: '<gray>La tige reste immobile : pas de minerai dans les {0} blocs.'
+prospect-header: "<gold>La baguette réagit dans un rayon de {0} blocs."
+prospect-line: "<gray><yellow>{0}</yellow> à {1} blocs, {2} · {3} détectés"
+prospect-none: "La baguette ne détecte rien dans un rayon de {0} blocs."
 prospect-cooldown: <red>La tige a besoin de {0} s pour s'installer.
 directions:
   N: nord
@@ -56,9 +56,9 @@ ore-names:
   lapis: Lapis Lazuli
   diamond: Diamant
   emerald: Émeraude
-  nether_gold: Or doux
-  nether_quartz: Vers le bas Quartz
-  ancient_debris: Anciens débris
+  nether_gold: Or du Nether
+  nether_quartz: Quartz du Nether
+  ancient_debris: Débris antiques
 veinmine-regrowth: <gray>L'extraction de la veine a laissé {0} blocs de minerai debout afin que cette veine puisse repousser.
 veinmine-tool: '<red>L''exploitation de la veine s''est arrêtée après {0} blocs : votre pioche est presque cassée.'
 status-veinmine: '<gray>Mines de veines: sur (jusqu''à {0} blocs, {1}).'
@@ -78,9 +78,9 @@ map-cooldown: <red>La carte du minerai peut être redessinée en {0} s.
 map-menu-title: Carte du minerai
 map-menu-description: Quels minerais sont dans les morceaux autour de vous
 map-title: Ore carte - nord est en haut
-map-hint: <gray>Tu veux un tableau plus grand ?
-map-button: '[Ore map]'
-map-button-hover: Montrez les minerais dans les morceaux autour de vous
+map-hint: "<gray>Voir la carte des minerais ?"
+map-button: '[Carte des minerais]'
+map-button-hover: "Voir les minerais des chunks voisins"
 map-tile: '<yellow>{0}: {1}'
 map-here: '<green>Vous êtes ici – <yellow>{0}: {1}'
 map-empty: <gray>Pas de minerai
@@ -109,6 +109,11 @@ veinmine-server-off: <gray>L'extraction Vein est actuellement désactivée sur c
 veinmine-usage: <gray>/veinmine
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Afficher toutes les familles et les règles
     aliases: []
     usage: ""
     name: veinjournal
@@ -129,6 +134,11 @@ commands:
         name: preview
         aliases: []
         description: Aperçu régénérant les minerais de votre morceau (valable pour 30 secondes)
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Ouvrir le menu de prévisualisation du chunk"
       apply:
         name: apply
         aliases: []
@@ -175,6 +185,7 @@ map-panel-filter: "Filtre de minerai"
 feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 feature-needs: "<red>Cela nécessite « {1} » ({0}), qui est désactivé sur ce serveur."
 switch-names:
+  regrowth-master: Repousse globale
   generation: "Filons dans les nouveaux chunks"
   replace-coal: "Remplacer le minerai de charbon"
   replace-iron: "Remplacer le minerai de fer"
@@ -199,6 +210,7 @@ switch-names:
   rankings: "Classements"
   tutorial: "Tutoriel"
 switches:
+  regrowth-master: Suspend ou reprend la repousse de tous les gisements, exceptions comprises.
   generation: "Filons dans les nouveaux chunks (la génération elle-même)"
   replace-coal: "Retirer le minerai de charbon vanilla des nouveaux chunks"
   replace-iron: "Retirer le minerai de fer vanilla des nouveaux chunks"
@@ -221,7 +233,7 @@ switches:
   regrowth: "Filons qui repoussent (nécessite Vystorm Core)"
   journal: "Journal de minage"
   rankings: "Classement veins:mined pour les panneaux et les placeholders (nécessite Vystorm Core 0.67.0)"
-  tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
+  tutorial: Tutoriel dans le menu principal
 placeholder:
   journal_total: "Toutes les découvertes de minerai du joueur"
   journal_discovered: "Familles de minerai découvertes par le joueur"
@@ -263,3 +275,40 @@ area-flag:
   mining-claims-desc: "Les joueurs ne peuvent pas réserver de filon en cliquant sur du minerai ici."
   prospecting: "Prospection"
   prospecting-desc: "Les joueurs ne peuvent pas rechercher de minerai ici avec la baguette de prospection."
+command-usage: "Utilisation : {0}"
+claim-confirm: "Libérer {0} blocs de {1} pour les autres mineurs ? Répétez /veinclaim release dans les 15 secondes."
+claim-changed: "Votre concession a changé. Vérifiez-la."
+map-scanning: "Analyse des chunks voisins…"
+map-scanning-busy: "Analyse en cours."
+map-refresh-wait: "Relancer ({0} s)"
+map-filter-miss: "Aucun minerai de type {0}"
+map-hub: "Accueil"
+mine-description: "Consultez vos préférences, votre journal et votre concession."
+preview-apply: "Appliquer la régénération ?"
+preview-summary: "Chunk {0}/{1} : retirer {2} minerais et placer {3} blocs. Sauvegardez le monde avant de confirmer."
+apply-button: "Appliquer"
+cancel-button: "Annuler"
+claim-replace: "Cliquez encore sur ce minerai sous 15 secondes pour remplacer votre concession de {0} blocs de {1}."
+prospect-incomplete: "Aucun signal dans un rayon de {0} blocs. Certains chunks étaient déchargés."
+guard-override: "Pour miner un seul bloc, désactivez le minage de filon avec /veinmine."
+batch-limit: "Limite de {0} blocs supplémentaires atteinte."
+map-restricted: "Zone de prospection restreinte"
+journal-full: "Le registre historique de ce chunk est plein."
+preview-inhabited: "Ce chunk a été habité. Les anciennes constructions peuvent ressembler à la roche naturelle."
+journal-more: "Toutes les familles et règles : /veinjournal full"
+core-contact: "Il faut {0} mineurs dans un rayon de {1} blocs. Présents : {2}."
+feedback-on: "{0} activé."
+feedback-off: "{0} désactivé."
+reward-xp: "Filon profond : +{0} XP"
+seed-warning: "Briser ce bloc épuisera le filon. Laissez-en au moins {0}."
+staff-confirm: "Répétez /veinclaimadmin release pour libérer la concession de {0}."
+staff-released: "Concession de {0} libérée."
+claim-target-none: "Aucune concession sur ce bloc."
+reconcile-usage: "Utilisez /veinreconcile avec un joueur connecté et un classement actif."
+reconciled: "{0} : score corrigé de {1} à {2}."
+preset-plan: "{0} modifications. Appliquer avec /veinpreset {1} apply."
+guide-rod: "Faites un clic droit avec {0} pour prospecter."
+guide-crouch: "Accroupissez-vous pendant cette action."
+guide-mine: "Une pioche adaptée brise jusqu’à {0} blocs supplémentaires. /veinmine active ou désactive ce mode."
+scan-origin: "Origine du relevé : chunk {0}, {1}"
+veinmine-intro: "Le minage de filon peut briser {0} blocs supplémentaires et use la pioche à chaque bloc. Basculez avec /veinmine."

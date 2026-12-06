@@ -47,11 +47,33 @@ final class CoreLink {
         return CoreApi.has(CoreApi.Capability.AREA_FLAGS) ? new VeinsFlags.Registered(core, plugin) : VeinsFlags.NONE;
     }
 
+    java.util.function.Predicate<Generation.Position> editable(VeinsPlugin plugin, org.bukkit.entity.Player player, int x, int z) {
+        if (!CoreApi.has(CoreApi.Capability.EDIT_ASK)) return p -> true;
+        var world = player.getWorld();
+        var verdict = core.area().mayEdit(new Vystorm.vystorm_core.blocks.EditAsk(plugin, player.getUniqueId(),
+                world, x, z, world.getMinHeight(), world.getMaxHeight() - 1));
+        if (verdict instanceof Vystorm.vystorm_core.blocks.EditVerdict.Partial partial)
+            return p -> partial.allowed().allowed(p.x(), p.y(), p.z());
+        return p -> verdict instanceof Vystorm.vystorm_core.blocks.EditVerdict.Allow;
+    }
+
     /** Update check in /vadmin. */
     void registerUpdates(VeinsPlugin plugin) { core.admin().updates().spigot(plugin, 139880); }
 
+    void registerPreview(VeinsPlugin plugin) {
+        if (!plugin.on(Feature.CHUNK_PREVIEW)) {
+            core.admin().unregister(plugin);
+            return;
+        }
+        core.admin().register(plugin, new Vystorm.vystorm_core._uiMethods.admin.AdminModule(
+                "veins", plugin.texts().ref("switch-names.chunk-preview"), plugin.getName(),
+                "vveins", "vystormveins.admin", "vveins preview menu", java.util.List.of()));
+    }
+
     /** config.yml in Core's config menu; {@code reload} runs after a change. */
     void registerConfigMenu(VeinsPlugin plugin, Runnable reload) { core.settings().config().registerAll(plugin, reload, false); }
+
+    void hideTutorial(VeinsPlugin plugin) { core.gui().unregisterMenu(plugin, "tutorial"); }
 
     void registerTutorial(VeinsPlugin plugin) { core.registerTutorial(plugin); }
 
@@ -156,8 +178,8 @@ final class CoreLink {
             // A readable name instead of the key path ("Replace natural › Diamond") in /vadmin features (1.22.1).
             String label = ref == null ? null : ref.apply(feature.label());
             config.feature(plugin, feature.path, label, description);
-            if (feature.needsRestart())
-                config.activation(plugin, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RESTART);
+            if (feature == Feature.TUTORIAL)
+                config.activation(plugin, feature.path, Vystorm.vystorm_core._uiMethods.settings.SettingPolicy.Activation.RELOAD);
         }
     }
 }

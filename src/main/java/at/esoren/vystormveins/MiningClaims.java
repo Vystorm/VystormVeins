@@ -5,7 +5,7 @@ import java.util.*;
 /**
  * Mining claims: a player reserves the ore vein they found for a while. Each claim is a set of block positions with an
  * owner and an end time; one claim per player (a new one replaces the old), no block in two claims. Expired claims are
- * ignored and dropped on the next change. In memory only – claims end with a restart. Pure data, server thread.
+ * ignored and dropped on the next change. Saved with absolute expiry across orderly restarts. Pure data, server thread.
  */
 final class MiningClaims {
     /** A claimed vein; {@code blocks} are packed positions ({@link #key}). */
@@ -72,6 +72,44 @@ final class MiningClaims {
     /** Drops expired claims. */
     void prune(long now) {
         for (UUID owner : List.copyOf(byOwner.keySet())) if (byOwner.get(owner).until() <= now) release(owner);
+    }
+
+    void load(java.nio.file.Path file, long now) throws Exception {
+        if (!java.nio.file.Files.exists(file)) return;
+        var data = new org.bukkit.configuration.file.YamlConfiguration();
+        data.load(file.toFile());
+        MiningClaims restored = new MiningClaims();
+        for (String id : data.getKeys(false)) {
+            var row = java.util.Objects.requireNonNull(data.getConfigurationSection(id));
+            long until = row.getLong("until");
+            if (until <= now) continue;
+            var result = restored.claim(UUID.fromString(id), row.getString("name", id),
+                    UUID.fromString(row.getString("world")), java.util.Objects.requireNonNull(row.getString("family")),
+                    row.getLongList("blocks"), now, until);
+            if (!result.code.equals("ok")) throw new IllegalArgumentException("Invalid stored claim " + id);
+        }
+        clear();
+        byOwner.putAll(restored.byOwner);
+        owners.putAll(restored.owners);
+    }
+
+    void save(java.nio.file.Path file, long now) throws java.io.IOException {
+        prune(now);
+        var data = new org.bukkit.configuration.file.YamlConfiguration();
+        for (Claim claim : byOwner.values()) {
+            var row = data.createSection(claim.owner().toString());
+            row.set("name", claim.ownerName());
+            row.set("world", claim.world().toString());
+            row.set("family", claim.family());
+            row.set("until", claim.until());
+            row.set("blocks", List.copyOf(claim.blocks()));
+        }
+        var tmp = java.nio.file.Files.createTempFile(file.getParent(), "claims-", ".tmp");
+        try {
+            data.save(tmp.toFile());
+            java.nio.file.Files.move(tmp, file, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } finally { java.nio.file.Files.deleteIfExists(tmp); }
     }
 
     int size() { return byOwner.size(); }

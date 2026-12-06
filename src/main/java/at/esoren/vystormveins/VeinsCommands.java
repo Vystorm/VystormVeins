@@ -27,7 +27,8 @@ final class VeinsCommands {
                         .executes(ctx -> p.status(ctx.sender()))
                         .sub("status", s -> s.executes(ctx -> p.status(ctx.sender())))
                         .sub("reload", s -> s.executes(ctx -> p.reloadCommand(ctx.sender())))
-                        .sub("preview", s -> gate(s, p, live, Feature.CHUNK_PREVIEW).playerOnly().executes(ctx -> p.preview(ctx.player())))
+                        .sub("preview", s -> gate(s, p, live, Feature.CHUNK_PREVIEW).playerOnly().executes(ctx -> p.preview(ctx.player()))
+                                .sub("menu", m -> m.playerOnly().executes(ctx -> p.preview(ctx.player(), true))))
                         .sub("apply", s -> gate(s, p, live, Feature.CHUNK_PREVIEW).playerOnly().executes(ctx -> p.apply(ctx.player())))
                         .sub("cancel", s -> gate(s, p, live, Feature.CHUNK_PREVIEW).playerOnly().executes(ctx -> p.cancel(ctx.player())))
                         .build(),
@@ -39,6 +40,7 @@ final class VeinsCommands {
                         .build(),
                 gate(CommandSpec.command("veinjournal"), p, live, Feature.JOURNAL).permission("vystormveins.journal").playerOnly()
                         .executes(ctx -> p.journal(ctx.sender()))
+                        .sub("full", s -> s.executes(ctx -> p.fullJournal(ctx.sender())))
                         .build(),
                 gate(CommandSpec.command("veinclaim"), p, live, Feature.CLAIMS).permission("vystormveins.claim").aliases("schuerfrecht").playerOnly()
                         .executes(ctx -> p.claimCommand(ctx.sender(), false))

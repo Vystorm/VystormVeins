@@ -41,24 +41,60 @@ final class VeinMiner implements Listener {
         order.handle(BlockBreakEvent.class, EventOrder.Stage.FINISH, this::extraBroken);
     }
 
-    /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
-    public void broken(BlockBreakEvent event) {
+    private boolean eligible(BlockBreakEvent event, boolean tell) {
         Player player = event.getPlayer();
         VeinMining.Options options = plugin.veinMining();
-        if (!options.enabled() || busy.contains(player.getUniqueId()) || player.getGameMode() != GameMode.SURVIVAL
+        if (options == null || !options.enabled() || busy.contains(player.getUniqueId()) || player.getGameMode() != GameMode.SURVIVAL
                 || (options.sneak() && !player.isSneaking()) || !player.hasPermission("vystormveins.veinmine")
-                || !VeinMining.playerEnabled(player)) return;
+                || !VeinMining.playerEnabled(player)) return false;
         Block origin = event.getBlock();
         Set<String> extra = plugin.depositOres();
         String family = Prospecting.family(origin.getType().getKey().toString(), extra);
-        if (family == null || options.excluded().contains(family)) return;
+        if (family == null || options.excluded().contains(family)) return false;
         ItemStack tool = player.getInventory().getItemInMainHand();
-        if (!origin.isPreferredTool(tool) || plugin.denied(VeinsFlags.Key.VEIN_MINING, player, origin.getLocation(), true)) return;
+        if (!origin.isPreferredTool(tool) || plugin.denied(VeinsFlags.Key.VEIN_MINING, player, origin.getLocation(), tell)) return false;
+        return true;
+    }
+
+    void handleGuard(EventOrder order) { order.handle(BlockBreakEvent.class, EventOrder.Stage.ADJUST, this::guard); }
+
+    private void guard(BlockBreakEvent event) {
+        if (!eligible(event, false)) return;
+        Player player = event.getPlayer();
+        var options = plugin.veinMining();
+        if (options.respectRegrowth() && plugin.regrowth() != null && plugin.regrowth().lastSeed(event.getBlock())) {
+            event.setCancelled(true);
+            plugin.say(player, "veinmine-regrowth", 1);
+        } else if (options.protectTool() && worn(player.getInventory().getItemInMainHand())) {
+            event.setCancelled(true);
+            plugin.say(player, "veinmine-tool", 0);
+        } else return;
+        plugin.say(player, "guard-override");
+    }
+
+    private boolean worn(ItemStack tool) {
+        return tool.getItemMeta() instanceof Damageable damage && !damage.isUnbreakable()
+                && VeinMining.toolAtLimit(damage.getDamage(), damage.hasMaxDamage()
+                        ? damage.getMaxDamage() : tool.getType().getMaxDurability());
+    }
+
+    /** Stage OBSERVE, registered in {@link #handleBlockEvents}. */
+    public void broken(BlockBreakEvent event) {
+        if (!eligible(event, true)) return;
+        Player player = event.getPlayer();
+        VeinMining.Options options = plugin.veinMining();
+        Block origin = event.getBlock();
+        Set<String> extra = plugin.depositOres();
+        String family = Prospecting.family(origin.getType().getKey().toString(), extra);
         World world = origin.getWorld();
         List<int[]> vein = VeinMining.collect((x, y, z) -> world.isChunkLoaded(x >> 4, z >> 4)
                         ? world.getBlockAt(x, y, z).getType().getKey().toString() : null,
-                origin.getX(), origin.getY(), origin.getZ(), family, extra, options.maxBlocks(), world.getMinHeight(), world.getMaxHeight());
+                origin.getX(), origin.getY(), origin.getZ(), family, extra, options.maxBlocks() + 1, world.getMinHeight(), world.getMaxHeight());
         if (vein.isEmpty()) return;
+        if (!VeinsPlugin.feedback(player, "introduced")) {
+            plugin.say(player, "veinmine-intro", options.maxBlocks());
+            plugin.setFeedback(player, "introduced", true);
+        }
         Location drop = origin.getLocation().add(0.5, 0.5, 0.5);
         // Next tick: the first block is gone and every plugin has seen its break before the rest follows.
         plugin.getServer().getScheduler().runTask(plugin, () -> mine(player, world, family, extra, vein, options, drop));
@@ -100,12 +136,11 @@ final class VeinMiner implements Listener {
                 if (plugin.denied(VeinsFlags.Key.VEIN_MINING, player, block.getLocation(), false)) continue;
                 ItemStack tool = player.getInventory().getItemInMainHand();
                 if (!block.isPreferredTool(tool)) break;
-                if (options.protectTool() && tool.getItemMeta() instanceof Damageable damage
-                        && !damage.isUnbreakable() && VeinMining.toolAtLimit(damage.getDamage(),
-                                damage.hasMaxDamage() ? damage.getMaxDamage() : tool.getType().getMaxDurability())) { toolStop = true; break; }
+                if (options.protectTool() && worn(tool)) { toolStop = true; break; }
                 if (regrowth != null && regrowth.lastSeed(block)) { kept++; continue; }
                 hazard = MiningSafety.check(MiningSafety.world(world), at[0], at[1], at[2], world.getMaxHeight(), plugin.miningSafety());
                 if (hazard != null) { stoppedAt = at; break; }
+                if (mined >= options.maxBlocks()) { plugin.sayBar(player, "batch-limit", mined); break; }
                 if (player.breakBlock(block)) mined++;
             }
         } finally {

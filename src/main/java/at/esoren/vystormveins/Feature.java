@@ -38,6 +38,7 @@ enum Feature {
     CLAIMS("claims.enabled", true, null),
     DEEP_VEINS("deep-veins.enabled", true, null),
     /** Off by default; needs Vystorm Core. */
+    REGROWTH_MASTER("regrowth.master", true, null),
     REGROWTH("regrowth.enabled", false, null),
     JOURNAL("mining-journal.enabled", true, null),
     /** The ranking veins:mined in Core's placeholders (1.23.0); needs Vystorm Core 0.67.0, otherwise nothing is offered. */
@@ -46,7 +47,7 @@ enum Feature {
     TUTORIAL("tutorial.enabled", true, null);
 
     /** Keys that did not exist before 1.22.0; the plugin adds them to an existing config.yml with their comments. */
-    static final List<Feature> NEW_KEYS = List.of(GENERATION, CHUNK_PREVIEW, JOURNAL, RANKINGS, TUTORIAL);
+    static final List<Feature> NEW_KEYS = List.of(GENERATION, CHUNK_PREVIEW, JOURNAL, RANKINGS, TUTORIAL, REGROWTH_MASTER);
 
     final String path;
     /** The value a missing key has (today's behaviour). */

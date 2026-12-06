@@ -16,7 +16,10 @@ final class OreMap {
         }
     }
     /** Ore counts of one chunk; {@code loaded == false} means the chunk was not loaded and not scanned. */
-    record Tile(int chunkX,int chunkZ,boolean loaded,Map<String,Integer> ores) {
+    record Tile(int chunkX,int chunkZ,boolean loaded,Map<String,Integer> ores, boolean restricted) {
+        Tile(int chunkX,int chunkZ,boolean loaded,Map<String,Integer> ores) {
+            this(chunkX, chunkZ, loaded, ores, false);
+        }
         Tile { ores=Collections.unmodifiableMap(new LinkedHashMap<>(ores)); }
         int count(String family) { return family==null?ores.values().stream().mapToInt(Integer::intValue).sum():ores.getOrDefault(family,0); }
         /** The family shown on the tile: the filtered one, or the most frequent one; null when there is nothing to show. */

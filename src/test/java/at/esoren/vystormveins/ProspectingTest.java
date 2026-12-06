@@ -8,6 +8,17 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class ProspectingTest {
+    @Test void clientOreNamesUseBlockTranslationKeys() {
+        assertEquals("block.minecraft.nether_quartz_ore", Prospecting.translationKey("nether_quartz"));
+        assertEquals("block.minecraft.ancient_debris", Prospecting.translationKey("ancient_debris"));
+        assertEquals("block.minecraft.raw_iron_block", Prospecting.translationKey("minecraft:raw_iron_block"));
+    }
+
+    @Test void radiusIncludesSurfaceButExcludesCubeCorners() {
+        var finds = Prospecting.rodScan((x,y,z) -> x == 3 && y == 0 ? "minecraft:iron_ore" : null,
+                0,0,0,3,-4,4,Set.of());
+        assertEquals(1, finds.getFirst().count());
+    }
     private static Prospecting.Lookup world(Map<String,String> blocks) {
         return (x,y,z) -> blocks.getOrDefault(x+","+y+","+z,"minecraft:stone");
     }

@@ -45,7 +45,7 @@ class OreMapPanelTest {
         assertFalse(detail.contains("Iron"), detail);
         assertTrue(doc.toString().contains("Counts ores from Y -32 to Y -16."), doc.toString());
         assertEquals("all", PanelTesting.find(doc, "filter").get("value").getAsString());
-        assertEquals("Scan again", PanelTesting.plain(PanelTesting.find(doc, "refresh").get("label")));
+        assertEquals("Scan again (30 s)", PanelTesting.plain(PanelTesting.find(doc, "refresh").get("label")));
     }
 
     @Test void givenUnloadedChunk_whenSelected_thenNoCountsAndDirectionIsDisabled() {
@@ -98,6 +98,12 @@ class OreMapPanelTest {
                 if (!List.class.isAssignableFrom(field.getType())) continue;
                 field.setAccessible(true);
                 for (Object child : (List<?>) field.get(node)) {
+                    if (child instanceof Object[] tab && tab.length == 4 && tab[3] instanceof List<?> elements) {
+                        for (Object content : elements) {
+                            Object found = element(content, id);
+                            if (found != null) return found;
+                        }
+                    }
                     if (!(child instanceof Ui.Element<?>)) continue;
                     Object found = element(child, id);
                     if (found != null) return found;
@@ -129,7 +135,7 @@ class OreMapPanelTest {
         verify(action, never()).refresh();
     }
 
-    @Test void givenRescanAction_whenAllowed_thenClosesBeforeHandingOver() throws Exception {
+    @Test void givenRescanAction_whenAllowed_thenKeepsCurrentView() throws Exception {
         var panel = OreMapPanel.panel(overview("22", null), texts("en"), actions);
         var action = mock(PanelAction.class); var player = mock(Player.class);
         when(action.player()).thenReturn(player);
@@ -139,8 +145,8 @@ class OreMapPanelTest {
         verify(action, never()).closeAndThen(any());
         when(actions.check(player)).thenReturn(Result.ok());
         assertTrue(refresh.handle(action).success());
-        verify(action).closeAndThen(any());
-        verify(actions, never()).rescan(any());
+        verify(action, never()).closeAndThen(any());
+        verify(actions).rescan(player);
     }
 
     private static VeinsPlugin plugin() {
@@ -227,8 +233,128 @@ class OreMapPanelTest {
             assertFalse(describe.handle(action).success());
             Ui.Click refresh = (Ui.Click) handler(rendered, "refresh");
             assertTrue(refresh.handle(action).success(), "An expired scan must still allow rescanning");
-            verify(action).closeAndThen(any());
+            verify(menu).open(player);
         }
+    }
+
+    @Test void previewDialogButtonsCarryTheDisplayedPreview() {
+        var plugin = plugin();
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        var menu = new OreMapMenu(plugin, core);
+        var player = player();
+        when(core.compat().server().hasDialogs()).thenReturn(true);
+        var preview = new VeinsPlugin.Preview(UUID.randomUUID(), -2, 4, null, Long.MAX_VALUE);
+        menu.confirmPreview(player, preview, 12, 3);
+        var capture = org.mockito.ArgumentCaptor.forClass(Vystorm.vystorm_core.compat.dialog.DialogRequest.class);
+        verify(core.dialogs()).open(eq(plugin), eq(player), capture.capture());
+        var dialog = capture.getValue();
+        assertFalse(dialog.valid().test(player));
+        when(player.hasPermission("vystormveins.admin")).thenReturn(true);
+        assertTrue(dialog.valid().test(player));
+        verify(plugin.texts()).component(player, "preview-summary", -2, 4, 12, 3);
+        dialog.buttons().getFirst().action().accept(player, null);
+        dialog.cancel().run();
+        verify(plugin).finishPreview(player, preview, true);
+        verify(plugin).finishPreview(player, preview, false);
+    }
+
+    @Test @SuppressWarnings("unchecked")
+    void hubTabReturnsThroughTheHubAction() throws Exception {
+        var panel = OreMapPanel.panel(overview("22", null), texts("en"), actions);
+        var tab = (Ui.Change<String>) handler(panel, "views");
+        var action = mock(PanelAction.class);
+        var player = player();
+        doAnswer(call -> {
+            call.<java.util.function.Consumer<Player>>getArgument(0).accept(player);
+            return null;
+        }).when(action).closeAndThen(any());
+        tab.handle(action, "hub");
+        verify(actions).hub(player);
+    }
+
+    @Test void personalMenuOpensWithoutMapPermissionOrStartingAScan() {
+        VeinsPlugin plugin = plugin();
+        var menu = mock(OreMapMenu.class);
+        var panels = mock(Panels.class);
+        var player = player();
+        when(player.hasPermission("vystormveins.map")).thenReturn(false);
+        when(menu.canMine(player)).thenReturn(true);
+        try (var factory = mockStatic(Panels.class)) {
+            factory.when(() -> Panels.of(plugin)).thenReturn(panels);
+            var screen = new OreMapPanel(plugin, menu, PanelsInterface.DEFAULT);
+            var capture = org.mockito.ArgumentCaptor.forClass(PanelSpec.class);
+            verify(panels).register(eq("my-mining"), capture.capture());
+            assertTrue(capture.getValue().access().test(player));
+            when(panels.open(player, "my-mining")).thenReturn(PanelOpenResult.NATIVE);
+            assertTrue(screen.openMine(player));
+            capture.getValue().fallback().accept(player);
+            verify(menu).mineChest(player);
+            verify(menu, never()).open(any());
+            verify(menu, never()).openChest(any());
+        }
+    }
+
+    @Test void chestConfirmationDisarmsOnAnotherActionAndOnChangedOrExpiredClaim() {
+        var view = view();
+        var claim = new MiningClaims.Claim(UUID.randomUUID(), "miner", view.world, "iron", 90000, Set.of(1L));
+        view.displayed = claim;
+        for (int action : List.of(49, OreMapMenu.JOURNAL, OreMapMenu.VEIN)) {
+            assertFalse(view.confirmClaim(claim, 0));
+            view.disarmUnlessClaim(action);
+            assertFalse(view.confirmClaim(claim, 1));
+            assertTrue(view.confirmClaim(claim, 2));
+        }
+        assertFalse(view.confirmClaim(claim, 0));
+        assertFalse(view.confirmClaim(claim, 15000));
+        var replacement = new MiningClaims.Claim(claim.owner(), "miner", view.world, "iron", 90000, Set.of(1L));
+        assertFalse(view.confirmClaim(replacement, 15001));
+        view.displayed = replacement;
+        assertFalse(view.confirmClaim(replacement, 15002));
+        assertTrue(view.confirmClaim(replacement, 15003));
+    }
+
+    @Test void scanFeedbackPrecedesSnapshotAndRepeatRequestsReuseThePendingJob() {
+        var plugin = mock(VeinsPlugin.class, RETURNS_DEEP_STUBS);
+        var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
+        var menu = new OreMapMenu(plugin, core);
+        var player = player();
+        when(plugin.isEnabled()).thenReturn(true);
+        when(plugin.oreMap()).thenReturn(new OreMap.Options(true, 1, 30000));
+        var world = mock(org.bukkit.World.class);
+        when(player.getWorld()).thenReturn(world);
+        when(player.getLocation()).thenReturn(new org.bukkit.Location(world, 0, 0, 0));
+        menu.open(player);
+        menu.open(player);
+        var order = inOrder(plugin, world);
+        order.verify(plugin).say(player, "map-scanning");
+        order.verify(world, atLeastOnce()).isChunkLoaded(anyInt(), anyInt());
+        order.verify(plugin).say(player, "map-scanning-busy");
+        verify(plugin.getServer().getScheduler()).runTaskAsynchronously(eq(plugin), any(Runnable.class));
+    }
+
+    @Test void aFailedSnapshotAllowsImmediateRetry() {
+        var plugin = mock(VeinsPlugin.class, RETURNS_DEEP_STUBS);
+        var menu = new OreMapMenu(plugin, mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS));
+        var player = player();
+        when(plugin.isEnabled()).thenReturn(true);
+        when(plugin.oreMap()).thenReturn(new OreMap.Options(true, 1, 30000));
+        when(player.getWorld()).thenThrow(new IllegalStateException("world unavailable"));
+        menu.open(player);
+        menu.open(player);
+        verify(plugin, times(2)).say(player, "map-scanning");
+        verify(plugin, times(2)).say(player, "failed");
+        verify(player, never()).closeInventory();
+    }
+
+    @Test void sharedTileLabelDistinguishesAFilterMissFromAnEmptyChunk() {
+        var plugin = mock(VeinsPlugin.class, RETURNS_DEEP_STUBS);
+        var menu = new OreMapMenu(plugin, mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS));
+        var player = player();
+        when(plugin.oreName(player, "diamond")).thenReturn("Diamond");
+        menu.emptyLabel(player, new OreMap.Tile(0, 0, true, Map.of("iron", 2)), true, "diamond");
+        verify(plugin.texts()).component(player, "map-filter-miss", "Diamond");
+        menu.emptyLabel(player, new OreMap.Tile(0, 0, true, Map.of()), true, "diamond");
+        verify(plugin.texts()).component(player, "map-here-empty");
     }
 
     /** Vystorm Core is a soft dependency: the classes that are always loaded must link without any Core class. */

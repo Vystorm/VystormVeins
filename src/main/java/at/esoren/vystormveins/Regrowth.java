@@ -25,12 +25,41 @@ final class Regrowth implements AutoCloseable {
     private final Map<String, Entry> index = new HashMap<>();
     private final ArrayDeque<RegrowthState.Vein> rotation = new ArrayDeque<>();
     private RegrowthState state;
-    private volatile boolean enabled, overflow;
+    private volatile boolean enabled;
+    private final java.util.concurrent.atomic.AtomicLong missedCells = new java.util.concurrent.atomic.AtomicLong();
+    private final java.util.concurrent.atomic.AtomicLong missedDeposits = new java.util.concurrent.atomic.AtomicLong();
+    private long nextOverflowReport;
+    private final Map<RegrowthState.Vein, Map<UUID, Long>> warnedMiners = new HashMap<>();
+    private boolean warnMiner(RegrowthState.Vein vein, UUID player) {
+        long now = System.currentTimeMillis();
+        var times = warnedMiners.computeIfAbsent(vein, ignored -> new HashMap<>());
+        times.values().removeIf(until -> until <= now);
+        return times.putIfAbsent(player, now + 30_000) == null;
+    }
+
+    void contact(org.bukkit.event.block.BlockDamageEvent event) {
+        var block = event.getBlock();
+        if (!lastSeed(block)) return;
+        var entry = entry(block);
+        var settings = options(entry.vein.deposit);
+        if (!warnMiner(entry.vein, event.getPlayer().getUniqueId())) return;
+        if (RegrowthOptions.languageText(settings.message())) plugin.say(event.getPlayer(), "seed-warning", entry.vein.required());
+        else if (!settings.message().isBlank()) event.getPlayer().sendMessage(settings.message()
+                .replace("{minimum}", String.valueOf(entry.vein.required()))
+                .replace("{remaining}", String.valueOf(entry.vein.cells.stream().filter(c -> c.state == 0).count()))
+                .replace("{node}", Objects.toString(entry.vein.deposit, "")));
+        if (settings.sound()) event.getPlayer().playSound(event.getPlayer().getLocation(), "minecraft:block.note_block.bass", 0.8f, 0.6f);
+    }
+
     private volatile Set<String> worlds = Set.of();
     private long lastSave;
     private volatile RegrowthOptions defaults = new RegrowthOptions(false, 60000, true, RegrowthOptions.DEFAULT_MESSAGE);
     private volatile Map<String, RegrowthOptions> options = Map.of();
     private int maxCells;
+    private static final int DEFERRED_CELLS = 8192;
+    private final Set<String> deferredPositions = new HashSet<>();
+    private boolean capacityChanged;
+    private boolean hasExhausted;
     private boolean dirty;
     /** The tracking limit was reached and said once on the console; cleared by a reload (configure). */
     private boolean limitHit, limitReported;
@@ -57,14 +86,22 @@ final class Regrowth implements AutoCloseable {
         // A malformed or unknown store aborts this feature; never overwrite it with an empty state.
         state = store.load();
         validate(state);
-        for (var vein : state.veins) addIndex(vein);
+        for (var vein : state.veins) {
+            addIndex(vein);
+            hasExhausted |= vein.exhausted;
+        }
+        for (var vein : state.deferred)
+            for (var cell : vein.cells) deferredPositions.add(vein.world + ":" + cell.key());
         tasks = taskGroups.of(plugin, "ore-regrowth");
         tasks.timer(20, 20, this::tick);
     }
     static void validate(RegrowthState state) {
         if (state == null || state.veins == null) throw new IllegalStateException("Invalid regrowth state");
         Set<String> positions = new HashSet<>();
-        for (var vein : state.veins) {
+        if (state.deferred == null || state.exhaustedSections == null
+                || state.exhaustedSections.values().stream().anyMatch(words -> words == null || words.length != 64))
+            throw new IllegalStateException("Invalid regrowth sections");
+        for (var vein : java.util.stream.Stream.concat(state.veins.stream(), state.deferred.stream()).toList()) {
             if (vein == null || vein.world == null || vein.cells == null || vein.cells.isEmpty()) throw new IllegalStateException("Invalid vein");
             UUID.fromString(vein.world);
             for (var cell : vein.cells) {
@@ -80,8 +117,10 @@ final class Regrowth implements AutoCloseable {
         Map<String, RegrowthOptions> overrides = new HashMap<>();
         for (var rule : settings.rules()) overrides.put(rule.id(), RegrowthOptions.read(plugin.getConfig(), "deposits." + rule.id() + ".regrowth", defaults));
         options = Map.copyOf(overrides);
-        enabled = defaults.enabled() || options.values().stream().anyMatch(RegrowthOptions::enabled);
+        enabled = plugin.getConfig().getBoolean("regrowth.master", true)
+                && (defaults.enabled() || options.values().stream().anyMatch(RegrowthOptions::enabled));
         worlds = settings.worlds();
+        capacityChanged = true;
         maxCells = Math.clamp(plugin.getConfig().getInt("regrowth.max-tracked-blocks", 100000), 100, 1000000);
         limitReported = false;
     }
@@ -111,7 +150,10 @@ final class Regrowth implements AutoCloseable {
     void generated(UUID world, List<Generation.OreCell> cells) {
         if (!enabled) return;
         var renewable = cells.stream().filter(c -> options(c.deposit()).enabled()).toList();
-        if (!renewable.isEmpty() && (renewable.size() > 8192 || !pending.offer(new Batch(world.toString(), renewable)))) overflow = true;
+        if (!renewable.isEmpty() && (renewable.size() > 8192 || !pending.offer(new Batch(world.toString(), renewable)))) {
+            missedCells.addAndGet(renewable.size());
+            missedDeposits.addAndGet(renewable.stream().map(Generation.OreCell::deposit).distinct().count());
+        }
     }
     private String key(String world, Block b) {
         return world + ":" + b.getX() + "," + b.getY() + "," + b.getZ();
@@ -123,18 +165,63 @@ final class Regrowth implements AutoCloseable {
         for (var cell : vein.cells) index.put(vein.world + ":" + cell.key(), new Entry(vein, cell));
         if (!vein.exhausted) rotation.add(vein);
     }
+    private void compactExhausted() {
+        if (!hasExhausted) return;
+        hasExhausted = false;
+        for (var it = state.veins.iterator(); it.hasNext();) {
+            var vein = it.next();
+            if (!vein.exhausted) continue;
+            state.compact(vein);
+            for (var cell : vein.cells) index.remove(vein.world + ":" + cell.key());
+            warnedMiners.remove(vein);
+            it.remove();
+            dirty = true;
+        }
+        rotation.removeIf(v -> v.exhausted);
+    }
+
+    private void backfill() {
+        if (state.deferred.isEmpty()) return;
+        compactExhausted();
+        for (var it = state.deferred.iterator(); it.hasNext();) {
+            var vein = it.next();
+            if (index.size() + vein.cells.size() > maxCells || !options(vein.deposit).enabled()) continue;
+            for (var cell : vein.cells) deferredPositions.remove(vein.world + ":" + cell.key());
+            it.remove();
+            vein.nextGrowth = System.currentTimeMillis() + options(vein.deposit).intervalMillis();
+            state.veins.add(vein);
+            addIndex(vein);
+            dirty = true;
+        }
+    }
+
     private void drain() {
+        if (enabled && capacityChanged) {
+            capacityChanged = false;
+            backfill();
+        }
         Batch batch;
         while ((batch = pending.poll()) != null) {
             for (var vein : RegrowthState.partition(batch.world(), batch.cells())) {
                 // Never reset a previously tracked position (including exhausted veins) with /apply. That is not a
                 // limit: before 1.22.2 it was reported as "tracking limit reached" on every /vveins apply.
-                if (vein.cells.stream().anyMatch(c -> index.containsKey(vein.world + ":" + c.key()))) continue;
+                if (vein.cells.stream().anyMatch(c -> index.containsKey(vein.world + ":" + c.key())
+                        || state.retired(vein.world, c) || deferredPositions.contains(vein.world + ":" + c.key()))) continue;
                 if (vein.cells.size() > 4096) {
-                    overflow = true;
+                    missedCells.addAndGet(vein.cells.size());
+                    missedDeposits.incrementAndGet();
                     continue;
                 }
+                if (index.size() + vein.cells.size() > maxCells) compactExhausted();
                 if (index.size() + vein.cells.size() > maxCells) {
+                    if (deferredPositions.size() + vein.cells.size() <= DEFERRED_CELLS) {
+                        state.deferred.add(vein);
+                        for (var cell : vein.cells) deferredPositions.add(vein.world + ":" + cell.key());
+                        dirty = true;
+                    } else {
+                        missedCells.addAndGet(vein.cells.size());
+                        missedDeposits.incrementAndGet();
+                    }
                     limitHit = true;
                     continue;
                 }
@@ -144,9 +231,10 @@ final class Regrowth implements AutoCloseable {
                 dirty = true;
             }
         }
-        if (overflow) {
-            overflow = false;
-            plugin.getLogger().warning("Regrowth could not take every new vein at once (very large vein or a full queue): some new veins remain non-renewable. Existing records are preserved.");
+        if (missedCells.get() > 0 && System.currentTimeMillis() >= nextOverflowReport) {
+            nextOverflowReport = System.currentTimeMillis() + 60_000;
+            plugin.getLogger().warning("Regrowth queue overflow: " + missedCells.getAndSet(0)
+                    + " generated ore blocks across " + missedDeposits.getAndSet(0) + " deposits missed tracking.");
         }
         if (limitHit) {
             limitHit = false;
@@ -154,8 +242,8 @@ final class Regrowth implements AutoCloseable {
             if (!limitReported) {
                 limitReported = true;
                 plugin.getLogger().warning("Regrowth tracking limit reached: " + index.size() + " of " + maxCells
-                        + " original blocks are tracked (regrowth.max-tracked-blocks, at most 1000000). Newly found veins stay"
-                        + " non-renewable; existing records are preserved. Shown once until the next start or /vveins reload.");
+                        + " original blocks are tracked (regrowth.max-tracked-blocks, at most 1000000). Up to 8192 original cells wait for capacity;"
+                        + " existing records are preserved. Shown once until the next start or /vveins reload.");
             }
         }
     }
@@ -164,9 +252,15 @@ final class Regrowth implements AutoCloseable {
     }
     private void removed(Entry entry, boolean replaced) {
         if (entry == null || entry.vein.exhausted) return;
+        if (!enabled || !options(entry.vein.deposit).enabled()) {
+            entry.vein.reconcilePause = true;
+            dirty = true;
+            return;
+        }
         if (replaced) entry.cell.state = 2;
         else if (entry.cell.state == 0) entry.cell.state = 1;
         entry.vein.checkSeeds();
+        if (entry.vein.exhausted) { hasExhausted = true; capacityChanged = true; }
         dirty = true;
     }
     /**
@@ -185,7 +279,9 @@ final class Regrowth implements AutoCloseable {
         removed(event.getBlock(), false);
         Entry entry = entry(event.getBlock());
         if (enabled && worlds.contains(event.getBlock().getWorld().getName()) && entry != null
-                && options(entry.vein.deposit).enabled() && !plugin.regrowthDenied(event.getBlock().getLocation()) && entry.vein.warningDue()) {
+                && options(entry.vein.deposit).enabled() && !plugin.regrowthDenied(event.getBlock().getLocation()) && entry.vein.cells.stream().filter(c -> c.state != 0).count() * 5 >= entry.vein.cells.size() * 4L
+                && warnMiner(entry.vein, event.getPlayer().getUniqueId())) {
+            entry.vein.warned = true;
             var settings = options(entry.vein.deposit);
             var player = event.getPlayer();
             long remaining = entry.vein.cells.stream().filter(c -> c.state == 0).count();
@@ -270,19 +366,29 @@ final class Regrowth implements AutoCloseable {
         }
     }
     private void grow(RegrowthState.Vein vein, long now) {
-        if (vein.exhausted || !options(vein.deposit).enabled()) return;
+        if (!enabled || vein.exhausted || !options(vein.deposit).enabled()) return;
         World world = Bukkit.getWorld(UUID.fromString(vein.world));
         if (world == null || !worlds.contains(world.getName())) return;
         for (var cell : vein.cells) if (!world.isChunkLoaded(cell.x>>4, cell.z>>4)) return;
         // Reconcile external changes before testing the original 10% threshold.
         for (var cell : vein.cells) {
-            if (cell.state == 0 && world.getBlockAt(cell.x, cell.y, cell.z).getType() != Material.matchMaterial(cell.material)) {
+            if (cell.state == 0 && (world.getBlockAt(cell.x, cell.y, cell.z).getType() != Material.matchMaterial(cell.material)
+                    || ChunkMarks.placed(world.getBlockAt(cell.x, cell.y, cell.z)))) {
                 cell.state = 2;
                 dirty = true;
             }
         }
         vein.checkSeeds();
+        if (vein.reconcilePause) {
+            if (vein.cells.stream().filter(c -> c.state == 0).count() < vein.required()) {
+                vein.nextGrowth = now + options(vein.deposit).intervalMillis();
+                return;
+            }
+            vein.reconcilePause = false;
+        }
         if (vein.exhausted) {
+            hasExhausted = true;
+            capacityChanged = true;
             dirty = true;
             return;
         }
@@ -291,7 +397,7 @@ final class Regrowth implements AutoCloseable {
         for (int i = 0; i < vein.cells.size(); i++) {
             int slot = Math.floorMod(vein.cursor++, vein.cells.size());
             var cell = vein.cells.get(slot);
-            if (cell.state != 1) continue;
+            if (cell.state == 0) continue;
             Block block = world.getBlockAt(cell.x, cell.y, cell.z);
             if (!air(block.getType())) {
                 cell.state = 2;
@@ -305,7 +411,10 @@ final class Regrowth implements AutoCloseable {
             plugin.getServer().getPluginManager().callEvent(event);
             if (event.isCancelled() || !air(block.getType()) || event.getNewState().getType() != Material.matchMaterial(cell.material)) continue;
             block.setType(Material.matchMaterial(cell.material), false);
+            if (DeepVeins.DEPOSIT.equals(vein.deposit)) CoreOrigins.record(block);
             cell.state = 0;
+            warnedMiners.remove(vein);
+            vein.warned = false;
             break;
         }
     }

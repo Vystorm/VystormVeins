@@ -11,6 +11,7 @@ final class Prospecting {
         String material(int x, int y, int z);
     }
     record Options(boolean enabled, Material item, boolean sneak, int radius, long cooldownMillis, boolean particles, int lines, Set<String> hidden) {
+        static final Options INVALID = new Options(false, Material.AMETHYST_SHARD, true, 10, 8000, false, 1, Set.of());
         static final Options DEFAULTS = new Options(true, Material.AMETHYST_SHARD, true, 10, 8000, true, 3, Set.of());
         Options {
             hidden = Set.copyOf(hidden);
@@ -18,7 +19,10 @@ final class Prospecting {
         static Options read(ConfigurationSection config) {
             String name = config.getString("prospecting.item", DEFAULTS.item.name());
             Material item = Material.matchMaterial(name);
-            if (item == null || item.isLegacy() || item == Material.AIR) throw new IllegalArgumentException("prospecting.item: unknown item " + name);
+            if (item == null || item.isLegacy() || item == Material.AIR || (org.bukkit.Bukkit.getServer() != null && !item.isItem())) throw new IllegalArgumentException("prospecting.item: unknown item " + name);
+            Object hidden = config.get("prospecting.hidden-ores");
+            if (hidden != null && (!(hidden instanceof List<?> list) || list.stream().anyMatch(value -> !(value instanceof String))))
+                throw new IllegalArgumentException("prospecting.hidden-ores: expected a list of ore names, got " + hidden);
             return new Options(config.getBoolean("prospecting.enabled", DEFAULTS.enabled), item,
                     config.getBoolean("prospecting.sneak", DEFAULTS.sneak),
                     Math.clamp(config.getInt("prospecting.radius", DEFAULTS.radius), 2, 16),
@@ -37,7 +41,7 @@ final class Prospecting {
                     continue;
                 }
                 Material block = Material.matchMaterial(name);
-                if (block == null || block.isLegacy() || block == Material.AIR) throw new IllegalArgumentException(path + ": unknown ore " + entry);
+                if (block == null || block.isLegacy() || block == Material.AIR || (org.bukkit.Bukkit.getServer() != null && !block.isBlock())) throw new IllegalArgumentException(path + ": unknown ore " + entry);
                 String key = block.getKey().toString();
                 String family = family(key, Set.of(key));
                 result.add(family);
@@ -54,6 +58,11 @@ final class Prospecting {
     private static final List<String> COMPASS = List.of("S", "SW", "W", "NW", "N", "NE", "E", "SE");
     private Prospecting() {}
 
+    static String translationKey(String family) {
+        if (family.contains(":")) return "block." + family.replace(':', '.');
+        return "block.minecraft." + (family.equals("ancient_debris") ? family : family + "_ore");
+    }
+
     /** Ore family of a block key, or null for non-ore blocks: deepslate and normal variants share one family. */
     static String family(String key, Set<String> extraOres) {
         if (key == null) return null;
@@ -67,6 +76,13 @@ final class Prospecting {
             }
         }
         return extraOres.contains(key) ? key : null;
+    }
+
+    static List<Find> rodScan(Lookup lookup, int ox, int oy, int oz, int radius, int minY, int maxY, Set<String> extraOres) {
+        return scan((x,y,z) -> {
+            int dx = x - ox, dy = y - oy, dz = z - oz;
+            return dx*dx + dy*dy + dz*dz <= radius*radius ? lookup.material(x,y,z) : null;
+        }, ox, oy, oz, radius, minY, maxY, extraOres);
     }
 
     /** Scans a cube around the origin, nearest block first per family; sorted by distance. */

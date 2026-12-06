@@ -114,6 +114,20 @@ class RegrowthTest {
         grow(); verify(world,never()).getBlockAt(anyInt(),anyInt(),anyInt());
         assertEquals(Material.AIR,materials.get(0).get());
     }
+    @Test void clearedObstructionCanGrowAgainAndMasterPausesBookkeeping() throws Exception {
+        mine(0);
+        materials.get(0).set(Material.WATER);
+        grow();
+        assertEquals(Material.WATER, materials.get(0).get());
+        materials.get(0).set(Material.AIR);
+        grow();
+        assertEquals(Material.IRON_ORE, materials.get(0).get());
+        plugin.getConfig().set("regrowth.master", false);
+        tracker.configure(new Settings(Set.of("world"), false, List.of()));
+        mine(1);
+        assertEquals(0, data().veins.getFirst().cells.get(1).state);
+    }
+
     @Test void buildsAndFluidsAreNotOverwritten() throws Exception {
         mine(0); materials.get(0).set(Material.CHEST); grow();
         assertEquals(Material.CHEST,materials.get(0).get());
@@ -186,6 +200,45 @@ class RegrowthTest {
         tracker.configure(new Settings(Set.of("world"),false,List.of())); vein(40,50);
         assertEquals(2,lines.size(),"a reload reports it again");
     }
+    @Test void overflowCountsMissedCellsAndLimitsWarningFrequency() {
+        var lines = warnings();
+        var large = java.util.stream.IntStream.range(0, 8193)
+                .mapToObj(x -> new Generation.OreCell(x,10,0,"minecraft:iron_ore")).toList();
+        tracker.generated(worldId, large);
+        tracker.counts();
+        tracker.generated(worldId, large);
+        tracker.counts();
+        assertEquals(1, lines.size());
+        assertTrue(lines.getFirst().contains("8193 generated ore blocks across 1 deposits"));
+    }
+
+    @Test void capacityIncreaseBackfillsDeferredCellsAcrossRestart() throws Exception {
+        plugin.getConfig().set("regrowth.max-tracked-blocks", 100);
+        tracker.configure(new Settings(Set.of("world"), false, List.of()));
+        vein(10, 70);
+        vein(20, 40);
+        assertEquals(1, data().deferred.size());
+        tracker.close();
+        tracker = new Regrowth(plugin, Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface.DEFAULT,
+                Vystorm.vystorm_core.schedule.TaskGroupInterface.DEFAULT);
+        plugin.getConfig().set("regrowth.max-tracked-blocks", 150);
+        tracker.configure(new Settings(Set.of("world"), false, List.of()));
+        assertEquals(120, tracker.counts()[2]);
+        assertTrue(data().deferred.isEmpty());
+    }
+
+    @Test void exhaustedPositionsSurviveCompactionAndCannotBeReseeded() throws Exception {
+        plugin.getConfig().set("regrowth.max-tracked-blocks", 100);
+        tracker.configure(new Settings(Set.of("world"), false, List.of()));
+        for (int x = 0; x < 10; x++) mine(x);
+        vein(10, 95);
+        assertEquals(95, tracker.counts()[2]);
+        assertFalse(data().exhaustedSections.isEmpty());
+        vein(0, 10);
+        assertEquals(95, tracker.counts()[2]);
+        assertTrue(data().deferred.isEmpty());
+    }
+
     @Test void externalRemovalOfLastSeedPreventsGrowth() throws Exception {
         for(int x=0;x<9;x++) mine(x);
         materials.get(9).set(Material.AIR); grow();

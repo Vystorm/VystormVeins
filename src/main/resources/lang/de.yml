@@ -15,7 +15,7 @@ preview-needed: "<red>Zuerst /vveins preview ausführen und im selben Chunk blei
 preview-material: "<gray>  {0}: <yellow>{1}</yellow> geplante Blöcke"
 preview-material-more: "<gray>  Dazu {0} weitere Materialien."
 applied: "<green>Fertig: {0} Erze entfernt, {1} Blöcke gesetzt."
-usage: "<gray>/vveins status | reload | preview | apply | cancel"
+usage: "<gray>/{0} {1}"
 cancelled: "<gray>Vorschau verworfen. Keine Blöcke geändert."
 failed: "<red>Vorgang fehlgeschlagen. Details stehen im Serverlog."
 reload-failed: "<red>Konfiguration ungültig, bisherige Einstellungen bleiben aktiv: {0}"
@@ -29,7 +29,7 @@ status-prospecting-off: "<gray>Wünschelrute: aus."
 status-prospecting-hidden: "<gray>Für die Wünschelrute ausgeblendet: {0}."
 prospect-header: "<gold>Die Wünschelrute schlägt aus (Umkreis {0} Blöcke):"
 prospect-line: "<gray>  <yellow>{0}</yellow>: {1} Blöcke, {2} – {3} Stück in Reichweite"
-prospect-none: "<gray>Die Wünschelrute bleibt ruhig: keine Erze im Umkreis von {0} Blöcken."
+prospect-none: "Die Rute hat im Umkreis von {0} Blöcken nichts erkannt."
 prospect-cooldown: "<red>Die Wünschelrute muss sich noch {0} s beruhigen."
 directions:
   N: nördlich
@@ -111,6 +111,11 @@ veinmine-usage: "<gray>/veinmine"
 
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: vollständig
+        description: Alle Familien und Journalregeln anzeigen
     aliases: [bergbaujournal]
     usage: ""
     name: bergbaujournal
@@ -131,6 +136,11 @@ commands:
         name: vorschau
         aliases: []
         description: "Vorschau: Erze deines Chunks neu erzeugen (30 Sekunden gültig)"
+        sub:
+          menu:
+            aliases: []
+            name: "menü"
+            description: "Chunk-Vorschau öffnen"
       apply:
         name: anwenden
         aliases: []
@@ -177,6 +187,7 @@ map-panel-filter: "Erzfilter"
 feature-off: "<red>Diese Funktion ist auf diesem Server ausgeschaltet."
 feature-needs: "<red>Dafür braucht es „{1}“ ({0}), das auf diesem Server ausgeschaltet ist."
 switch-names:
+  regrowth-master: Gesamtes Erz-Nachwachsen
   generation: "Erzadern in neuen Chunks"
   replace-coal: "Vanilla-Kohleerz ersetzen"
   replace-iron: "Vanilla-Eisenerz ersetzen"
@@ -201,6 +212,7 @@ switch-names:
   rankings: "Ranglisten"
   tutorial: "Tutorial"
 switches:
+  regrowth-master: Pausiert oder aktiviert alle Vorkommen einschließlich Ausnahmen.
   generation: "Erzadern in neuen Chunks (die Erzeugung selbst)"
   replace-coal: "Vanilla-Kohleerz aus neuen Chunks entfernen"
   replace-iron: "Vanilla-Eisenerz aus neuen Chunks entfernen"
@@ -223,7 +235,7 @@ switches:
   regrowth: "Nachwachsende Adern (braucht Vystorm Core)"
   journal: "Bergbaujournal"
   rankings: "Rangliste veins:mined für Tafeln und Platzhalter (braucht Vystorm Core 0.67.0)"
-  tutorial: "Tutorial im Hauptmenü (braucht einen Neustart)"
+  tutorial: Anleitung im Hauptmenü
 placeholder:
   journal_total: "Alle Erzfunde des Spielers"
   journal_discovered: "Erzfamilien, die der Spieler entdeckt hat"
@@ -265,3 +277,40 @@ area-flag:
   mining-claims-desc: "Spieler können hier keine Ader durch Anklicken von Erz reservieren."
   prospecting: "Erzsuche"
   prospecting-desc: "Spieler können hier mit der Suchrute nicht nach Erz suchen."
+command-usage: "Verwendung: {0}"
+claim-confirm: "{0} Blöcke {1} für andere freigeben? Wiederhole /veinclaim release innerhalb von 15 Sekunden."
+claim-changed: "Dein Schürfrecht hat sich geändert. Prüfe es erneut."
+map-scanning: "Chunks in der Nähe werden gescannt…"
+map-scanning-busy: "Scan läuft."
+map-refresh-wait: "Erneut scannen ({0} s)"
+map-filter-miss: "Kein {0}"
+map-hub: "Zentrale"
+mine-description: "Deine Bergbauoptionen, dein Tagebuch und dein Schürfrecht."
+preview-apply: "Chunk neu generieren?"
+preview-summary: "Chunk {0}/{1}: {2} Erze entfernen und {3} Blöcke setzen. Sichere die Welt vor dem Anwenden."
+apply-button: "Anwenden"
+cancel-button: "Abbrechen"
+claim-replace: "Klicke dieses Erz binnen 15 Sekunden erneut an, um deinen Anspruch auf {0} Blöcke {1} zu ersetzen."
+prospect-incomplete: "Die Rute hat in {0} Blöcken nichts erkannt. Einige Chunks waren nicht geladen."
+guard-override: "Für einen einzelnen Block schalte den Aderabbau mit /veinmine aus."
+batch-limit: "Limit von {0} zusätzlichen Blöcken erreicht."
+map-restricted: "Geschütztes Erkundungsgebiet"
+journal-full: "Das alte Fundregister dieses Chunks ist voll."
+preview-inhabited: "Spieler waren in diesem Chunk. Ältere Bauten können wie natürlicher Stein aussehen."
+journal-more: "Alle Familien und Regeln: /veinjournal full"
+core-contact: "Kern braucht {0} Bergleute im Umkreis von {1} Blöcken. Anwesend: {2}."
+feedback-on: "{0} eingeschaltet."
+feedback-off: "{0} ausgeschaltet."
+reward-xp: "Tiefenader: +{0} EP"
+seed-warning: "Dieser Abbau erschöpft die Ader. Lass mindestens {0} stehen."
+staff-confirm: "Wiederhole /veinclaimadmin release, um den Anspruch von {0} aufzuheben."
+staff-released: "Anspruch von {0} aufgehoben."
+claim-target-none: "Kein aktiver Anspruch am Zielblock."
+reconcile-usage: "Nutze /veinreconcile mit einem Online-Spieler bei aktiver Rangliste."
+reconciled: "{0}: Ranglistenwert von {1} auf {2} geändert."
+preset-plan: "{0} Änderungen. Anwenden mit /veinpreset {1} apply."
+guide-rod: "Mit {0} rechtsklicken, um Erz zu suchen."
+guide-crouch: "Dabei schleichen."
+guide-mine: "Mit passender Spitzhacke bis zu {0} weitere Erzblöcke abbauen. /veinmine schaltet dies um."
+scan-origin: "Messpunkt: Chunk {0}, {1}"
+veinmine-intro: "Aderabbau kann bis zu {0} weitere Blöcke abbauen. Jeder nutzt das Werkzeug ab. Umschalten mit /veinmine."

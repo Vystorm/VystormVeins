@@ -27,7 +27,8 @@ final class OreMapPanel implements OreMapMenu.Screen {
         /** "My mining" (1.24.0): the vein mining switch, as {@code /veinmine}. */
         Result veinMining(Player player, boolean on);
         /** "Release my claim" (1.24.0), as {@code /veinclaim release}. */
-        Result release(Player player);
+        Result release(Player player, MiningClaims.Claim claim);
+        void hub(Player player);
     }
 
     private final VeinsPlugin plugin;
@@ -43,17 +44,38 @@ final class OreMapPanel implements OreMapMenu.Screen {
         // /vmenu keeps its existing entry through OreMapMenu.open so it performs a fresh scan first.
         panels.register(NAME, PanelSpec.builder(plugin.texts().ref("map-menu-title"))
                 .access(p -> plugin.isEnabled() && plugin.oreMap().enabled() && p.hasPermission("vystormveins.map"))
-                .render(this::render)
+                .dialogFallback(true).render(this::render)
                 .fallback(p -> {
                     OreMapMenu.View view = views.get(p.getUniqueId());
                     if (view == null) menu.openChest(p); else menu.showChest(p, view);
                 }).build());
+        panels.register("my-mining", PanelSpec.builder(plugin.texts().ref("mine-tab")).access(menu::canMine)
+                .dialogFallback(true).render(ctx -> {
+                    Player player = ctx.player();
+                    Texts texts = (key, args) -> plugin.texts().component(player, key, args);
+                    return Panel.page(texts.text("mine-tab")).size(Panel.Size.LARGE)
+                            .child(mine(MyMining.of(plugin, player), texts, actions(null)).scrollY(320))
+                            .footer(Ui.button("hub").label(texts.text("map-hub")).onClick(a -> {
+                                a.closeAndThen(menu::hub); return Result.ok();
+                            }));
+                }).fallback(menu::mineChest).build());
     }
+
+    @Override public boolean openMine(Player player) { return panels.open(player, "my-mining") != PanelOpenResult.NONE; }
 
     @Override public boolean open(Player player, OreMapMenu.View view) {
         views.put(player.getUniqueId(), view);
         selected.put(player.getUniqueId(), Integer.toString(OreMap.CENTRE));
         return panels.open(player, NAME) != PanelOpenResult.NONE;
+    }
+
+    private void updateCountdown(Player player, OreMapMenu.View view) {
+        if (view.cooldownRefreshScheduled || menu.remaining(player) == 0) return;
+        view.cooldownRefreshScheduled = true;
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            view.cooldownRefreshScheduled = false;
+            if (player.isOnline() && views.get(player.getUniqueId()) == view) panels.refresh(player, NAME);
+        }, 20L);
     }
 
     @Override public void forget(UUID player) { views.remove(player); selected.remove(player); }
@@ -67,10 +89,11 @@ final class OreMapPanel implements OreMapMenu.Screen {
             return Panel.page(texts.text("map-menu-title")).child(Ui.text(texts.text("map-panel-expired")))
                     .footer(Ui.button("refresh").label(texts.text("map-refresh")).onClick(a -> {
                         Result checked = access(a.player());
-                        if (checked.success()) a.closeAndThen(menu::open);
+                        if (checked.success()) menu.open(a.player());
                         return checked;
                     }));
         }
+        updateCountdown(player, view);
         return panel(overview(player, view, texts), texts, actions(view));
     }
 
@@ -79,19 +102,20 @@ final class OreMapPanel implements OreMapMenu.Screen {
         for (int slot = 0; slot < view.tiles.size(); slot++) {
             OreMap.Tile tile = view.tiles.get(slot);
             String shown = tile.shown(view.filter);
-            Component subtitle = !tile.loaded() ? texts.text("map-unloaded")
-                    : shown == null ? texts.text(slot == OreMap.CENTRE ? "map-here-empty" : "map-empty")
-                    : texts.text(slot == OreMap.CENTRE ? "map-here" : "map-tile", plugin.oreName(player, shown), tile.count(shown));
+            Component subtitle = !tile.loaded() ? texts.text(tile.restricted() ? "map-restricted" : "map-unloaded")
+                    : shown == null ? menu.emptyLabel(player, tile, OreMapMenu.here(player, tile), view.filter)
+                    : texts.text(OreMapMenu.here(player, tile) ? "map-here" : "map-tile", plugin.oreName(player, shown), tile.count(shown));
             Map<String, Integer> ores = new LinkedHashMap<>();
             tile.ores().forEach((family, count) -> ores.put(plugin.oreName(player, family), count));
-            rows.add(new Row(Integer.toString(slot), texts.text("map-tile-chunk", tile.chunkX(), tile.chunkZ()), subtitle,
+            rows.add(new Row(Integer.toString(slot), texts.text(slot == OreMap.CENTRE ? "scan-origin" : "map-tile-chunk", tile.chunkX(), tile.chunkZ()), subtitle,
                     !tile.loaded() ? Material.BLACK_STAINED_GLASS_PANE : shown == null ? Material.MAP : OreMap.icon(shown),
                     tile.loaded(), ores));
         }
         Map<String, String> families = new LinkedHashMap<>();
         OreMap.families(view.tiles).forEach(family -> families.put(family, plugin.oreName(player, family)));
+        if (view.filter != null) families.putIfAbsent(view.filter, plugin.oreName(player, view.filter));
         return new Overview(rows, families, view.filter, selected.get(player.getUniqueId()), view.fromY, view.toY,
-                plugin.oreMap().cooldownMillis() / 1000, MyMining.of(plugin, player));
+                menu.remaining(player), MyMining.of(plugin, player));
     }
 
     private Result access(Player player) {
@@ -126,6 +150,7 @@ final class OreMapPanel implements OreMapMenu.Screen {
                 if (!family.equals("all") && !OreMap.families(view.tiles).contains(family))
                     return Result.error(plugin.word(player, "map-panel-expired"));
                 view.filter = family.equals("all") ? null : family;
+                menu.rememberFilter(player, view.filter);
                 return Result.ok();
             }
             public Result describe(Player player, String id) {
@@ -138,15 +163,12 @@ final class OreMapPanel implements OreMapMenu.Screen {
             }
             public void rescan(Player player) { menu.open(player); }
             public Result veinMining(Player player, boolean on) {
-                Result checked = check(player);
-                if (!checked.success()) return checked;
                 MyMining.setVeinMining(plugin, player, on);
                 return Result.ok();
             }
-            public Result release(Player player) {
-                Result checked = check(player);
-                if (!checked.success()) return checked;
-                MyMining.release(plugin, player);
+            public void hub(Player player) { menu.hub(player); }
+            public Result release(Player player, MiningClaims.Claim claim) {
+                plugin.releaseClaim(player, claim);
                 return Result.ok();
             }
         };
@@ -156,7 +178,7 @@ final class OreMapPanel implements OreMapMenu.Screen {
     static Ui.Box mine(MyMining m, Texts texts, Actions actions) {
         Ui.Box box = Ui.col().gap(6).id("my-mining");
         if (m.veinMining() != null) {
-            box.child(Ui.toggle("vein-mining", texts.text("mine-vein")).value(m.veinMining()).description(texts.text("mine-vein-text"))
+            box.child(Ui.toggle("vein-mining", texts.text("mine-vein")).disabled(m.serverOff()).value(m.veinMining()).description(texts.text("mine-vein-text"))
                     .onChange((a, on) -> {
                         Result result = actions.veinMining(a.player(), on);
                         if (result.success()) a.refresh();
@@ -184,7 +206,7 @@ final class OreMapPanel implements OreMapMenu.Screen {
                     .confirm(texts.text("mine-release"), m.claim() == null ? texts.text("claim-none")
                             : texts.text("mine-release-confirm", m.claim().blocks(), m.claim().ore()))
                     .onClick(a -> {
-                        Result result = actions.release(a.player());
+                        Result result = actions.release(a.player(), m.claim() == null ? null : m.claim().source());
                         if (result.success()) a.refresh();
                         return result;
                     }));
@@ -226,15 +248,21 @@ final class OreMapPanel implements OreMapMenu.Screen {
         data.families().forEach((id, name) -> filter.option(id, name, Ui.item(OreMap.icon(id))));
         Ui.Box map = Ui.col().gap(6).children(Ui.text(texts.text("map-info-band", data.fromY(), data.toY())), filter,
                 Ui.row().gap(8).children(Ui.col().grow(2).scrollY(300).child(list), detail));
-        Ui.Element<?> body = data.mine() == null || data.mine().empty() ? map
-                : Ui.tabs("views").tab("map", texts.text("mine-tab-map"), map).tab("mine", texts.text("mine-tab"), mine(data.mine(), texts, actions));
+        Ui.Tabs body = Ui.tabs("views").tab("map", texts.text("mine-tab-map"), map);
+        if (data.mine() != null && !data.mine().empty())
+            body.tab("mine", texts.text("mine-tab"), mine(data.mine(), texts, actions).scrollY(300));
+        body.lazyTab("hub", texts.text("map-hub")).onTab((a, tab) -> {
+            if ("hub".equals(tab)) a.closeAndThen(actions::hub);
+            return Result.ok();
+        });
         return Panel.page(texts.text("map-menu-title")).subtitle(texts.text("map-panel-subtitle"))
                 .icon(Ui.item(Material.FILLED_MAP)).size(Panel.Size.LARGE)
                 .children(body)
-                .footer(Ui.button("refresh").label(texts.text("map-refresh")).icon(Ui.item(Material.SPYGLASS)).primary()
-                                .tooltip(texts.text("map-refresh-hint", data.cooldownSeconds())).onClick(a -> {
+                .footer(Ui.button("refresh").label(data.cooldownSeconds() > 0
+                                ? texts.text("map-refresh-wait", data.cooldownSeconds()) : texts.text("map-refresh")).icon(Ui.item(Material.SPYGLASS)).primary()
+                                .onClick(a -> {
                                     Result checked = actions.check(a.player());
-                                    if (checked.success()) a.closeAndThen(actions::rescan);
+                                    if (checked.success()) { actions.rescan(a.player()); a.refresh(); }
                                     return checked;
                                 }),
                         Ui.button("close").label(texts.text("map-close")).ghost().onClick(a -> {

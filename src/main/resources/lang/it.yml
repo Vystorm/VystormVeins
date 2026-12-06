@@ -17,7 +17,7 @@ preview-needed: <red>Corri! /vveins preview first e rimanere nello stesso pezzo.
 preview-material: '<gray>  {0}: <yellow>{1}</yellow> blocchi pianificati'
 preview-material-more: <gray>  Più {0} altri materiali.
 applied: '<green>Fatto: {0} minerali rimossi, {1} blocchi posti.'
-usage: <gray>/vveins status | reload | preview | apply | cancel
+usage: "<gray>/{0} {1}"
 cancelled: <gray>L'anteprima e' stata scartata. Nessun blocco è cambiato.
 failed: <red>E' fallito. I dettagli sono nel registro server.
 reload-failed: '<red>Configurazione non valida, le impostazioni precedenti rimangono attive: {0}'
@@ -29,9 +29,9 @@ status-regrowth-off: <gray>Scendi.
 status-prospecting: '<gray>Asta di controllo: su (sneak + click destro con {0}, raggio {1} blocchi).'
 status-prospecting-off: '<gray>Prospecting rod: off.'
 status-prospecting-hidden: '<gray>Nascosto dalla canna: {0}.'
-prospect-header: '<gold>Le staffe asta (radius {0} blocchi):'
-prospect-line: '<gray>  <yellow>{0}</yellow>: {1} blocchi, {2} – {3} in gamma'
-prospect-none: '<gray>L''asta rimane ancora: nessun minerale entro {0} blocchi.'
+prospect-header: "<gold>La bacchetta rileva minerali entro {0} blocchi."
+prospect-line: "<gray><yellow>{0}</yellow> a {1} blocchi, {2} · {3} rilevati"
+prospect-none: "La bacchetta non rileva nulla entro {0} blocchi."
 prospect-cooldown: <red>L'asta ha bisogno di {0} s per risolvere.
 directions:
   N: nord
@@ -49,16 +49,16 @@ directions:
   below: proprio qui sotto
 ore-names:
   coal: Carbone
-  iron: Ferro da stiro
+  iron: Ferro
   copper: Rame
   gold: Oro
   redstone: Redstone
   lapis: Lapis Lazuli
   diamond: Diamante
   emerald: Smeraldo
-  nether_gold: Nether Gold
-  nether_quartz: Nero quarzo
-  ancient_debris: Debris antico
+  nether_gold: Oro del Nether
+  nether_quartz: Quarzo del Nether
+  ancient_debris: Detriti antichi
 veinmine-regrowth: <gray>L'estrazione mineraria di vena ha lasciato {0} blocchi di minerali in piedi in modo che questa vena
   possa crescere indietro.
 veinmine-tool: '<red>L''estrazione mineraria della vena si è fermata dopo {0} blocchi: il piccone è quasi rotto.'
@@ -79,9 +79,9 @@ map-cooldown: <red>La mappa del minerale può essere ridisegnata nel {0} s.
 map-menu-title: Mappa di Ore
 map-menu-description: Quali minerali si trovano nei pezzi intorno a te
 map-title: Mappa delle ore - nord è su
-map-hint: <gray>Vuoi la foto più grande?
-map-button: '[Ore map]'
-map-button-hover: Mostra i minerali nei pezzi intorno a te
+map-hint: "<gray>Aprire la mappa dei minerali?"
+map-button: '[Mappa dei minerali]'
+map-button-hover: "Mostra i minerali nei chunk vicini"
 map-tile: '<yellow>{0}: {1}'
 map-here: '<green>Tu sei qui <yellow>{0}: {1}'
 map-empty: <gray>No minerali
@@ -110,6 +110,11 @@ veinmine-server-off: <gray>L'estrazione di vena è attualmente disattivata su qu
 veinmine-usage: <gray>/veinmine
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Mostra tutte le famiglie e le regole
     aliases: []
     usage: ""
     name: veinjournal
@@ -130,6 +135,11 @@ commands:
         name: preview
         aliases: []
         description: Anteprima rigenerazione dei minerali del vostro pezzo (valida per 30 secondi)
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Apri il menu di anteprima del chunk"
       apply:
         name: apply
         aliases: []
@@ -176,6 +186,7 @@ map-panel-filter: "Filtro dei minerali"
 feature-off: "<red>Questa funzione è disattivata su questo server."
 feature-needs: "<red>Questo richiede «{1}» ({0}), che è disattivato su questo server."
 switch-names:
+  regrowth-master: Ricrescita globale
   generation: "Vene di minerale nei nuovi chunk"
   replace-coal: "Sostituire il carbone vanilla"
   replace-iron: "Sostituire il ferro vanilla"
@@ -200,6 +211,7 @@ switch-names:
   rankings: "Classifiche"
   tutorial: "Tutorial"
 switches:
+  regrowth-master: Sospende o riprende la ricrescita di tutti i giacimenti, incluse le eccezioni.
   generation: "Vene di minerale nei nuovi chunk (la generazione stessa)"
   replace-coal: "Togliere il carbone vanilla dai nuovi chunk"
   replace-iron: "Togliere il ferro vanilla dai nuovi chunk"
@@ -222,7 +234,7 @@ switches:
   regrowth: "Vene che ricrescono (serve Vystorm Core)"
   journal: "Diario di miniera"
   rankings: "Classifica veins:mined per bacheche e placeholder (richiede Vystorm Core 0.67.0)"
-  tutorial: "Tutorial nel menu principale (serve un riavvio)"
+  tutorial: Guida nel menu principale
 placeholder:
   journal_total: "Tutte le scoperte di minerale del giocatore"
   journal_discovered: "Famiglie di minerale scoperte dal giocatore"
@@ -264,3 +276,40 @@ area-flag:
   mining-claims-desc: "Qui i giocatori non possono prenotare un filone facendo clic sul minerale."
   prospecting: "Prospezione"
   prospecting-desc: "Qui i giocatori non possono cercare minerali con la bacchetta da prospezione."
+command-usage: "Uso: {0}"
+claim-confirm: "Liberare {0} blocchi di {1} per gli altri minatori? Ripeti /veinclaim release entro 15 secondi."
+claim-changed: "La tua concessione è cambiata. Controllala di nuovo."
+map-scanning: "Scansione dei chunk vicini…"
+map-scanning-busy: "Scansione in corso."
+map-refresh-wait: "Scansiona ({0} s)"
+map-filter-miss: "Nessun minerale di tipo {0}"
+map-hub: "Menu principale"
+mine-description: "Consulta le preferenze, il diario e la concessione."
+preview-apply: "Applicare la rigenerazione?"
+preview-summary: "Chunk {0}/{1}: rimuovi {2} minerali e posiziona {3} blocchi. Salva il mondo prima di confermare."
+apply-button: "Applica"
+cancel-button: "Annulla"
+claim-replace: "Fai di nuovo clic entro 15 secondi per sostituire la concessione di {0} blocchi di {1}."
+prospect-incomplete: "Nessun segnale entro {0} blocchi. Alcuni chunk non erano caricati."
+guard-override: "Per un solo blocco disattiva lo scavo in vena con /veinmine."
+batch-limit: "Raggiunto il limite di {0} blocchi aggiuntivi."
+map-restricted: "Area di prospezione riservata"
+journal-full: "Il vecchio registro del chunk è pieno."
+preview-inhabited: "Questo chunk è stato abitato. Le vecchie costruzioni possono sembrare roccia naturale."
+journal-more: "Tutte le famiglie e le regole: /veinjournal full"
+core-contact: "Servono {0} minatori entro {1} blocchi. Presenti: {2}."
+feedback-on: "{0} attivato."
+feedback-off: "{0} disattivato."
+reward-xp: "Vena profonda: +{0} PE"
+seed-warning: "Rompere questo blocco esaurirà la vena. Lasciane almeno {0}."
+staff-confirm: "Ripeti /veinclaimadmin release per liberare la concessione di {0}."
+staff-released: "Concessione di {0} liberata."
+claim-target-none: "Nessuna concessione su questo blocco."
+reconcile-usage: "Usa /veinreconcile con un giocatore online e la classifica attiva."
+reconciled: "{0}: punteggio aggiornato da {1} a {2}."
+preset-plan: "{0} modifiche. Applica con /veinpreset {1} apply."
+guide-rod: "Fai clic destro con {0} per cercare minerali."
+guide-crouch: "Accovacciati durante questa azione."
+guide-mine: "Un piccone adatto rompe fino a {0} blocchi extra. /veinmine cambia modalità."
+scan-origin: "Origine del rilevamento: chunk {0}, {1}"
+veinmine-intro: "Lo scavo in vena rompe fino a {0} blocchi extra e consuma il piccone per ciascuno. Usa /veinmine per alternare."

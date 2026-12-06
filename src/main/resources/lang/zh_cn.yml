@@ -15,7 +15,7 @@ preview-needed: "<red>请先执行 /vveins preview，并留在同一区块内。
 preview-material: "<gray>  {0}：计划放置 <yellow>{1}</yellow> 个方块"
 preview-material-more: "<gray>  另有 {0} 种材料。"
 applied: "<green>完成：已移除 {0} 个矿石，放置 {1} 个方块。"
-usage: "<gray>/vveins status | reload | preview | apply | cancel"
+usage: "<gray>用法：/{0} {1}"
 cancelled: "<gray>预览已放弃，没有方块被更改。"
 failed: "<red>操作失败，详情见服务器日志。"
 reload-failed: "<red>配置无效，继续使用之前的设置：{0}"
@@ -29,7 +29,7 @@ status-prospecting-off: "<gray>探矿杖：关闭。"
 status-prospecting-hidden: "<gray>探矿杖不显示：{0}。"
 prospect-header: "<gold>探矿杖颤动了（半径 {0} 格）："
 prospect-line: "<gray>  <yellow>{0}</yellow>：{1} 格，{2} – 范围内共 {3} 个"
-prospect-none: "<gray>探矿杖毫无动静：{0} 格内没有矿石。"
+prospect-none: "探矿杖在 {0} 格内没有探测到矿石。"
 prospect-cooldown: "<red>探矿杖需要 {0} 秒才能平静下来。"
 directions:
   N: 北方
@@ -111,6 +111,11 @@ veinmine-usage: "<gray>/veinmine"
 
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: 全部
+        description: 显示所有矿石种类和日志规则
     aliases: [采矿日志]
     usage: ""
     name: 采矿日志
@@ -131,6 +136,11 @@ commands:
         name: 预览
         aliases: []
         description: "预览重新生成你所在区块的矿石（30 秒内有效）"
+        sub:
+          menu:
+            aliases: []
+            name: "菜单"
+            description: "打开区块预览菜单"
       apply:
         name: 应用
         aliases: []
@@ -177,6 +187,7 @@ map-panel-filter: "矿石筛选"
 feature-off: "<red>此功能在本服务器上已关闭。"
 feature-needs: "<red>这需要 “{1}”（{0}），但它已在本服务器上关闭。"
 switch-names:
+  regrowth-master: 全局矿石再生
   generation: "新区块中的矿脉"
   replace-coal: "替换原版煤矿石"
   replace-iron: "替换原版铁矿石"
@@ -201,6 +212,7 @@ switch-names:
   rankings: "排名"
   tutorial: "教程"
 switches:
+  regrowth-master: 暂停或恢复所有矿床的再生，包括有单独设置的矿床。
   generation: "新区块中的矿脉（生成本身）"
   replace-coal: "从新区块移除原版煤矿石"
   replace-iron: "从新区块移除原版铁矿石"
@@ -223,7 +235,7 @@ switches:
   regrowth: "会再生的矿脉（需要 Vystorm Core）"
   journal: "采矿日志"
   rankings: "用于展板和占位符的排名 veins:mined（需要 Vystorm Core 0.67.0）"
-  tutorial: "主菜单中的教程（需要重启）"
+  tutorial: 主菜单中的教程
 placeholder:
   journal_total: "玩家的全部矿石发现"
   journal_discovered: "玩家发现的矿石种类数"
@@ -265,3 +277,40 @@ area-flag:
   mining-claims-desc: "玩家无法通过点击此处的矿石来预留矿脉。"
   prospecting: "探矿"
   prospecting-desc: "玩家无法在此使用探矿棒寻找矿石。"
+command-usage: "用法：{0}"
+claim-confirm: "要将 {0} 个{1}方块开放给其他矿工吗？请在 15 秒内再次输入 /veinclaim release。"
+claim-changed: "你的采矿权已变更，请重新查看。"
+map-scanning: "正在扫描附近的区块……"
+map-scanning-busy: "扫描正在进行。"
+map-refresh-wait: "重新扫描（{0} 秒）"
+map-filter-miss: "没有{0}"
+map-hub: "主菜单"
+mine-description: "查看采矿偏好、日志和采矿权。"
+preview-apply: "应用区块再生成？"
+preview-summary: "区块 {0}/{1}：移除 {2} 个矿石方块，放置 {3} 个方块。应用前请先备份世界。"
+apply-button: "应用"
+cancel-button: "取消"
+claim-replace: "在 15 秒内再次点击此矿石，替换你对 {0} 个{1}方块的采矿权。"
+prospect-incomplete: "在 {0} 格内没有探测到矿石。部分区块未加载。"
+guard-override: "要单独开采这一格，请先输入 /veinmine 关闭连锁挖矿。"
+batch-limit: "已达到单次额外开采 {0} 格的上限。"
+map-restricted: "限制探矿区域"
+journal-full: "此区块的旧发现记录已满。"
+preview-inhabited: "玩家曾在此区块活动，旧建筑可能与天然石块无法区分。"
+journal-more: "查看所有种类与规则：/veinjournal full"
+core-contact: "核心需要 {0} 名矿工在 {1} 格范围内，当前有 {2} 名。"
+feedback-on: "已开启 {0}。"
+feedback-off: "已关闭 {0}。"
+reward-xp: "深层矿脉：+{0} 经验"
+seed-warning: "开采此矿石会让矿脉枯竭，请保留至少 {0} 格。"
+staff-confirm: "再次输入 /veinclaimadmin release 以释放 {0} 的采矿权。"
+staff-released: "已释放 {0} 的采矿权。"
+claim-target-none: "目标方块没有有效采矿权。"
+reconcile-usage: "排行榜可用时，输入 /veinreconcile 加在线玩家名。"
+reconciled: "{0} 的排行榜计数从 {1} 改为 {2}。"
+preset-plan: "共 {0} 项更改，输入 /veinpreset {1} apply 应用。"
+guide-rod: "手持 {0} 右键探矿。"
+guide-crouch: "操作时请潜行。"
+guide-mine: "使用合适的镐最多可额外开采 {0} 个方块。输入 /veinmine 切换。"
+scan-origin: "扫描起点：区块 {0}，{1}"
+veinmine-intro: "连锁挖矿最多额外开采 {0} 格，每格消耗工具耐久。输入 /veinmine 切换。"

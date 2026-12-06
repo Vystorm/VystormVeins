@@ -91,6 +91,9 @@ class VeinsCommandsTest {
         verify(plugin).reloadCommand(admin);
         r.execute(admin, "vveins", new String[]{"preview"});
         verify(plugin).preview(admin);
+        assertTrue(r.suggest(admin, "vveins", new String[]{"preview", "m"}).contains("menü"));
+        r.execute(admin, "vveins", new String[]{"preview", "menu"});
+        verify(plugin).preview(admin, true);
         r.execute(admin, "vveins", new String[]{"apply"});
         verify(plugin).apply(admin);
         r.execute(admin, "vveins", new String[]{"cancel"});

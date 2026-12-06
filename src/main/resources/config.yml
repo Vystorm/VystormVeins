@@ -2,7 +2,7 @@
 # After editing: /vveins reload (or change values in /vadmin config VystormVeins).
 #
 # Every feature has an on/off switch. With Vystorm Core they are listed in /vadmin features; without Core set them
-# here and run /vveins reload. They apply at once, except tutorial.enabled (restart). A switched-off feature does
+# here and run /vveins reload. They apply on reload. A switched-off feature does
 # nothing and its commands answer "This feature is switched off on this server."; journals, regrowth data and the
 # veins in the world stay as they are.
 
@@ -105,9 +105,11 @@ deposits:
 # Records only newly generated/applied veins while enabled; existing terrain is not scanned.
 # Keep at least ceil(original vein size * 10%) to regrow. Below this threshold the vein is exhausted.
 regrowth:
+  # Pause all deposits, including per-deposit overrides, when false.
+  master: true
   enabled: false
-  # Once per vein at 80% mined / 20% left: three vanilla bass sounds, 6 ticks apart.
-  # Never rearms, including after regrowth or restart.
+  # At 80% mined, warn each miner at most once in 30 seconds. Growth rearms the warning.
+  # The sound plays three times, 6 ticks apart.
   warning-sound: true
   # "default" uses the language files (each player's language). Empty string disables the chat line.
   # Own text: placeholders {minimum}, {remaining}, {node}.
@@ -116,7 +118,8 @@ regrowth:
   # warning-sound and warning-message. Missing keys inherit these global defaults.
   # One block per vein per interval, only while its chunks are loaded. No offline catch-up.
   interval-seconds: 60
-  # Hard cap on original tracked cells, including exhausted veins, to bound memory/state size.
+  # Active cell budget. Exhausted positions compact into section bitmaps under pressure.
+  # Up to 8192 additional generated cells can wait for tracking capacity.
   max-tracked-blocks: 100000
 
 # Prospecting rod: sneak + right-click with the item shows the nearest ores around you with distance and direction,
@@ -124,8 +127,8 @@ regrowth:
 # Permission vystormveins.prospect (default: everyone). Searches vanilla ores and ores from deposits, loaded chunks only.
 # Mining claims: right-click an ore with the prospecting rod (without sneaking) to claim the connected vein for a while.
 # Others cannot mine its blocks until the claim ends; you, your party and admins (vystormveins.claim.bypass) can.
-# One claim per player; a new claim replaces the old one. /veinclaim shows it, /veinclaim release frees it.
-# Claims are kept in memory and end with a restart. Permission vystormveins.claim (default: everyone).
+# One claim per player; click the new vein twice to replace the old claim. /veinclaim shows it, /veinclaim release frees it.
+# Claims keep their expiry across restarts. Disabling claims releases them. Permission vystormveins.claim (default: everyone).
 claims:
   enabled: true
   # How long a claim lasts (1-240 minutes).
@@ -171,7 +174,7 @@ prospecting:
   # How many ore types one use lists (1 to 11)
   max-lines: 3
   # Ore types the rod never reports, e.g. [diamond, ancient_debris], so it is no x-ray for valuables.
-  # Vanilla names as in replace_natural or blocks from deposits. Default: none.
+  # Vanilla names as in replace_natural or blocks from deposits. New installs hide ancient debris; if neither config nor loaded defaults supplies a list, nothing is hidden.
   hidden-ores: [ancient_debris]
 
 # Vein mining: sneak + mine an ore with a fitting pickaxe to mine the whole connected vein (diagonals too, same ore).
@@ -227,6 +230,6 @@ mining-journal:
 rankings:
   enabled: true
 
-# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials; needs Core). Needs a server restart to apply.
+# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials; needs Core). Applies on reload.
 tutorial:
   enabled: true

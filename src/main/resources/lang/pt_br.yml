@@ -17,7 +17,7 @@ preview-needed: <red>Corra /vveins preview first e ficar no mesmo pedaço.
 preview-material: '<gray>  {0}: <yellow>{1}</yellow> Blocos planejados'
 preview-material-more: <gray>  Mais {0} outros materiais.
 applied: '<green>Feito: {0} minérios removidos, {1} blocos colocados.'
-usage: <gray>/vveins status | reload | preview | apply | cancel
+usage: "<gray>/{0} {1}"
 cancelled: <gray>Visualização descartada. Nenhum bloco mudou.
 failed: <red>Isso falhou. Os detalhes estão no registro do servidor.
 reload-failed: '<red>Configuração inválida, as configurações anteriores permanecem ativas: {0}'
@@ -29,9 +29,9 @@ status-regrowth-off: <gray>Rebrota.
 status-prospecting: '<gray>Vara de observação: no botão direito com {0}, raio {1} blocos.'
 status-prospecting-off: '<gray>Vara de observação: desligada.'
 status-prospecting-hidden: '<gray>Escondido da vara: {0}.'
-prospect-header: '<gold>A haste treme (rádio {0} blocos):'
-prospect-line: <gray>  <yellow>{0}</yellow>{1} blocos, {2} - {3} no alcance
-prospect-none: '<gray>A haste fica imóvel: sem minérios dentro de {0} quarteirões.'
+prospect-header: "<gold>A vara detectou minérios em um raio de {0} blocos."
+prospect-line: "<gray><yellow>{0}</yellow> a {1} blocos, {2} · {3} detectados"
+prospect-none: "A vara não detectou nada em um raio de {0} blocos."
 prospect-cooldown: <red>A haste precisa de {0} s para se estabelecer.
 directions:
   N: Norte
@@ -57,7 +57,7 @@ ore-names:
   diamond: Diamante
   emerald: Esmeralda
   nether_gold: Ouro Nether
-  nether_quartz: Quartzo Nether
+  nether_quartz: Quartzo do Nether
   ancient_debris: Debris Antigos
 veinmine-regrowth: <gray>A mineração de veias deixou {0} blocos de minério de pé para que esta veia possa crescer de volta.
 veinmine-tool: <red>A mineração de veias parou depois {0} Sua picareta está quase quebrada.
@@ -78,9 +78,9 @@ map-cooldown: <red>O mapa pode ser refeito em {0} s.
 map-menu-title: Ore map
 map-menu-description: Que minérios estão nos pedaços ao seu redor
 map-title: Ore map - o norte está acima
-map-hint: <gray>Quer o quadro geral?
-map-button: '[Ore map]'
-map-button-hover: Mostre os minérios ao seu redor
+map-hint: "<gray>Abrir o mapa de minérios?"
+map-button: '[Mapa de minérios]'
+map-button-hover: "Ver os minérios nos chunks próximos"
 map-tile: '<yellow>{0}: {1}'
 map-here: '<green>Você está aqui <yellow>{0}: {1}'
 map-empty: <gray>Sem minérios
@@ -109,6 +109,11 @@ veinmine-server-off: <gray>A mineração está desligada neste servidor, sua pre
 veinmine-usage: <gray>/veinmine
 commands:
   veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Mostrar todas as famílias e regras
     aliases: []
     usage: ""
     name: veinjournal
@@ -129,6 +134,11 @@ commands:
         name: preview
         aliases: []
         description: Visualização regenerando os minérios do seu pedaço (válido por 30 segundos)
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Abrir o menu de prévia do chunk"
       apply:
         name: apply
         aliases: []
@@ -175,6 +185,7 @@ map-panel-filter: "Filtro de minério"
 feature-off: "<red>Este recurso está desligado neste servidor."
 feature-needs: "<red>Isto precisa de “{1}” ({0}), que está desligado neste servidor."
 switch-names:
+  regrowth-master: Regeneração global
   generation: "Veios de minério em chunks novos"
   replace-coal: "Substituir o carvão vanilla"
   replace-iron: "Substituir o ferro vanilla"
@@ -199,6 +210,7 @@ switch-names:
   rankings: "Rankings"
   tutorial: "Tutorial"
 switches:
+  regrowth-master: Pausa ou retoma a regeneração de todas as jazidas, inclusive exceções.
   generation: "Veios de minério em chunks novos (a geração em si)"
   replace-coal: "Tirar o carvão vanilla de chunks novos"
   replace-iron: "Tirar o ferro vanilla de chunks novos"
@@ -221,7 +233,7 @@ switches:
   regrowth: "Veios que voltam a crescer (precisa do Vystorm Core)"
   journal: "Diário de mineração"
   rankings: "Ranking veins:mined para painéis e placeholders (requer Vystorm Core 0.67.0)"
-  tutorial: "Tutorial no menu principal (precisa reiniciar)"
+  tutorial: Tutorial no menu principal
 placeholder:
   journal_total: "Todas as descobertas de minério do jogador"
   journal_discovered: "Famílias de minério que o jogador descobriu"
@@ -263,3 +275,40 @@ area-flag:
   mining-claims-desc: "Os jogadores não podem reservar um veio clicando em um minério aqui."
   prospecting: "Prospecção"
   prospecting-desc: "Os jogadores não podem procurar minério aqui com a vara de prospecção."
+command-usage: "Uso: {0}"
+claim-confirm: "Liberar {0} blocos de {1} para outros mineradores? Repita /veinclaim release em até 15 segundos."
+claim-changed: "Sua reivindicação mudou. Verifique novamente."
+map-scanning: "Analisando chunks próximos…"
+map-scanning-busy: "Análise em andamento."
+map-refresh-wait: "Analisar ({0} s)"
+map-filter-miss: "Nenhum minério do tipo {0}"
+map-hub: "Início"
+mine-description: "Veja suas preferências, seu diário e sua reivindicação."
+preview-apply: "Aplicar regeneração?"
+preview-summary: "Chunk {0}/{1}: remover {2} minérios e colocar {3} blocos. Faça um backup do mundo antes de aplicar."
+apply-button: "Aplicar"
+cancel-button: "Cancelar"
+claim-replace: "Clique novamente neste minério em até 15 segundos para substituir sua reserva de {0} blocos de {1}."
+prospect-incomplete: "Nada detectado em {0} blocos. Alguns chunks estavam descarregados."
+guard-override: "Para minerar um bloco só, desative a mineração de veios com /veinmine."
+batch-limit: "Limite de {0} blocos adicionais atingido."
+map-restricted: "Área de prospecção restrita"
+journal-full: "O registro antigo deste chunk está cheio."
+preview-inhabited: "Este chunk já foi habitado. Construções antigas podem parecer rocha natural."
+journal-more: "Todas as famílias e regras: /veinjournal full"
+core-contact: "São necessários {0} mineradores em {1} blocos. Presentes: {2}."
+feedback-on: "{0} ativado."
+feedback-off: "{0} desativado."
+reward-xp: "Veio profundo: +{0} XP"
+seed-warning: "Quebrar este bloco esgotará o veio. Deixe pelo menos {0}."
+staff-confirm: "Repita /veinclaimadmin release para liberar a reserva de {0}."
+staff-released: "Reserva de {0} liberada."
+claim-target-none: "Nenhuma reserva neste bloco."
+reconcile-usage: "Use /veinreconcile com um jogador online e o ranking disponível."
+reconciled: "{0}: pontuação alterada de {1} para {2}."
+preset-plan: "{0} alterações. Aplique com /veinpreset {1} apply."
+guide-rod: "Clique com o botão direito usando {0} para prospectar."
+guide-crouch: "Agache-se durante a ação."
+guide-mine: "Uma picareta adequada quebra até {0} blocos extras. Use /veinmine para alternar."
+scan-origin: "Origem da busca: chunk {0}, {1}"
+veinmine-intro: "A mineração de veios quebra até {0} blocos extras e desgasta a ferramenta a cada bloco. Alterne com /veinmine."

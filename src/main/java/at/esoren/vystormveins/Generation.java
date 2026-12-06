@@ -70,6 +70,50 @@ public final class Generation {
                 .map(e -> new OreCell(e.getKey().x(),e.getKey().y(),e.getKey().z(),e.getValue(),deposits.get(e.getKey()))).toList());
         return new Result(removed,placed);
     }
+    record Position(int x, int y, int z) {}
+    record Change(Position at, String original, String replacement) {}
+    record Plan(Result result, java.util.List<Change> changes, java.util.List<OreCell> ores) {
+        boolean matches(BlockVolume world) {
+            for (Change change : changes) {
+                Position p = change.at();
+                if (!change.original().equals(world.material(p.x(), p.y(), p.z()))) return false;
+            }
+            return true;
+        }
+
+        void apply(BlockVolume world) {
+            for (Change change : changes) {
+                Position p = change.at();
+                world.place(p.x(), p.y(), p.z(), change.replacement());
+            }
+        }
+    }
+
+    static Plan plan(BlockVolume real, long seed, int x, int z, Settings settings,
+                     java.util.function.Consumer<Map<String,Integer>> summary, java.util.function.Predicate<Position> editable) {
+        Map<Position, Change> changes = new LinkedHashMap<>();
+        java.util.List<OreCell> ores = new java.util.ArrayList<>();
+        BlockVolume recorder = new BlockVolume() {
+            public int minY() { return real.minY(); }
+            public int maxY() { return real.maxY(); }
+            public String biome(int x, int y, int z) { return real.biome(x,y,z); }
+            public String material(int x, int y, int z) { return real.material(x,y,z); }
+            public void place(int x, int y, int z, String material) {
+                Position pos = new Position(x,y,z);
+                changes.put(pos, new Change(pos, real.material(x,y,z), material));
+            }
+        };
+        run(recorder, seed, x, z, settings, false, ores::addAll, null);
+        changes.keySet().removeIf(position -> !editable.test(position));
+        ores.removeIf(cell -> !changes.containsKey(new Position(cell.x(), cell.y(), cell.z())));
+        var counts = new java.util.TreeMap<String,Integer>();
+        ores.forEach(cell -> counts.merge(cell.material(), 1, Integer::sum));
+        summary.accept(counts);
+        int removed = (int) changes.values().stream().filter(c -> settings.replaceNatural().contains(c.original())
+                && BASE.containsKey(c.original())).count();
+        return new Plan(new Result(removed, ores.size()), java.util.List.copyOf(changes.values()), java.util.List.copyOf(ores));
+    }
+
     public static BlockVolume region(LimitedRegion region, int min, int max) {
         return new BlockVolume() {
             public int minY() { return min; }

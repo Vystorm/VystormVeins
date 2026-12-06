@@ -8,6 +8,16 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MiningClaimsTest {
+    @org.junit.jupiter.api.Test void restartKeepsOnlyRemainingTerm(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        var before = new MiningClaims();
+        UUID owner = UUID.randomUUID(), world = UUID.randomUUID();
+        before.claim(owner, "Miner", world, "iron", List.of(3L), 10, 100);
+        before.save(dir.resolve("claims.yml"), 20);
+        var after = new MiningClaims();
+        after.load(dir.resolve("claims.yml"), 80);
+        assertEquals(100L, after.at(world, 3L, 99).orElseThrow().until());
+        assertTrue(after.at(world, 3L, 100).isEmpty());
+    }
     private static final UUID WORLD = UUID.randomUUID(), A = UUID.randomUUID(), B = UUID.randomUUID();
     private static final List<Long> VEIN = List.of(MiningClaims.key(1, 10, 1), MiningClaims.key(2, 10, 1), MiningClaims.key(2, 11, 1));
 

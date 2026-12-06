@@ -45,6 +45,110 @@ class VeinsCommandTest {
         verify(plugin,never()).getServer();
     }
 
+    @Test void consoleCompletesOnlyStatusAndReload() {
+        var sender = mock(CommandSender.class);
+        when(sender.hasPermission("vystormveins.admin")).thenReturn(true);
+        assertEquals(java.util.List.of("status", "reload"), plugin(new YamlConfiguration())
+                .onTabComplete(sender, null, "vveins", new String[]{""}));
+    }
+
+    @Test void claimAliasDispatchAndCompletionAreIndependentOfAdminPermission() {
+        var plugin = mock(VeinsPlugin.class, CALLS_REAL_METHODS);
+        var player = mock(org.bukkit.entity.Player.class);
+        var command = mock(org.bukkit.command.Command.class);
+        when(command.getName()).thenReturn("veinclaim");
+        when(player.hasPermission("vystormveins.claim")).thenReturn(true);
+        doNothing().when(plugin).claimCommand(eq(player), anyBoolean());
+        doNothing().when(plugin).say(eq(player), anyString(), any(Object[].class));
+
+        plugin.onCommand(player, command, "schuerfrecht", new String[]{});
+        plugin.onCommand(player, command, "schuerfrecht", new String[]{"RELEASE"});
+        plugin.onCommand(player, command, "schuerfrecht", new String[]{"reload"});
+        verify(plugin).claimCommand(player, false);
+        verify(plugin).claimCommand(player, true);
+        verify(plugin).say(player, "command-usage", "/schuerfrecht [release]");
+        verify(plugin, never()).reloadCommand(any());
+        assertEquals(java.util.List.of("release"), plugin.onTabComplete(player, command, "schuerfrecht", new String[]{"re"}));
+        assertTrue(plugin.onTabComplete(player, command, "schuerfrecht", new String[]{"release", ""}).isEmpty());
+    }
+
+    @Test void surplusMapAndJournalArgumentsShowTheEnteredAlias() {
+        var config = new YamlConfiguration();
+        config.set("messages.command-usage", "Usage: {0}");
+        var plugin = plugin(config);
+        var sender = mock(CommandSender.class);
+        var command = mock(org.bukkit.command.Command.class);
+        for (String name : java.util.List.of("veinjournal", "veinmap")) {
+            when(command.getName()).thenReturn(name);
+            String label = name.equals("veinmap") ? "erzkarte" : name;
+            plugin.onCommand(sender, command, label, new String[]{"typo"});
+            verify(sender).sendMessage("[VystormVeins] Usage: /" + label);
+        }
+        verify(plugin, never()).veinMap(any());
+        verify(plugin, never()).journal(any());
+    }
+
+    @Test void claimConfirmationRequiresTheSameDisplayedClaimWithinFifteenSeconds() throws Exception {
+        var plugin = plugin(new YamlConfiguration());
+        var id = java.util.UUID.randomUUID();
+        var player = admin(id);
+        when(player.hasPermission("vystormveins.claim")).thenReturn(true);
+        var claims = new MiningClaims();
+        var world = java.util.UUID.randomUUID();
+        var first = claims.claim(id, "miner", world, "iron", java.util.List.of(1L), 0, Long.MAX_VALUE).claim();
+        var field = VeinsPlugin.class.getDeclaredField("claims");
+        field.setAccessible(true);
+        field.set(plugin, claims);
+        var pending = VeinsPlugin.class.getDeclaredField("releases");
+        pending.setAccessible(true);
+        pending.set(plugin, new java.util.HashMap<>());
+        doReturn("Iron").when(plugin).oreName(player, "iron");
+        plugin.claimCommand(player, true);
+        assertSame(first, plugin.claimOf(id).orElseThrow());
+        var second = claims.claim(id, "miner", world, "iron", java.util.List.of(1L), 0, Long.MAX_VALUE).claim();
+        plugin.claimCommand(player, true);
+        assertSame(second, plugin.claimOf(id).orElseThrow());
+        assertFalse(VeinsPlugin.ReleasePrompt.arm(second, 100).matches(second, 15100));
+        plugin.releaseClaim(player, first);
+        assertSame(second, plugin.claimOf(id).orElseThrow());
+        plugin.claimCommand(player, true);
+        assertTrue(plugin.claimOf(id).isEmpty());
+    }
+
+    @Test void previewButtonsCanOnlyFinishTheirOwnPendingPreview() throws Exception {
+        var plugin = plugin(new YamlConfiguration());
+        var id = java.util.UUID.randomUUID();
+        var player = admin(id);
+        var current = new VeinsPlugin.Preview(id, 4, 9, null, Long.MAX_VALUE);
+        var stale = new VeinsPlugin.Preview(id, 4, 9, null, Long.MAX_VALUE);
+        previews(plugin, new java.util.HashMap<>(java.util.Map.of(id, current)));
+        doNothing().when(plugin).apply(player);
+        doNothing().when(plugin).cancel(player);
+        plugin.finishPreview(player, stale, true);
+        plugin.finishPreview(player, stale, false);
+        verify(plugin, never()).apply(player);
+        verify(plugin, never()).cancel(player);
+        plugin.finishPreview(player, current, true);
+        plugin.finishPreview(player, current, false);
+        verify(plugin).apply(player);
+        verify(plugin).cancel(player);
+    }
+
+    @Test void disabledPreviewOrGenerationHidesChunkActionsFromAdminUsageAndCompletion() throws Exception {
+        var config = new YamlConfiguration();
+        config.set("messages.usage", "/{0} {1}");
+        var plugin = plugin(config);
+        var player = admin(java.util.UUID.randomUUID());
+        for (Feature disabled : java.util.List.of(Feature.GENERATION, Feature.CHUNK_PREVIEW)) {
+            var field = VeinsPlugin.class.getDeclaredField("switches");
+            field.setAccessible(true);
+            field.set(plugin, Feature.Switches.without(disabled));
+            assertEquals(java.util.List.of("status", "reload"), plugin.onTabComplete(player, null, "vveins", new String[]{""}));
+            plugin.onCommand(player, null, "vveins", new String[]{"typo"});
+        }
+        verify(player, times(2)).sendMessage("[VystormVeins] /vveins status | reload");
+    }
+
     private static VeinsPlugin plugin(YamlConfiguration config) {
         VeinsPlugin plugin=mock(VeinsPlugin.class,CALLS_REAL_METHODS);
         doReturn(config).when(plugin).getConfig();

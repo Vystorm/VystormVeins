@@ -17,7 +17,7 @@ final class MiningJournal {
     private static final NamespacedKey SEEN = new NamespacedKey("vystormveins", "journal_positions");
     private static final NamespacedKey FULL = new NamespacedKey("vystormveins", "journal_full");
     private final VeinsPlugin plugin;
-    private final Set<Position> pending = new HashSet<>();
+    private final Map<Position, Runnable> pending = new LinkedHashMap<>();
     private record Position(UUID world, int x, int y, int z) {}
     MiningJournal(VeinsPlugin plugin) {
         this.plugin = plugin;
@@ -69,7 +69,7 @@ final class MiningJournal {
         return true;
     }
     static boolean seen(PersistentDataContainer data, int position) {
-        if (data.has(FULL, PersistentDataType.BYTE)) return true;
+        if (data.has(FULL, PersistentDataType.BYTE) || ChunkMarks.has(data, "discovery", position)) return true;
         for (int value : data.getOrDefault(SEEN, PersistentDataType.INTEGER_ARRAY, new int[0])) if (value == position) return true;
         return false;
     }
@@ -87,7 +87,7 @@ final class MiningJournal {
         if (family(event.getBlockPlaced().getType()) != null) markBlock(event.getBlockPlaced());
     }
     private void markBlock(Block block) {
-        if (block.getWorld().isChunkLoaded(block.getX()>>4, block.getZ()>>4)) mark(block.getChunk().getPersistentDataContainer(), coordinate(block));
+        if (block.getWorld().isChunkLoaded(block.getX()>>4, block.getZ()>>4)) ChunkMarks.set(block.getChunk().getPersistentDataContainer(), "discovery", coordinate(block), true);
     }
     /** Pistons that move ore are only noted in the journal: OBSERVE, the final outcome (see {@link EventOrder}). */
     void handleSharedEvents(EventOrder order) {
@@ -115,17 +115,27 @@ final class MiningJournal {
         String family = family(block.getType());
         if (!VeinsPlugin.enabled(plugin, Feature.JOURNAL)) return; // mining-journal.enabled off: nothing is counted
         if (family == null || player.getGameMode() != GameMode.SURVIVAL || !player.hasPermission("vystormveins.journal")) return;
-        if (seen(block.getChunk().getPersistentDataContainer(), coordinate(block)) || pending.size() >= 1024) return;
+        if (block.getChunk().getPersistentDataContainer().has(FULL, PersistentDataType.BYTE)) {
+            plugin.sayBar(player, "journal-full");
+            return;
+        }
+        if (seen(block.getChunk().getPersistentDataContainer(), coordinate(block))) return;
+        if (!block.isPreferredTool(player.getInventory().getItemInMainHand())) return;
         Material original = block.getType();
         Position position = new Position(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ());
-        if (!pending.add(position)) return;
+        boolean schedule = pending.isEmpty();
         // Observe the completed break, including a cancellation by a later listener. No chunk loads or scans.
-        plugin.getServer().getScheduler().runTask(plugin, () -> {
-            pending.remove(position);
+        pending.putIfAbsent(position, () -> {
             if (event.isCancelled() || !player.isOnline() || player.getGameMode() != GameMode.SURVIVAL
                     || !block.getWorld().isChunkLoaded(block.getX()>>4, block.getZ()>>4) || block.getType() == original) return;
-            if (!mark(block.getChunk().getPersistentDataContainer(), coordinate(block))) return;
+            if (seen(block.getChunk().getPersistentDataContainer(), coordinate(block))) return;
+            markBlock(block);
             credit(player, family);
+        });
+        if (schedule) plugin.getServer().getScheduler().runTask(plugin, () -> {
+            var checks = List.copyOf(pending.values());
+            pending.clear();
+            checks.forEach(Runnable::run);
         });
     }
     void credit(Player player, String family) {
@@ -140,7 +150,9 @@ final class MiningJournal {
         if (tier(values[index]) > tier(before)) plugin.say(player, "journal-unlocked", plugin.oreName(player, family), values[index], tier(values[index]));
         if (collectionTier(discovered(values)) > beforeCollection) plugin.say(player, "journal-collection", discovered(values), FAMILIES.size());
     }
-    void show(CommandSender sender) {
+    void show(CommandSender sender) { show(sender, false); }
+
+    void show(CommandSender sender, boolean full) {
         if (!sender.hasPermission("vystormveins.journal")) {
             plugin.say(sender, "denied");
             return;
@@ -153,12 +165,21 @@ final class MiningJournal {
         long total = 0;
         for (long value : values) total = value > Long.MAX_VALUE - total ? Long.MAX_VALUE : total + value;
         plugin.say(player, "journal-header", total, discovered(values), FAMILIES.size());
+        int nextFamily = -1;
+        long shortest = Long.MAX_VALUE;
+        if (!full) for (int i = 0; i < values.length; i++) {
+            int tier = tier(values[i]);
+            if (values[i] == 0 || tier == GOALS.length) continue;
+            long left = GOALS[tier] - values[i];
+            if (left < shortest) { shortest = left; nextFamily = i; }
+        }
         for (int i = 0; i < values.length; i++) {
+            if (!full && i != nextFamily) continue;
             int tier = tier(values[i]);
             String next = tier == GOALS.length ? plugin.word(player, "journal-complete") : Long.toString(GOALS[tier]);
             plugin.say(player, "journal-line", plugin.oreName(player, FAMILIES.get(i)), values[i], tier, GOALS.length, next);
         }
         plugin.say(player, "journal-goals", collectionTier(discovered(values)));
-        plugin.say(player, "journal-rules");
+        plugin.say(player, full ? "journal-rules" : "journal-more");
     }
 }

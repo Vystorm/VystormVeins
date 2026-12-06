@@ -17,6 +17,7 @@ class MiningJournalTest {
         PersistentDataContainer data=mock(PersistentDataContainer.class);
         when(data.get(any(),any())).thenAnswer(i->values.get(i.getArgument(0)));
         when(data.getOrDefault(any(),any(),any())).thenAnswer(i->values.getOrDefault(i.getArgument(0),i.getArgument(2)));
+        doAnswer(i -> { values.remove(i.getArgument(0)); return null; }).when(data).remove(any());
         when(data.has(any(),any())).thenAnswer(i->values.containsKey(i.getArgument(0)));
         doAnswer(i->{Object value=i.getArgument(2);values.put(i.getArgument(0),value instanceof long[] a?a.clone():value instanceof int[] a?a.clone():value);return null;}).when(data).set(any(),any(),any());
         return data;
@@ -26,7 +27,12 @@ class MiningJournalTest {
         Player player=mock(Player.class);World world=mock(World.class);Chunk chunk=mock(Chunk.class);Block block=mock(Block.class);
         List<Runnable> tasks=new ArrayList<>();Map<NamespacedKey,Object> playerSaved=new HashMap<>(),chunkSaved=new HashMap<>();
         AtomicReference<Material> material=new AtomicReference<>(Material.DIAMOND_ORE);MiningJournal journal;
+        final org.bukkit.inventory.ItemStack pickaxe = mock(org.bukkit.inventory.ItemStack.class);
         Fixture(){
+            var inventory = mock(org.bukkit.inventory.PlayerInventory.class);
+            when(player.getInventory()).thenReturn(inventory);
+            when(inventory.getItemInMainHand()).thenReturn(pickaxe);
+            when(block.isPreferredTool(pickaxe)).thenReturn(true);
             when(plugin.getServer()).thenReturn(server);when(server.getScheduler()).thenReturn(scheduler);
             doAnswer(i->{tasks.add(i.getArgument(1));return null;}).when(scheduler).runTask(eq(plugin),any(Runnable.class));
             when(player.getPersistentDataContainer()).thenAnswer(i->data(playerSaved));when(player.getGameMode()).thenReturn(GameMode.SURVIVAL);
@@ -67,6 +73,53 @@ class MiningJournalTest {
         assertFalse(MiningJournal.mark(p,0));assertFalse(MiningJournal.mark(p,5000));assertTrue(MiningJournal.seen(p,6000));
         Block low=mock(Block.class),high=mock(Block.class);when(low.getY()).thenReturn(-64);when(high.getY()).thenReturn(1087);assertNotEquals(MiningJournal.coordinate(low),MiningJournal.coordinate(high));
     }
+    @Test void unsuitableToolsDoNotQueueDiscovery() {
+        Fixture f = new Fixture();
+        var inventory = mock(org.bukkit.inventory.PlayerInventory.class);
+        when(f.player.getInventory()).thenReturn(inventory);
+        var tool = mock(org.bukkit.inventory.ItemStack.class);
+        when(inventory.getItemInMainHand()).thenReturn(tool);
+        when(f.block.isPreferredTool(tool)).thenReturn(false);
+        f.harvest();
+        assertEquals(0, f.diamonds());
+    }
+
+    @Test void sectionsKeepPositionsDistinctPastTheOldWholeChunkLimit() {
+        var data = data(new HashMap<>());
+        for (int i = -4096; i <= 4096; i++) ChunkMarks.set(data, "discovery", i, true);
+        assertTrue(MiningJournal.seen(data, -4096));
+        assertTrue(MiningJournal.seen(data, 4096));
+        assertFalse(MiningJournal.seen(data, 4097));
+        assertFalse(ChunkMarks.has(data, "placed", 0));
+    }
+
+    @Test void journalSummaryOmitsEmptyFamiliesAndFullViewListsThem() {
+        Fixture f = new Fixture();
+        f.journal.show(f.player);
+        verify(f.plugin).say(f.player, "journal-more");
+        verify(f.plugin, never()).say(eq(f.player), eq("journal-line"), any(Object[].class));
+        f.journal.show(f.player, true);
+        verify(f.plugin, times(MiningJournal.FAMILIES.size())).say(eq(f.player), eq("journal-line"), any(Object[].class));
+        verify(f.plugin).say(f.player, "journal-rules");
+    }
+
+    @Test void verificationBatchRetainsPositionsPastThePreviousCutoff() {
+        Fixture f = new Fixture();
+        for (int i = 0; i < 1025; i++) {
+            Block block = mock(Block.class);
+            when(block.getWorld()).thenReturn(f.world);
+            when(block.getChunk()).thenReturn(f.chunk);
+            when(block.getY()).thenReturn(i);
+            when(block.isPreferredTool(f.pickaxe)).thenReturn(true);
+            when(block.getType()).thenAnswer(call -> f.material.get());
+            f.journal.broken(new BlockBreakEvent(block, f.player));
+        }
+        assertEquals(1, f.tasks.size());
+        f.material.set(Material.AIR);
+        f.drain();
+        assertEquals(1025, f.diamonds());
+    }
+
     @Test void goalsArePersonalCosmeticAndMergeOreVariants(){
         Fixture f=new Fixture();for(int i=0;i<16;i++)f.journal.credit(f.player,"diamond");
         assertEquals(16,f.diamonds());assertEquals(2,MiningJournal.tier(16));assertEquals("gold",MiningJournal.family(Material.NETHER_GOLD_ORE));assertEquals("diamond",MiningJournal.family(Material.DEEPSLATE_DIAMOND_ORE));
