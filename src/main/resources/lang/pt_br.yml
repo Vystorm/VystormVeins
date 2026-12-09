@@ -67,7 +67,7 @@ status-sneak: Esgueirar + minar um minério com uma picareta
 status-no-sneak: Um minério com picareta
 status-map: '<gray>Ore map: em (/veinmap e /vmenu, {0} Blocos acima e abaixo do jogador).'
 status-map-off: <gray>Fora.
-status-map-no-core: '<gray>Ore map: em, mas precisa Vystorm Core 0.64.0 ou mais novo.'
+status-map-no-core: '<gray>Ore map: em, mas precisa Vystorm Core 0.84.0 ou mais novo.'
 status-claims: '<gray>Concessões de mineração: ativadas ({0} minutos, até {1} blocos por veio).'
 status-claims-off: '<gray>Concessões de mineração: desativadas.'
 status-deep: '<gray>Veios profundos: ativados (os blocos centrais exigem {0} jogadores a até {1} blocos, em Y {2} ou menos).'

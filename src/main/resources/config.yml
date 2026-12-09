@@ -101,7 +101,7 @@ deposits:
     chance: 0.22
 # Texts: plugins/VystormVeins/lang/en.yml and de.yml (with Vystorm Core: in each player's language).
 # Texts you changed under "messages:" or "ore-names:" in older versions keep working and win.
-# Optional renewable generated veins. Requires Vystorm Core 0.64.0 or newer.
+# Optional renewable generated veins. Requires Vystorm Core 0.84.0 or newer.
 # Records only newly generated/applied veins while enabled; existing terrain is not scanned.
 # Keep at least ceil(original vein size * 10%) to regrow. Below this threshold the vein is exhausted.
 regrowth:

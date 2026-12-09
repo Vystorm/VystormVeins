@@ -31,7 +31,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     /** Registers the block break and place handlers: through Core's stages with Core, as Bukkit listeners without. */
     private EventOrder eventOrder;
     /** Core version the optional Core features need; a plain constant so that this class links without Core. */
-    static final String REQUIRED_CORE = "0.64.0";
+    static final String REQUIRED_CORE = "0.84.0";
     private volatile Settings settings;
     /** Every feature switch as read from config.yml; null (= defaults) until then and in tests that mock the plugin. */
     private volatile Feature.Switches switches;
@@ -97,8 +97,36 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     }
     @Override public void onEnable() {
         core = connectCore();
+        boolean fresh = !new java.io.File(getDataFolder(), "config.yml").exists();
         saveDefaultConfig();
+        // With Core 0.84.0 the config already exists here (Core wrote it with the gameplay features off).
+        if (fresh && core == null) installInert();
         startConfigured();
+    }
+
+    /** Fresh install without a usable Core: the gameplay features of setup.yml start off, as Core would do it. */
+    private void installInert() {
+        var resource = getResource("setup.yml");
+        if (resource == null) return;
+        try (var reader = new java.io.InputStreamReader(resource, java.nio.charset.StandardCharsets.UTF_8)) {
+            var off = StandaloneSetup.apply(new java.io.File(getDataFolder(), "config.yml"), StandaloneSetup.inertValues(reader));
+            if (!off.isEmpty())
+                getLogger().warning("New install without Vystorm Core " + REQUIRED_CORE + ": " + off.size()
+                        + " gameplay features start switched off (" + String.join(", ", off) + "). Set the ones you want to true "
+                        + "in config.yml and run /vveins reload, or install Vystorm Core and use /vadmin setup VystormVeins.");
+        } catch (Exception failure) {
+            // the plugin's own defaults stay; generation must not run unasked, so switch at least that off
+            getLogger().severe("Could not switch the gameplay features off for the new install (" + reason(failure)
+                    + "); ore generation is off. Set generation.enabled: true in config.yml and run /vveins reload to start it.");
+            try {
+                var file = new java.io.File(getDataFolder(), "config.yml");
+                var yaml = YamlConfiguration.loadConfiguration(file);
+                yaml.set("generation.enabled", false);
+                yaml.save(file);
+            } catch (java.io.IOException ignored) {
+                // startConfigured reports a broken file
+            }
+        }
     }
 
     private void warnConfiguration(Settings snapshot) {
@@ -1054,7 +1082,11 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         if (original == null) return null;
         if (name.equals("setup.yml") && getServer() != null) {
             var worlds = getServer().getWorlds().stream().map(World::getName).toList();
-            return worlds.isEmpty() ? original : Guides.setup(original, worlds, getConfig().getStringList("worlds"));
+            // Core asks for setup.yml before it writes a fresh config.yml (gameplay features off): read the file as it
+            // is now instead of getConfig(), which would cache the jar defaults (1.26.0).
+            var file = new java.io.File(getDataFolder(), "config.yml");
+            List<String> configured = (file.isFile() ? YamlConfiguration.loadConfiguration(file) : bundledConfig()).getStringList("worlds");
+            return worlds.isEmpty() ? original : Guides.setup(original, worlds, configured);
         }
         if (settings == null || !name.matches("tutorial(?:_[a-z_]+)?\\.yml")) return original;
         String locale = name.equals("tutorial.yml") ? "en" : name.substring(9, name.length() - 4);

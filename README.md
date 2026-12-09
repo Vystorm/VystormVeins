@@ -27,7 +27,7 @@ Only the first confirmed successful survival harvest at a position is credited t
 
 Copy `VystormVeins-<version>.jar` into `plugins/` and restart. Configure enabled worlds/deposits in `config.yml`; the default generation world is `world`. Existing chunks are not silently regenerated. Generation has no runtime dependency on OreVeins.
 
-Core is optional. If installed, use **0.64.0+** for the Core features (with an older Core they stay off and one log line says so) and **0.65.0+** for the placeholders; rich text explicitly crosses Core's separate Bukkit library class loader through the existing bridge. Standalone messages remain English. With Core, English, German, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese are available.
+Core is optional. If installed, use **0.84.0+** for the Core features and the placeholders (with an older Core they stay off and one log line says so); rich text explicitly crosses Core's separate Bukkit library class loader through the existing bridge. Standalone messages remain English. With Core, English, German, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese are available.
 
 Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2 (Java 21 bytecode, API version 1.20.6); the build also compiles the plugin against the Paper 1.20.6 API and runs its adapter tests there (`compat1206`, `test1206`). Use the Java version required by your server. Folia is unsupported.
 

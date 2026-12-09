@@ -67,7 +67,7 @@ status-sneak: sneak + mine un minerai avec une pioche
 status-no-sneak: un minerai avec une pioche
 status-map: '<gray>Carte du minerai: sur (/veinmap et /vmenu, {0} blocs au-dessus et au-dessous du joueur).'
 status-map-off: '<gray>Carte d''orage : hors.'
-status-map-no-core: '<gray>Carte du minerai : on, mais il a besoin de Vystorm Core 0.64.0 ou plus récent.'
+status-map-no-core: '<gray>Carte du minerai : on, mais il a besoin de Vystorm Core 0.84.0 ou plus récent.'
 status-claims: '<gray>Concessions minières : activées ({0} minutes, jusqu''à {1} blocs par filon).'
 status-claims-off: '<gray>Concessions minières : désactivées.'
 status-deep: '<gray>Filons profonds : activés (les blocs centraux demandent {0} joueurs dans {1} blocs, à Y {2} ou moins).'

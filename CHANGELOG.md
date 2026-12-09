@@ -1,3 +1,9 @@
+## 1.26.0 — 2026-12-09
+
+- New installs start with all gameplay features off. They switch on when you run the setup wizard: Vystorm Core shows admins a "Click to set it up" line when they join, or type `/vadmin setup VystormVeins` (from the console `/vadmin setup VystormVeins all`). Existing servers keep their current settings.
+- Without Vystorm Core (or with a Core older than 0.84.0, which now also counts as no Core) a new install switches the same gameplay features off itself and says in the console how to switch them on (config.yml, then /vveins reload).
+- The Core features (ore map, regrowth, menus, translations, placeholders) now need Vystorm Core 0.84.0 or newer; Core stays optional.
+
 ## 1.25.1 — 2026-12-06
 
 - Chunk regeneration checks the confirmed block changes, skips protected positions and known placements, and saves the previous block data before applying.

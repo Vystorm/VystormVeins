@@ -68,7 +68,7 @@ status-sneak: sneak + mine un minerale con un piccone
 status-no-sneak: mine un minerale con un piccone
 status-map: '<gray>Mappa del minerale: su (/veinmap e /vmenu, {0} blocchi sopra e sotto il giocatore).'
 status-map-off: '<gray>Mappa degli orari: off.'
-status-map-no-core: '<gray>Mappa degli ore: su, ma ha bisogno di Vystorm Core 0.64.0 o più recente.'
+status-map-no-core: '<gray>Mappa degli ore: su, ma ha bisogno di Vystorm Core 0.84.0 o più recente.'
 status-claims: '<gray>Concessioni minerarie: attive ({0} minuti, fino a {1} blocchi per filone).'
 status-claims-off: '<gray>Concessioni minerarie: disattivate.'
 status-deep: '<gray>Filoni profondi: attivi (i blocchi centrali richiedono {0} giocatori entro {1} blocchi, a Y {2} o meno).'

@@ -156,7 +156,7 @@ class VeinsRankingsTest {
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml"));
         assertTrue(config.getBoolean("rankings.enabled", false), "on by default");
-        assertEquals("0.64.0", CoreLink.MIN_CORE_VERSION, "the minimum Core version stays");
+        assertEquals("0.84.0", CoreLink.MIN_CORE_VERSION, "the minimum Core version stays");
     }
 
     /** Only VeinsRankings may name Core's ranking types: on an older Core a class that does fails to load. */

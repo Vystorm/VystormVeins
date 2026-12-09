@@ -309,5 +309,203 @@
         }
       ]
     }
-  ]
+  ],
+  "gameplay": {
+    "groups": [
+      {
+        "id": "generation",
+        "label": {
+          "en": "Ore deposits in new chunks",
+          "de": "Erzadern in neuen Chunks",
+          "fr": "Gisements dans les nouveaux chunks",
+          "it": "Giacimenti nei nuovi chunk",
+          "pt_br": "Depósitos de minério em chunks novos",
+          "ru": "Залежи руды в новых чанках",
+          "zh_cn": "新区块中的矿脉"
+        },
+        "description": {
+          "en": "Connected ore deposits and rare deep veins (mined together with other players) in the worlds of config.yml. Only chunks generated after switching on are affected.",
+          "de": "Zusammenhängende Erzadern und seltene tiefe Adern (gemeinsam mit anderen Spielern abzubauen) in den Welten aus der config.yml. Nur Chunks, die nach dem Einschalten erzeugt werden, sind betroffen.",
+          "fr": "Gisements de minerai connectés et rares filons profonds (à miner avec d’autres joueurs) dans les mondes de config.yml. Seuls les chunks générés après l’activation sont concernés.",
+          "it": "Giacimenti di minerale collegati e rare vene profonde (da scavare insieme ad altri giocatori) nei mondi di config.yml. Solo i chunk generati dopo l’attivazione ne sono interessati.",
+          "pt_br": "Depósitos de minério conectados e raros veios profundos (minerados junto com outros jogadores) nos mundos do config.yml. Só chunks gerados depois de ligar são afetados.",
+          "ru": "Связанные залежи руды и редкие глубокие жилы (добываются вместе с другими игроками) в мирах из config.yml. Затрагиваются только чанки, созданные после включения.",
+          "zh_cn": "在 config.yml 所列世界中生成相连的矿脉和稀有的深层矿脉（需与其他玩家一起开采）。只影响开启后生成的区块。"
+        },
+        "recommended": true,
+        "switches": [
+          "generation.enabled",
+          "deep-veins.enabled"
+        ]
+      },
+      {
+        "id": "replace",
+        "label": {
+          "en": "Remove vanilla ores",
+          "de": "Vanilla-Erze entfernen",
+          "fr": "Retirer les minerais vanilla",
+          "it": "Rimuovere i minerali vanilla",
+          "pt_br": "Remover minérios vanilla",
+          "ru": "Убрать ванильные руды",
+          "zh_cn": "移除原版矿石"
+        },
+        "description": {
+          "en": "Chosen vanilla ore families no longer appear in new chunks, so ore is only found in the deposits. Needs the ore deposits. Off in the shipped settings too.",
+          "de": "Gewählte Vanilla-Erzarten erscheinen in neuen Chunks nicht mehr, Erz gibt es dann nur in den Adern. Braucht die Erzadern. Auch in den mitgelieferten Einstellungen aus.",
+          "fr": "Les familles de minerais vanilla choisies n’apparaissent plus dans les nouveaux chunks ; le minerai ne se trouve alors que dans les gisements. Nécessite les gisements. Désactivé aussi dans les réglages livrés.",
+          "it": "Le famiglie di minerali vanilla scelte non compaiono più nei nuovi chunk, quindi il minerale si trova solo nei giacimenti. Richiede i giacimenti. Spento anche nelle impostazioni fornite.",
+          "pt_br": "As famílias de minério vanilla escolhidas não aparecem mais em chunks novos, então minério só existe nos depósitos. Precisa dos depósitos. Desligado também nas configurações de fábrica.",
+          "ru": "Выбранные ванильные руды больше не появляются в новых чанках, руду можно найти только в залежах. Требует залежей руды. В стандартных настройках тоже выключено.",
+          "zh_cn": "所选的原版矿石种类不再出现在新区块中，矿石只存在于矿脉里。需要开启矿脉。默认设置中也是关闭的。"
+        },
+        "switches": [
+          "replace_natural.coal",
+          "replace_natural.iron",
+          "replace_natural.copper",
+          "replace_natural.gold",
+          "replace_natural.redstone",
+          "replace_natural.lapis",
+          "replace_natural.diamond",
+          "replace_natural.emerald",
+          "replace_natural.nether_gold",
+          "replace_natural.nether_quartz",
+          "replace_natural.ancient_debris"
+        ]
+      },
+      {
+        "id": "vein-mining",
+        "label": {
+          "en": "Vein mining",
+          "de": "Aderabbau",
+          "fr": "Minage de filon",
+          "it": "Scavo a vena",
+          "pt_br": "Mineração de veio",
+          "ru": "Добыча жилы целиком",
+          "zh_cn": "连锁挖矿"
+        },
+        "description": {
+          "en": "Breaking one ore block (while sneaking) mines the connected ore of the vein at once.",
+          "de": "Ein abgebauter Erzblock (beim Schleichen) baut das zusammenhängende Erz der Ader auf einmal ab.",
+          "fr": "Casser un bloc de minerai (en étant accroupi) mine d’un coup le minerai connecté du filon.",
+          "it": "Rompere un blocco di minerale (da accovacciati) scava in un colpo il minerale collegato della vena.",
+          "pt_br": "Quebrar um bloco de minério (agachado) minera de uma vez o minério conectado do veio.",
+          "ru": "Разрушение одного блока руды (крадучись) сразу добывает всю связанную руду жилы.",
+          "zh_cn": "（潜行时）挖掉一个矿石方块会一次性挖掉整条相连的矿脉。"
+        },
+        "recommended": true,
+        "switches": [
+          "vein-mining.enabled"
+        ]
+      },
+      {
+        "id": "prospecting",
+        "label": {
+          "en": "Prospecting rod",
+          "de": "Wünschelrute",
+          "fr": "Baguette de prospection",
+          "it": "Bacchetta da prospezione",
+          "pt_br": "Vara de prospecção",
+          "ru": "Лоза рудоискателя",
+          "zh_cn": "探矿杖"
+        },
+        "description": {
+          "en": "Sneak and right-click with the rod item to find nearby ore.",
+          "de": "Schleichen und Rechtsklick mit der Rute zeigt Erz in der Nähe.",
+          "fr": "Accroupi, clic droit avec la baguette pour trouver le minerai proche.",
+          "it": "Accovacciati e clic destro con la bacchetta per trovare minerale vicino.",
+          "pt_br": "Agache e clique com o botão direito com a vara para achar minério por perto.",
+          "ru": "Присядьте и нажмите ПКМ лозой, чтобы найти руду поблизости.",
+          "zh_cn": "潜行并用探矿杖右键即可找到附近的矿石。"
+        },
+        "recommended": true,
+        "switches": [
+          "prospecting.enabled"
+        ]
+      },
+      {
+        "id": "claims",
+        "label": {
+          "en": "Vein claims",
+          "de": "Aderansprüche",
+          "fr": "Revendication de filons",
+          "it": "Rivendicazione delle vene",
+          "pt_br": "Reivindicação de veios",
+          "ru": "Заявки на жилы",
+          "zh_cn": "矿脉占领"
+        },
+        "description": {
+          "en": "Players can claim a vein for a few minutes; others cannot mine it until the claim ends.",
+          "de": "Spieler können eine Ader für einige Minuten beanspruchen; andere können sie bis zum Ende nicht abbauen.",
+          "fr": "Les joueurs peuvent revendiquer un filon quelques minutes ; les autres ne peuvent pas le miner avant la fin.",
+          "it": "I giocatori possono rivendicare una vena per alcuni minuti; gli altri non possono scavarla finché la rivendicazione non scade.",
+          "pt_br": "Jogadores podem reivindicar um veio por alguns minutos; outros não podem minerá-lo até a reivindicação acabar.",
+          "ru": "Игроки могут занять жилу на несколько минут; другие не могут её добывать, пока заявка не истечёт.",
+          "zh_cn": "玩家可以占领一条矿脉几分钟；占领结束前其他人无法开采。"
+        },
+        "recommended": true,
+        "switches": [
+          "claims.enabled"
+        ]
+      },
+      {
+        "id": "regrowth",
+        "label": {
+          "en": "Regrowing veins",
+          "de": "Nachwachsende Adern",
+          "fr": "Filons qui repoussent",
+          "it": "Vene che ricrescono",
+          "pt_br": "Veios que regeneram",
+          "ru": "Восстанавливающиеся жилы",
+          "zh_cn": "可再生矿脉"
+        },
+        "description": {
+          "en": "Mined deposits slowly grow back. Needs Vystorm Core. Off in the shipped settings too.",
+          "de": "Abgebaute Adern wachsen langsam nach. Braucht Vystorm Core. Auch in den mitgelieferten Einstellungen aus.",
+          "fr": "Les gisements minés repoussent lentement. Nécessite Vystorm Core. Désactivé aussi dans les réglages livrés.",
+          "it": "I giacimenti scavati ricrescono lentamente. Richiede Vystorm Core. Spento anche nelle impostazioni fornite.",
+          "pt_br": "Depósitos minerados voltam a crescer aos poucos. Precisa do Vystorm Core. Desligado também nas configurações de fábrica.",
+          "ru": "Выработанные залежи медленно восстанавливаются. Нужен Vystorm Core. В стандартных настройках тоже выключено.",
+          "zh_cn": "被开采的矿脉会慢慢长回来。需要 Vystorm Core。默认设置中也是关闭的。"
+        },
+        "switches": [
+          "regrowth.master",
+          "regrowth.enabled"
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "id": "mining",
+        "label": {
+          "en": "Only mining helpers (vanilla ore generation)",
+          "de": "Nur Abbauhilfen (Vanilla-Erzgenerierung)",
+          "fr": "Seulement les aides au minage (génération vanilla)",
+          "it": "Solo aiuti allo scavo (generazione vanilla)",
+          "pt_br": "Só ajudas de mineração (geração vanilla)",
+          "ru": "Только помощь в добыче (ванильная генерация руды)",
+          "zh_cn": "仅挖矿辅助（原版矿石生成）"
+        },
+        "groups": [
+          "vein-mining",
+          "prospecting",
+          "claims"
+        ]
+      },
+      {
+        "id": "generation",
+        "label": {
+          "en": "Only the ore deposits",
+          "de": "Nur die Erzadern",
+          "fr": "Seulement les gisements",
+          "it": "Solo i giacimenti",
+          "pt_br": "Só os depósitos de minério",
+          "ru": "Только залежи руды",
+          "zh_cn": "仅矿脉生成"
+        },
+        "groups": [
+          "generation"
+        ]
+      }
+    ]
+  }
 }

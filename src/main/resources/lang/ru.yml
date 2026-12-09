@@ -67,7 +67,7 @@ status-sneak: sneak + mine руда с киркой
 status-no-sneak: шахта руда с киркой
 status-map: '<gray>Карта руды: на (/veinmap и /vmenu, {0} блоки выше и ниже игрока).'
 status-map-off: '<gray>Карта руды: выключено.'
-status-map-no-core: '<gray>Карта руды: на, но она нуждается в Vystorm Core 0.64.0 или новее.'
+status-map-no-core: '<gray>Карта руды: на, но она нуждается в Vystorm Core 0.84.0 или новее.'
 status-claims: '<gray>Заявки на жилу: включены ({0} мин., до {1} блоков на жилу).'
 status-claims-off: '<gray>Заявки на жилу: выключены.'
 status-deep: '<gray>Глубинные жилы: включены (центральным блокам нужны {0} игрока в радиусе {1} блоков, на Y {2} и ниже).'

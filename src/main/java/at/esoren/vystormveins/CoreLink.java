@@ -13,7 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  * The Core-based features use Core's managers and therefore need Core {@value #MIN_CORE_VERSION}.
  */
 final class CoreLink {
-    static final String MIN_CORE_VERSION = "0.64.0";
+    static final String MIN_CORE_VERSION = "0.84.0";
     private final API core;
 
     CoreLink(API core) { this.core = core; }
