@@ -10,7 +10,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Fresh installs start with every gameplay switch off (Core 0.84.0 reads the "gameplay" section of setup.yml). */
+/** The gameplay features declared in setup.yml (Core reads its "gameplay" section; the setup can switch them off). */
 class SetupGameplayTest {
     static final Path RESOURCES = Path.of("src/main/resources");
     static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
@@ -30,23 +30,11 @@ class SetupGameplayTest {
             "mining-safety.enabled", "mining-safety.lava", "mining-safety.water", "mining-safety.falling-blocks",
             "chunk-preview.enabled", "mining-journal.enabled", "rankings.enabled", "tutorial.enabled");
 
-    /** Without Core the plugin writes the same values itself (fresh install only). */
-    @Test void standaloneInstallMatchesWhatCoreWrites(@org.junit.jupiter.api.io.TempDir Path folder) throws Exception {
-        Path config = folder.resolve("config.yml");
-        java.nio.file.Files.copy(RESOURCES.resolve("config.yml"), config);
-        java.util.Map<String, Object> values;
-        try (var reader = java.nio.file.Files.newBufferedReader(RESOURCES.resolve("setup.yml"))) {
-            values = StandaloneSetup.inertValues(reader);
-        }
-        var core = gameplay().inertValues();
-        assertEquals(core.size(), values.size());
-        for (var e : core.entrySet()) assertEquals(e.getValue(), values.get(e.getKey().path()), e.getKey().path());
-        var off = StandaloneSetup.apply(config.toFile(), values);
-        assertTrue(off.contains("generation.enabled") && off.contains("vein-mining.enabled"), off.toString());
-        var written = YamlConfiguration.loadConfiguration(config.toFile());
-        for (String path : GAMEPLAY) assertFalse(written.getBoolean(path, true), path);
-        assertTrue(written.getBoolean("ore-map.enabled"), "menus and info stay on");
-        assertTrue(java.nio.file.Files.readString(config).contains("# The generation itself"), "comments kept");
+    /** 1.26.1: a new install starts with everything on (Core 0.85.0 too); the plugin no longer switches anything off itself. */
+    @Test void newInstallStartsWithTheMainSwitchesOn() throws Exception {
+        var shipped = YamlConfiguration.loadConfiguration(RESOURCES.resolve("config.yml").toFile());
+        for (String path : List.of("generation.enabled", "vein-mining.enabled", "prospecting.enabled", "regrowth.master"))
+            assertTrue(shipped.getBoolean(path), path);
     }
 
     static SetupDefinition.Gameplay gameplay() throws Exception {

@@ -1,3 +1,8 @@
+## 1.26.1 — 2026-12-10
+
+- Everything is on by default again (with Vystorm Core 0.85.0 or newer): a new install starts with all features on, exactly as shipped, and there is no "click to set it up" line any more. Switch off what you do not want in `/vadmin features VystormVeins` or in the setup wizard (`/vadmin setup VystormVeins`), which is now optional. Noisy chat messages are off by default. A server that installed this plugin with Core 0.84.0 and never changed it gets its features switched on once when Core 0.85.0 starts; anything you chose yourself stays as it is.
+- Without Vystorm Core a new install also starts with everything on; Veins no longer switches its gameplay features off by itself.
+
 ## 1.26.0 — 2026-12-09
 
 - New installs start with all gameplay features off. They switch on when you run the setup wizard: Vystorm Core shows admins a "Click to set it up" line when they join, or type `/vadmin setup VystormVeins` (from the console `/vadmin setup VystormVeins all`). Existing servers keep their current settings.
