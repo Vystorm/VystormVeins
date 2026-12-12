@@ -180,6 +180,8 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     }
 
     private boolean recovery;
+    /** Why the last start or reload left the plugin off; /vveins reload names it while the plugin stays off. */
+    private String recoveryReason = "";
 
     private void startConfigured() {
         try {
@@ -196,13 +198,15 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
             miningSafety = MiningSafety.Options.read(config);
         } catch (Exception invalid) {
             // the file is not changed; ore generation stays off rather than running with settings the admin did not write
-            getLogger().severe("config.yml could not be loaded (" + reason(invalid) + "). The file was not changed; fix it and run /vveins reload.");
+            recoveryReason = reason(invalid);
+            getLogger().severe("config.yml could not be loaded (" + recoveryReason + "). The file was not changed; fix it and run /vveins reload.");
             recovery = true;
             return;
         }
         try {
             settings = Settings.read(getConfig());
         } catch (RuntimeException error) {
+            recoveryReason = reason(error);
             getLogger().severe("Invalid deposits: " + error.getMessage());
             recovery = true;
             return;
@@ -847,8 +851,11 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
                     && args[0].equalsIgnoreCase("reload") && sender.hasPermission("vystormveins.admin")) {
                 startConfigured();
                 if (!recovery) say(sender, "reloaded");
-                else sender.sendMessage("Check the configuration error in the server log.");
+                else VeinsTexts.bundledOnly(this).say(sender, "reload-still-off", recoveryReason);
+                return true;
             }
+            // before 1.26.2 every other command answered nothing at all while config.yml was broken
+            VeinsTexts.bundledOnly(this).say(sender, "config-paused");
             return true;
         }
         if (command != null && command.getName().equalsIgnoreCase("veinpreset")) { preset(sender, args); return true; }

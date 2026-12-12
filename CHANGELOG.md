@@ -1,3 +1,8 @@
+## 1.26.2 — 2026-12-12
+
+- If config.yml has an error at startup, `/vveins reload` now says in chat what is still wrong (line and column) instead of only pointing to the server log. All texts are translated.
+- While Veins is paused by such an error, its other commands no longer stay silent: players and admins see a short note that config.yml needs fixing and `/vveins reload`.
+
 ## 1.26.1 — 2026-12-10
 
 - Everything is on by default again (with Vystorm Core 0.85.0 or newer): a new install starts with all features on, exactly as shipped, and there is no "click to set it up" line any more. Switch off what you do not want in `/vadmin features VystormVeins` or in the setup wizard (`/vadmin setup VystormVeins`), which is now optional. Noisy chat messages are off by default. A server that installed this plugin with Core 0.84.0 and never changed it gets its features switched on once when Core 0.85.0 starts; anything you chose yourself stays as it is.

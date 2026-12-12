@@ -21,6 +21,8 @@ final class VeinsTexts {
     private final CoreLink core;
     private Object lang;
     private final java.util.Map<String, YamlConfiguration> bundles = new java.util.HashMap<>();
+    /** False while config.yml cannot be read: then only the bundled language files answer. */
+    private final boolean adminTexts;
 
     private String bundled(CommandSender viewer, String key) {
         if (viewer instanceof org.bukkit.entity.Player player) {
@@ -41,7 +43,16 @@ final class VeinsTexts {
     }
 
     /** @param core the link to Vystorm Core 0.64.0+, or null for the standalone language bundles */
-    VeinsTexts(JavaPlugin plugin, CoreLink core) {
+    VeinsTexts(JavaPlugin plugin, CoreLink core) { this(plugin, core, true); }
+
+    /**
+     * Texts while config.yml has an error: the bundled language files in the player's client language, without Core
+     * and without reading config.yml (that would load the broken file a second time).
+     */
+    static VeinsTexts bundledOnly(JavaPlugin plugin) { return new VeinsTexts(plugin, null, false); }
+
+    private VeinsTexts(JavaPlugin plugin, CoreLink core, boolean adminTexts) {
+        this.adminTexts = adminTexts;
         this.core = core;
         this.plugin = plugin;
         this.legacy = resource(plugin, "legacy-texts.yml");
@@ -66,6 +77,7 @@ final class VeinsTexts {
 
     /** An admin-changed text from config.yml, or null when the text is missing there or still the old default. */
     String custom(String key) {
+        if (!adminTexts) return null;
         String path = legacyPath(key);
         String value = plugin.getConfig().getString(path);
         return value != null && !value.equals(legacy.getString(path)) ? value : null;

@@ -21,6 +21,8 @@ usage: "<gray>/{0} {1}"
 cancelled: <gray>Visualização descartada. Nenhum bloco mudou.
 failed: <red>Isso falhou. Os detalhes estão no registro do servidor.
 reload-failed: '<red>Configuração inválida, as configurações anteriores permanecem ativas: {0}'
+reload-still-off: '<red>O config.yml ainda tem um erro, os veios de minério continuam desligados: {0}'
+config-paused: '<red>O Vystorm Veins está pausado: o config.yml tem um erro. Um admin pode corrigi-lo e usar /vveins reload.'
 no-preview: <gray>Não há nenhuma prévia aberta.
 preview-expired: <red>Previsão expirada (30 seconds). Corra /vveins preview De novo.
 regrowth-warning: "<gold>Cuidado: 80% deste veio foi minerado. Deixe pelo menos {0} bloco(s) de minério para ele crescer de novo. Restam: {1}."

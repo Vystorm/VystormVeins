@@ -21,6 +21,8 @@ usage: "<gray>/{0} {1}"
 cancelled: <gray>Aperçu rejeté. Aucun bloc n'a changé.
 failed: <red>Ça a échoué. Les détails sont dans le journal du serveur.
 reload-failed: '<red>Configuration invalide, les paramètres précédents restent actifs: {0}'
+reload-still-off: '<red>config.yml contient encore une erreur, les filons restent désactivés : {0}'
+config-paused: '<red>Vystorm Veins est en pause : config.yml contient une erreur. Un admin peut la corriger puis lancer /vveins reload.'
 no-preview: <gray>Il n'y a pas d'aperçu ouvert.
 preview-expired: <red>L'aperçu est expiré (30 seconds). Cours /vveins preview encore.
 regrowth-warning: "<gold>Attention : 80 % de ce filon est miné. Laissez au moins {0} bloc(s) de minerai pour qu’il repousse. Restant : {1}."

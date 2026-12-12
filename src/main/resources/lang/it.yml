@@ -21,6 +21,8 @@ usage: "<gray>/{0} {1}"
 cancelled: <gray>L'anteprima e' stata scartata. Nessun blocco è cambiato.
 failed: <red>E' fallito. I dettagli sono nel registro server.
 reload-failed: '<red>Configurazione non valida, le impostazioni precedenti rimangono attive: {0}'
+reload-still-off: '<red>config.yml contiene ancora un errore, le vene di minerale restano spente: {0}'
+config-paused: '<red>Vystorm Veins è in pausa: config.yml contiene un errore. Un admin può correggerlo ed eseguire /vveins reload.'
 no-preview: <gray>Non c'è un'anteprima aperta.
 preview-expired: <red>Anteprima scaduta (30 seconds). Corri! /vveins preview di nuovo.
 regrowth-warning: "<gold>Attenzione: l’80% di questa vena è stato estratto. Lascia almeno {0} blocchi di minerale perché ricresca. Rimasti: {1}."
