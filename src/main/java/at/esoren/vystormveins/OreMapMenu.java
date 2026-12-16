@@ -24,9 +24,9 @@ final class OreMapMenu {
     static final int VEIN = 50, JOURNAL = 51, CLAIM = 52;
     private final VeinsPlugin plugin;
     private final API core;
-    private final Map<UUID, Long> cooldowns = new HashMap<>();
-    private final Map<UUID, String> filters = new HashMap<>();
-    private final Map<UUID, Object> scanning = new HashMap<>();
+    private final Map<UUID, Long> cooldowns = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, String> filters = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Object> scanning = new java.util.concurrent.ConcurrentHashMap<>();
     private Screen screen;
 
     /** The panel screen; the chest menu is the fallback when it cannot be registered or opened. */
@@ -110,7 +110,7 @@ final class OreMapMenu {
                         int slot = event.getRawSlot();
                         if (slot != 3 && slot != 5) return;
                         Inventory clicked = event.getInventory();
-                        plugin.getServer().getScheduler().runTask(plugin, () -> {
+                        VeinsPlugin.ticks(plugin).entity(player, () -> {
                             if (!player.isOnline() || core.compat().inventory().top(player.getOpenInventory()) != clicked) return;
                             player.closeInventory();
                             plugin.finishPreview(player, preview, slot == 3);
@@ -204,7 +204,10 @@ final class OreMapMenu {
         ChunkSnapshot[] snapshots = new ChunkSnapshot[OreMap.COLUMNS * OreMap.ROWS];
         for (int slot = 0; slot < snapshots.length; slot++) {
             int[] d = OreMap.offset(slot);
-            if (world.isChunkLoaded(cx + d[0], cz + d[1])) snapshots[slot] = world.getChunkAt(cx + d[0], cz + d[1]).getChunkSnapshot(false, false, false);
+            // Folia: only chunks of the player's own region (the loaded ring around him); others stay unscanned
+            if (world.isChunkLoaded(cx + d[0], cz + d[1]) && (!Ticks.folia()
+                    || VeinsPlugin.ticks(plugin).owns(new Location(world, (cx + d[0]) << 4, 0, (cz + d[1]) << 4))))
+                snapshots[slot] = world.getChunkAt(cx + d[0], cz + d[1]).getChunkSnapshot(false, false, false);
         }
         restrict(player, chest, options, request, world, cx, cz, fromY, toY, minY, maxY, snapshots,
                 new java.util.BitSet(snapshots.length), 0);
@@ -236,7 +239,7 @@ final class OreMapMenu {
             }
             if (cursor / volume < snapshots.length) {
                 int next = cursor;
-                plugin.getServer().getScheduler().runTask(plugin, () -> {
+                VeinsPlugin.ticks(plugin).entity(player, () -> {
                     try { restrict(player, chest, options, request, world, cx, cz, fromY, toY, minY, maxY, snapshots, restricted, next); }
                     catch (RuntimeException failure) { failedScan(player, request, failure); }
                 });
@@ -244,17 +247,17 @@ final class OreMapMenu {
             }
         }
         Set<String> extra = plugin.depositOres(), hidden = plugin.prospectingOptions().hidden();
-        plugin.getServer().getScheduler().runTaskAsynchronously(plugin, () -> {
+        VeinsPlugin.ticks(plugin).async(() -> {
             List<OreMap.Tile> tiles;
             try {
                 tiles = count(snapshots, cx, cz, fromY, toY, minY, maxY, extra, hidden, restricted);
             } catch (RuntimeException failure) {
                 if (plugin.isEnabled())
-                    plugin.getServer().getScheduler().runTask(plugin, () -> failedScan(player, request, failure));
+                    VeinsPlugin.ticks(plugin).now(() -> failedScan(player, request, failure));
                 return;
             }
             if (!plugin.isEnabled()) return;
-            plugin.getServer().getScheduler().runTask(plugin, () -> {
+            VeinsPlugin.ticks(plugin).entity(player, () -> {
                 if (!scanning.remove(player.getUniqueId(), request)) return;
                 if (!player.isOnline() || !player.getWorld().equals(world) || !plugin.isEnabled()
                         || plugin.oreMap() != options || !player.hasPermission("vystormveins.map")) return;
@@ -296,7 +299,7 @@ final class OreMapMenu {
                         int action = view.personal() ? slot + INFO : slot;
                         ClickType type = event.getClick();
                         Inventory clicked = event.getInventory();
-                        plugin.getServer().getScheduler().runTask(plugin, () -> clicked(player, clicked, view, action, type));
+                        VeinsPlugin.ticks(plugin).entity(player, () -> clicked(player, clicked, view, action, type));
                     }
                 });
         render(player, inventory, view);
@@ -391,7 +394,7 @@ final class OreMapMenu {
     private void tickChest(Player player, Inventory inventory, View view) {
         if (view.ticking || (view.lastSeconds == 0 && view.release == null)) return;
         view.ticking = true;
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+        VeinsPlugin.ticks(plugin).entityLater(player, 20L, () -> {
             if (!player.isOnline() || core.compat().inventory().top(player.getOpenInventory()) != inventory) return;
             view.ticking = false;
             if (!view.personal() && remaining(player) != view.lastSeconds) refreshButton(player, inventory, view);
@@ -400,7 +403,7 @@ final class OreMapMenu {
                 mine(player, inventory, view, MyMining.of(plugin, player));
             }
             tickChest(player, inventory, view);
-        }, 20L);
+        });
     }
 
     /** The "My mining" buttons of the chest (1.24.0); a part the player may not use stays empty. */

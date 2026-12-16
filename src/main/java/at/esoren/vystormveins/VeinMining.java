@@ -35,6 +35,29 @@ final class VeinMining {
                     config.getBoolean("vein-mining.collect-drops",DEFAULTS.collectDrops));
         }
     }
+    /** Permission prefix for a personal block cap (1.27.0): vystormveins.veinmine.max.64 allows 64 extra blocks. */
+    static final String CAP_PREFIX="vystormveins.veinmine.max.";
+
+    /**
+     * The block cap of one player (1.27.0, 2008Choco VeinMiner #72): the highest vystormveins.veinmine.max.N he has
+     * (1 to 128), else vein-mining.max-blocks. {@code granted} are his permissions that are set to true.
+     */
+    static int cap(Collection<String> granted,int configured) {
+        int best=-1;
+        for(String node:granted) {
+            if(node==null || !node.regionMatches(true,0,CAP_PREFIX,0,CAP_PREFIX.length())) continue;
+            try { best=Math.max(best,Integer.parseInt(node.substring(CAP_PREFIX.length()).strip())); }
+            catch(NumberFormatException notANumber) { /* vystormveins.veinmine.max.* and the like */ }
+        }
+        return best<0?configured:Math.clamp(best,1,128);
+    }
+
+    static int cap(Player player,int configured) {
+        List<String> granted=new ArrayList<>();
+        for(var info:player.getEffectivePermissions()) if(info.getValue()) granted.add(info.getPermission());
+        return cap(granted,configured);
+    }
+
     /** Furthest a vein may reach from the broken block on any axis. */
     static final int REACH=16;
     private static final int[][] NEIGHBOURS;

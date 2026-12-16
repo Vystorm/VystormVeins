@@ -23,10 +23,10 @@ import org.bukkit.inventory.meta.Damageable;
 final class VeinMiner implements Listener {
     private final VeinsPlugin plugin;
     /** Players whose extra blocks are being broken right now; their own break events must not start another vein. */
-    private final Set<UUID> busy = new HashSet<>();
+    private final Set<UUID> busy = java.util.concurrent.ConcurrentHashMap.newKeySet();
     /** While busy with collect-drops: where the drops go and the experience gathered so far. */
-    private final Map<UUID, Location> collectAt = new HashMap<>();
-    private final Map<UUID, Integer> collectedXp = new HashMap<>();
+    private final Map<UUID, Location> collectAt = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Integer> collectedXp = new java.util.concurrent.ConcurrentHashMap<>();
 
     VeinMiner(VeinsPlugin plugin) { this.plugin = plugin; }
 
@@ -87,17 +87,19 @@ final class VeinMiner implements Listener {
         Set<String> extra = plugin.depositOres();
         String family = Prospecting.family(origin.getType().getKey().toString(), extra);
         World world = origin.getWorld();
+        int cap = VeinMining.cap(player, options.maxBlocks());
         List<int[]> vein = VeinMining.collect((x, y, z) -> world.isChunkLoaded(x >> 4, z >> 4)
                         ? world.getBlockAt(x, y, z).getType().getKey().toString() : null,
-                origin.getX(), origin.getY(), origin.getZ(), family, extra, options.maxBlocks() + 1, world.getMinHeight(), world.getMaxHeight());
+                origin.getX(), origin.getY(), origin.getZ(), family, extra, cap + 1, world.getMinHeight(), world.getMaxHeight());
         if (vein.isEmpty()) return;
         if (!VeinsPlugin.feedback(player, "introduced")) {
-            plugin.say(player, "veinmine-intro", options.maxBlocks());
+            plugin.say(player, "veinmine-intro", cap);
             plugin.setFeedback(player, "introduced", true);
         }
         Location drop = origin.getLocation().add(0.5, 0.5, 0.5);
         // Next tick: the first block is gone and every plugin has seen its break before the rest follows.
-        plugin.getServer().getScheduler().runTask(plugin, () -> mine(player, world, family, extra, vein, options, drop));
+        // on the miner's thread (Folia): the vein lies in his reach, so in his region
+        VeinsPlugin.ticks(plugin).entity(player, () -> mine(player, world, family, extra, vein, options, drop, cap));
     }
 
     /** Extra blocks of a vein (collect-drops): their experience is gathered and spawned once at the first block. Stage FINISH. */
@@ -113,10 +115,20 @@ final class VeinMiner implements Listener {
     public void extraDrops(BlockDropItemEvent event) {
         Location at = collectAt.get(event.getPlayer().getUniqueId());
         if (at == null || !at.getWorld().equals(event.getBlock().getWorld())) return;
+        if (Ticks.folia()) {
+            // Folia has no instant teleport: the drops are spawned again at the first block when that block is ours
+            if (!VeinsPlugin.ticks(plugin).owns(at)) return;
+            for (Item item : event.getItems()) {
+                Item moved = at.getWorld().dropItem(at, item.getItemStack());
+                moved.setVelocity(new org.bukkit.util.Vector());
+            }
+            event.getItems().clear();
+            return;
+        }
         for (Item item : event.getItems()) { item.teleport(at); item.setVelocity(new org.bukkit.util.Vector()); }
     }
 
-    private void mine(Player player, World world, String family, Set<String> extra, List<int[]> vein, VeinMining.Options options, Location drop) {
+    private void mine(Player player, World world, String family, Set<String> extra, List<int[]> vein, VeinMining.Options options, Location drop, int cap) {
         if (!player.isOnline() || !player.getWorld().equals(world) || player.getGameMode() != GameMode.SURVIVAL
                 || !plugin.veinMining().enabled() || !player.hasPermission("vystormveins.veinmine")
                 || !VeinMining.playerEnabled(player)) return;
@@ -140,7 +152,7 @@ final class VeinMiner implements Listener {
                 if (regrowth != null && regrowth.lastSeed(block)) { kept++; continue; }
                 hazard = MiningSafety.check(MiningSafety.world(world), at[0], at[1], at[2], world.getMaxHeight(), plugin.miningSafety());
                 if (hazard != null) { stoppedAt = at; break; }
-                if (mined >= options.maxBlocks()) { plugin.sayBar(player, "batch-limit", mined); break; }
+                if (mined >= cap) { plugin.sayBar(player, "batch-limit", mined); break; }
                 if (player.breakBlock(block)) mined++;
             }
         } finally {

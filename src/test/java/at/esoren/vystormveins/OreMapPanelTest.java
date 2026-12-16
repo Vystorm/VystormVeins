@@ -315,6 +315,7 @@ class OreMapPanelTest {
 
     @Test void scanFeedbackPrecedesSnapshotAndRepeatRequestsReuseThePendingJob() {
         var plugin = mock(VeinsPlugin.class, RETURNS_DEEP_STUBS);
+        when(plugin.ticks()).thenReturn(null); // no Core group: the plain Bukkit scheduler of the (mocked) server
         var core = mock(Vystorm.vystorm_core.API.class, RETURNS_DEEP_STUBS);
         var menu = new OreMapMenu(plugin, core);
         var player = player();

@@ -21,6 +21,7 @@ Only the first confirmed successful survival harvest at a position is credited t
 - Administrator chunk preview/apply with confirmation and cancellation through `/vveins`.
 - Prospecting rod with localized direction/distance, sounds and optional trails.
 - `/veinmine` persistent personal toggle; optional sneaking vein mining honors tools, protections, regrowth seeds and configured lava/water/gravity/unloaded-chunk safety limits.
+- Block cap per player or group (1.27.0): the permission `vystormveins.veinmine.max.N` (1 to 128, the highest counts) replaces `vein-mining.max-blocks` for that player.
 - `/veinmap` ore-map menu through optional Core (since 1.24.0 with a "My mining" tab: vein mining switch, journal, release the claim), plus bounded persistent regrowth tracking.
 
 ## Installation and compatibility
@@ -29,7 +30,7 @@ Copy `VystormVeins-<version>.jar` into `plugins/` and restart. Configure enabled
 
 Core is optional. If installed, use **0.84.0+** for the Core features and the placeholders (with an older Core they stay off and one log line says so); rich text explicitly crosses Core's separate Bukkit library class loader through the existing bridge. Standalone messages remain English. With Core, English, German, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese are available.
 
-Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2 (Java 21 bytecode, API version 1.20.6); the build also compiles the plugin against the Paper 1.20.6 API and runs its adapter tests there (`compat1206`, `test1206`). Use the Java version required by your server. Folia is unsupported.
+Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2 (Java 21 bytecode, API version 1.20.6); the build also compiles the plugin against the Paper 1.20.6 API and runs its adapter tests there (`compat1206`, `test1206`). Use the Java version required by your server. Folia works with or without Core (with Core: 0.88.0 or newer); ore regrowth stays off on Folia.
 
 ## Area flags
 

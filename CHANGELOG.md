@@ -1,3 +1,9 @@
+## 1.27.0 — 2026-12-16
+
+- Runs on Folia, with or without Vystorm Core. Vein mining, the mining journal, prospecting and the ore map work on each player's and block's own thread there. Ore regrowth stays off on Folia (one console line says so); its saved veins are kept. With Core, use Core 0.88.0 or newer on Folia.
+- Vystorm Core stays optional. With Core installed, Veins needs Core 0.84.0 or newer, as before (0.88.0 on Folia).
+- Block cap per player or group: the highest permission `vystormveins.veinmine.max.N` (1 to 128) a player has replaces `vein-mining.max-blocks` for him; without one the configured value counts.
+
 ## 1.26.2 — 2026-12-12
 
 - If config.yml has an error at startup, `/vveins reload` now says in chat what is still wrong (line and column) instead of only pointing to the server log. All texts are translated.

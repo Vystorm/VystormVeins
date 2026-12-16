@@ -18,6 +18,8 @@ final class MiningJournal {
     private static final NamespacedKey FULL = new NamespacedKey("vystormveins", "journal_full");
     private final VeinsPlugin plugin;
     private final Map<Position, Runnable> pending = new LinkedHashMap<>();
+    /** Folia: blocks waiting for their region thread (each break checks its own block there). */
+    private final java.util.Set<Position> regionChecks = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private record Position(UUID world, int x, int y, int z) {}
     MiningJournal(VeinsPlugin plugin) {
         this.plugin = plugin;
@@ -123,16 +125,24 @@ final class MiningJournal {
         if (!block.isPreferredTool(player.getInventory().getItemInMainHand())) return;
         Material original = block.getType();
         Position position = new Position(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ());
-        boolean schedule = pending.isEmpty();
         // Observe the completed break, including a cancellation by a later listener. No chunk loads or scans.
-        pending.putIfAbsent(position, () -> {
+
+        Runnable check = () -> {
             if (event.isCancelled() || !player.isOnline() || player.getGameMode() != GameMode.SURVIVAL
                     || !block.getWorld().isChunkLoaded(block.getX()>>4, block.getZ()>>4) || block.getType() == original) return;
             if (seen(block.getChunk().getPersistentDataContainer(), coordinate(block))) return;
             markBlock(block);
             credit(player, family);
-        });
-        if (schedule) plugin.getServer().getScheduler().runTask(plugin, () -> {
+        };
+        Ticks ticks = VeinsPlugin.ticks(plugin);
+        if (Ticks.folia()) {
+            // Folia: next tick on the block's own region thread, once per block
+            if (regionChecks.add(position)) ticks.region(block.getLocation(), () -> { regionChecks.remove(position); check.run(); });
+            return;
+        }
+        boolean schedule = pending.isEmpty();
+        pending.putIfAbsent(position, check);
+        if (schedule) ticks.now(() -> {
             var checks = List.copyOf(pending.values());
             pending.clear();
             checks.forEach(Runnable::run);

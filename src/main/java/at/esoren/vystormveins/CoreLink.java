@@ -19,6 +19,35 @@ final class CoreLink {
     CoreLink(API core) { this.core = core; }
 
     /**
+     * Core's task group for the plugin's later work (Core 0.88.0: work on the thread of a player or a block, also on
+     * Folia); an older Core leaves it to {@link PlainTicks}.
+     */
+    Ticks ticks(org.bukkit.plugin.Plugin plugin) {
+        if (!CoreApi.atLeast("0.88.0")) return new PlainTicks(plugin);
+        Vystorm.vystorm_core.schedule.TaskGroup group = core.tasks().of(plugin, "veins");
+        return new Ticks() {
+            @Override public void now(Runnable action) { group.now(action); }
+            @Override public void later(long delay, Runnable action) { group.later(delay, action); }
+            @Override public void entity(org.bukkit.entity.Entity entity, Runnable action) { group.entity(entity, action); }
+            @Override public void entityLater(org.bukkit.entity.Entity entity, long delay, Runnable action) { group.entityLater(entity, delay, action); }
+            @Override public void region(org.bukkit.Location at, Runnable action) { group.region(at, action); }
+            @Override public void async(Runnable action) { group.async(action); }
+            @Override public void teleport(org.bukkit.entity.Entity entity, org.bukkit.Location to) {
+                core.compat().platform().teleport(entity, to, org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN);
+            }
+            @Override public boolean owns(org.bukkit.Location at) { return Vystorm.vystorm_core.schedule.TaskGroup.owns(at); }
+            @Override public void close() { group.close(); }
+        };
+    }
+
+    /** One console line that a feature stays off on this server (Folia), through Core. */
+    static void unsupported(org.bukkit.plugin.Plugin plugin, String what) {
+        if (!CoreApi.atLeast("0.88.0")) { plugin.getLogger().warning("Not available on Folia: " + what); return; }
+        Vystorm.vystorm_core.schedule.TaskGroup.unsupported(plugin,
+                Vystorm.vystorm_core.schedule.TaskGroup.ServerFeature.MAIN_THREAD, what);
+    }
+
+    /**
      * The link to an enabled Core; {@code null}, with one log line, when the installed Core is older than
      * {@value #MIN_CORE_VERSION}: the Core-based features then stay off and the plugin keeps running.
      */

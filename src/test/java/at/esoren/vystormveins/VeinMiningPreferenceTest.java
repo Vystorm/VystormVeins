@@ -123,7 +123,7 @@ class VeinMiningPreferenceTest {
 
     @Test void queuedMiningRechecksPreferencePermissionAndServerSwitchBeforeBreakingBlocks() throws Exception {
         var mine = VeinMiner.class.getDeclaredMethod("mine", Player.class, org.bukkit.World.class, String.class,
-                java.util.Set.class, java.util.List.class, VeinMining.Options.class, org.bukkit.Location.class);
+                java.util.Set.class, java.util.List.class, VeinMining.Options.class, org.bukkit.Location.class, int.class);
         mine.setAccessible(true);
         VeinsPlugin plugin = plugin(true);
         VeinMining.Options scheduledOptions = plugin.veinMining();
@@ -135,13 +135,13 @@ class VeinMiningPreferenceTest {
         VeinMiner miner = new VeinMiner(plugin);
         var vein = java.util.List.of(new int[]{1, 10, 0});
         VeinMining.toggle(player);
-        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null);
+        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null, 32);
         VeinMining.toggle(player);
         when(player.hasPermission("vystormveins.veinmine")).thenReturn(false);
-        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null);
+        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null, 32);
         when(player.hasPermission("vystormveins.veinmine")).thenReturn(true);
         doReturn(VeinMining.Options.DEFAULTS).when(plugin).veinMining();
-        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null);
+        mine.invoke(miner, player, world, "iron", java.util.Set.of(), vein, scheduledOptions, null, 32);
         verifyNoInteractions(world);
         verify(player, never()).breakBlock(any());
     }

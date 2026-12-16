@@ -19,6 +19,7 @@ class AnnoyanceTest {
     void initiatingStrikeProtectsBothSeedsAndTools(boolean seed) {
         var plugin = mock(VeinsPlugin.class);
         var player = mock(Player.class);
+        when(player.getUniqueId()).thenReturn(java.util.UUID.nameUUIDFromBytes("Annoyance".getBytes()));
         var block = mock(Block.class);
         var inventory = mock(PlayerInventory.class);
         var tool = mock(ItemStack.class);

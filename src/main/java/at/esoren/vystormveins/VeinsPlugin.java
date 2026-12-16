@@ -19,6 +19,20 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     private VeinsTexts texts;
     /** The link to Vystorm Core; null without Core or with a Core older than 0.64.0 (Core features off). */
     private CoreLink core;
+    /** Later work: Core's task group, or Bukkit's/Folia's schedulers without Core. */
+    private volatile Ticks ticks;
+
+    /** The plugin's {@link Ticks}; also for a plugin object without them yet (tests). */
+    static Ticks ticks(VeinsPlugin plugin) {
+        Ticks own = plugin.ticks();
+        return own != null ? own : new PlainTicks(plugin);
+    }
+
+    Ticks ticks() {
+        Ticks current = ticks;
+        if (current == null) ticks = current = new PlainTicks(this);
+        return current;
+    }
     private VeinsFlags flags = VeinsFlags.NONE;
 
     boolean denied(VeinsFlags.Key key, Player player, Location at, boolean tell) {
@@ -64,16 +78,16 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     private volatile MiningSafety.Options miningSafety = MiningSafety.Options.DEFAULTS;
     private OreMapMenu oreMapMenu;
     private MiningJournal journal;
-    private final Map<UUID, Long> prospectCooldowns = new HashMap<>();
+    private final Map<UUID, Long> prospectCooldowns = new java.util.concurrent.ConcurrentHashMap<>();
     record ReleasePrompt(MiningClaims.Claim claim, long expires) {
         static ReleasePrompt arm(MiningClaims.Claim claim, long now) { return new ReleasePrompt(claim, now + 15_000); }
         boolean matches(MiningClaims.Claim current, long now) { return current == claim && now < expires; }
     }
     private record Swap(MiningClaims.Claim original, UUID world, long target, long expires) {}
-    private final Map<UUID, Swap> swaps = new HashMap<>();
-    private final Map<UUID, ReleasePrompt> staffReleases = new HashMap<>();
-    private final Map<UUID, ReleasePrompt> releases = new HashMap<>();
-    private final Map<UUID, Preview> previews = new HashMap<>();
+    private final Map<UUID, Swap> swaps = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, ReleasePrompt> staffReleases = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, ReleasePrompt> releases = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, Preview> previews = new java.util.concurrent.ConcurrentHashMap<>();
     private final CoreOrigins coreOrigins = new CoreOrigins();
     private final LongAdder generated = new LongAdder(), placed = new LongAdder();
     private final BlockPopulator populator = new BlockPopulator() {
@@ -97,6 +111,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     }
     @Override public void onEnable() {
         core = connectCore();
+        ticks = core != null ? core.ticks(this) : new PlainTicks(this);
         // 1.26.1: a new install starts with everything on, also without Vystorm Core (the jar defaults);
         // switch features off in config.yml or with /vadmin features VystormVeins
         saveDefaultConfig();
@@ -123,7 +138,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
     }
 
     private record PresetPreview(String name, String before, String after, long expires) {}
-    private final Map<UUID, PresetPreview> presetPreviews = new HashMap<>();
+    private final Map<UUID, PresetPreview> presetPreviews = new java.util.concurrent.ConcurrentHashMap<>();
 
     private void preset(CommandSender sender, String[] args) {
         if (!sender.hasPermission("vystormveins.admin")) { say(sender, "denied"); return; }
@@ -212,7 +227,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
             return;
         }
         recovery = false;
-        getServer().getScheduler().runTask(this, () -> warnConfiguration(settings));
+        ticks().now(() -> warnConfiguration(settings));
         Settings.warnRanges(getConfig(), getLogger()::warning);
         if (core != null) {
             try {
@@ -405,6 +420,14 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         }
     }
     private void configureRegrowth() {
+        if (Ticks.folia() && core != null) {
+            // Folia: regrowth walks all tracked veins of every region from one timer; it stays off there
+            if (regrowth == null && !regrowthOffSaid) {
+                regrowthOffSaid = true;
+                CoreLink.unsupported(this, "ore regrowth (the tracked veins keep their saved state)");
+            }
+            return;
+        }
         if (regrowth == null && core != null) {
             try {
                 Regrowth tracker = core.regrowth(this);
@@ -422,6 +445,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
                 RegrowthOptions.read(getConfig(), "deposits." + rule.id() + ".regrowth", RegrowthOptions.defaults(getConfig())).enabled()))
             getLogger().warning("Regrowth requires Vystorm Core " + REQUIRED_CORE + " or newer. Generation remains available.");
     }
+    private boolean regrowthOffSaid;
     private void attach(World world) {
         if (!world.getPopulators().contains(populator)) world.getPopulators().add(populator);
     }
@@ -621,7 +645,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         say(player, "claim-released");
     }
 
-    private final Map<UUID, Map<String, Long>> claimNotices = new HashMap<>();
+    private final Map<UUID, Map<String, Long>> claimNotices = new java.util.concurrent.ConcurrentHashMap<>();
 
     /** The "claimed" line at most every three seconds per player, so breaking attempts do not flood the chat. */
     private DeepVeins deepVeins;
@@ -638,16 +662,16 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         bar(player, key, args);
     }
 
-    private final Map<UUID, Integer> rewards = new HashMap<>();
+    private final Map<UUID, Integer> rewards = new java.util.concurrent.ConcurrentHashMap<>();
     void queueReward(Player miner, int amount) {
         if (!feedback(miner, "rewards")) return;
         UUID id = miner.getUniqueId();
         boolean schedule = !rewards.containsKey(id);
         rewards.merge(id, amount, Integer::sum);
-        if (schedule) getServer().getScheduler().runTaskLater(this, () -> {
-            int xp = rewards.remove(id);
-            if (miner.isOnline() && feedback(miner, "rewards")) rewardNotice(miner, xp);
-        }, 20);
+        if (schedule) ticks().entityLater(miner, 20, () -> {
+            Integer xp = rewards.remove(id);
+            if (xp != null && miner.isOnline() && feedback(miner, "rewards")) rewardNotice(miner, xp);
+        });
     }
 
     void rewardNotice(Player player, int xp) {
@@ -722,7 +746,7 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         // The ore position is fixed at scan time, so the later trail bursts still point at it after the player moves.
         int tx = at.getBlockX() + nearest.dx(), ty = at.getBlockY() + nearest.dy(), tz = at.getBlockZ() + nearest.dz();
         if (options.particles() && feedback(player, "trail")) for (long delay : new long[]{0, 10, 20})
-            getServer().getScheduler().runTaskLater(this, () -> trail(player, world, nearest.family(), tx, ty, tz), delay);
+            ticks().entityLater(player, delay, () -> trail(player, world, nearest.family(), tx, ty, tz));
         // One click from the rod to the ore map instead of typing /veinmap.
         if (oreMapMenu != null && oreMap.enabled() && player.hasPermission("vystormveins.map") && !feedback(player, "invited")) {
             oreMapMenu.hint(player);
@@ -844,6 +868,8 @@ public final class VeinsPlugin extends JavaPlugin implements Listener, TabExecut
         // Paper may iterate the populator list during shutdown: do not edit it while stopping.
         getServer().getWorlds().forEach(w -> w.getPopulators().remove(populator));
         previews.clear();
+        Ticks running = ticks;
+        if (running != null) { running.close(); ticks = null; }
     }
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (recovery) {

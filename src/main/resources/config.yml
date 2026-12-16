@@ -184,7 +184,9 @@ vein-mining:
   enabled: true
   # Only while sneaking; false = every ore mined with a pickaxe takes the whole vein
   sneak: true
-  # At most this many extra blocks per vein (1 to 128), never further than 16 blocks away
+  # At most this many extra blocks per vein (1 to 128), never further than 16 blocks away. Per player or group (1.27.0):
+  # the permission vystormveins.veinmine.max.N (e.g. vystormveins.veinmine.max.64) sets his own cap instead; the
+  # highest one he has counts.
   max-blocks: 32
   # Leaves the required 10 % of regrowing veins standing so they do not run dry
   respect-regrowth: true

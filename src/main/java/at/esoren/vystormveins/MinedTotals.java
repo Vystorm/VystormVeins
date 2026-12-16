@@ -52,7 +52,7 @@ final class MinedTotals {
     }
 
     /** The journal of {@code player} now holds {@code total}; a new name or a higher total marks the data for saving. */
-    void update(UUID player, String name, long total) {
+    synchronized void update(UUID player, String name, long total) {
         if (player == null) return;
         Entry entry = players.get(player);
         if (entry == null) {
@@ -65,7 +65,7 @@ final class MinedTotals {
         if (total > entry.mined) { entry.mined = total; dirty = true; }
     }
 
-    void reconcile(UUID player, String name, long total) {
+    synchronized void reconcile(UUID player, String name, long total) {
         update(player, name, total);
         Entry entry = players.get(player);
         if (entry != null && entry.mined != total) {
@@ -74,13 +74,13 @@ final class MinedTotals {
         }
     }
 
-    long mined(UUID player) {
+    synchronized long mined(UUID player) {
         Entry entry = players.get(player);
         return entry == null ? 0 : entry.mined;
     }
 
     /** The best {@code limit} players, most ore first, ties by name. */
-    List<Standing> top(int limit) {
+    synchronized List<Standing> top(int limit) {
         List<Standing> standings = new ArrayList<>();
         players.forEach((id, entry) -> {
             if (entry.mined > 0) standings.add(new Standing(id, entry.name == null ? id.toString().substring(0, 8) : entry.name, entry.mined));
@@ -89,7 +89,7 @@ final class MinedTotals {
         return standings.size() <= limit ? standings : List.copyOf(standings.subList(0, limit));
     }
 
-    State state() {
+    synchronized State state() {
         State state = new State();
         players.forEach((id, entry) -> {
             Entry copy = new Entry();
@@ -100,12 +100,17 @@ final class MinedTotals {
         return state;
     }
 
-    boolean dirty() { return dirty; }
+    synchronized boolean dirty() { return dirty; }
 
-    /** Writes the data when something changed (the minute timer and the plugin's stop). */
+    /** Writes the data when something changed (the minute timer and the plugin's stop). Folia: miners of several regions update it. */
     void saveIfDirty() {
-        if (!dirty) return;
-        saver.accept(state());
-        dirty = false;
+        State snapshot;
+        synchronized (this) {
+            if (!dirty) return;
+            snapshot = state();
+            dirty = false;
+        }
+        try { saver.accept(snapshot); }
+        catch (RuntimeException failure) { synchronized (this) { dirty = true; } throw failure; }
     }
 }

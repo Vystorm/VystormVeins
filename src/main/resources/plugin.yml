@@ -2,6 +2,7 @@ name: VystormVeins
 version: '${version}'
 main: at.esoren.vystormveins.VeinsPlugin
 api-version: '1.20.6'
+folia-supported: true
 load: STARTUP
 softdepend: [vystorm_core]
 libraries:

@@ -172,7 +172,7 @@ class MiningSafetyTest {
         when(world.getBlockAt(2,11,0)).thenReturn(lava);
         when(player.breakBlock(ore)).thenReturn(true);
         when(plugin.word(player,"safety-lava")).thenReturn("lava");
-        var mine = VeinMiner.class.getDeclaredMethod("mine",Player.class,World.class,String.class,Set.class,List.class,VeinMining.Options.class,Location.class);
+        var mine = VeinMiner.class.getDeclaredMethod("mine",Player.class,World.class,String.class,Set.class,List.class,VeinMining.Options.class,Location.class,int.class);
         mine.setAccessible(true);
         var miner = new VeinMiner(plugin);
         var vein = List.of(new int[]{1,10,0},new int[]{2,10,0},new int[]{3,10,0});
@@ -180,11 +180,11 @@ class MiningSafetyTest {
         var lookup = MiningSafety.world(world, material -> false);
         try (var safety = mockStatic(MiningSafety.class, CALLS_REAL_METHODS)) {
             safety.when(() -> MiningSafety.world(world)).thenReturn(lookup);
-            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null);
+            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null,32);
             verify(player,times(1)).breakBlock(ore);
             verify(plugin).say(player,"safety-stopped",1,"lava",2,10,0);
             when(world.getBlockAt(2,11,0)).thenReturn(stone);
-            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null);
+            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null,32);
             verify(player,times(4)).breakBlock(ore);
 
             Block protectedOre = mock(Block.class);
@@ -194,9 +194,13 @@ class MiningSafetyTest {
             when(protectedOre.getLocation()).thenReturn(protectedAt);
             when(world.getBlockAt(2,10,0)).thenReturn(protectedOre);
             when(plugin.denied(VeinsFlags.Key.VEIN_MINING, player, protectedAt, false)).thenReturn(true);
-            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null);
+            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null,32);
             verify(player, never()).breakBlock(protectedOre);
             verify(player,times(6)).breakBlock(ore);
+            // 1.27.0: a personal cap of 1 (vystormveins.veinmine.max.1) stops after one extra block
+            mine.invoke(miner,player,world,"iron",Set.of(),vein,options,null,1);
+            verify(player,times(7)).breakBlock(ore);
+            verify(plugin).sayBar(player,"batch-limit",1);
         }
     }
 }

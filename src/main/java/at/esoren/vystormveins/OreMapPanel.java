@@ -34,8 +34,8 @@ final class OreMapPanel implements OreMapMenu.Screen {
     private final VeinsPlugin plugin;
     private final OreMapMenu menu;
     private final Panels panels;
-    private final Map<UUID, OreMapMenu.View> views = new HashMap<>();
-    private final Map<UUID, String> selected = new HashMap<>();
+    private final Map<UUID, OreMapMenu.View> views = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID, String> selected = new java.util.concurrent.ConcurrentHashMap<>();
 
     OreMapPanel(VeinsPlugin plugin, OreMapMenu menu, PanelsInterface panelsPart) {
         this.plugin = plugin;
@@ -72,10 +72,10 @@ final class OreMapPanel implements OreMapMenu.Screen {
     private void updateCountdown(Player player, OreMapMenu.View view) {
         if (view.cooldownRefreshScheduled || menu.remaining(player) == 0) return;
         view.cooldownRefreshScheduled = true;
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+        VeinsPlugin.ticks(plugin).entityLater(player, 20L, () -> {
             view.cooldownRefreshScheduled = false;
             if (player.isOnline() && views.get(player.getUniqueId()) == view) panels.refresh(player, NAME);
-        }, 20L);
+        });
     }
 
     @Override public void forget(UUID player) { views.remove(player); selected.remove(player); }
