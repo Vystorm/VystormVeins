@@ -1,5 +1,12 @@
 package at.esoren.vystormveins;
 
+import at.esoren.vystormveins.claims.MiningClaims;
+import at.esoren.vystormveins.command.VeinsCommands;
+import at.esoren.vystormveins.core.CoreLink;
+import at.esoren.vystormveins.core.VeinsPlaceholders;
+import at.esoren.vystormveins.journal.MiningJournal;
+import at.esoren.vystormveins.language.VeinsTexts;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -25,6 +32,7 @@ import org.mockito.Mockito;
  * Every feature has a switch (1.22.0), also without Vystorm Core: off stops the feature and answers the one shared
  * message, on behaves as before, an old config.yml gains only the new keys (a missing section still means what it meant),
  * and the placeholders resolve and are empty while their feature is off.
+ * Any thread.
  */
 class SwitchesTest {
     private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
@@ -129,28 +137,28 @@ class SwitchesTest {
     // ------------------------------------------------------------------ commands and handlers
 
     @Test void givenASwitchOff_whenItsCommandRuns_thenTheSharedMessageOrTheNeededSwitchAnswers() throws Exception {
-        VeinsPlugin noJournal = plugin(Feature.JOURNAL);
+        VeinsRuntime noJournal = plugin(Feature.JOURNAL);
         Player player = player();
         noJournal.journal(player);
         verify(textsOf(noJournal)).say(player, "feature-off");
-        VeinsPlugin noPreview = plugin(Feature.CHUNK_PREVIEW);
+        VeinsRuntime noPreview = plugin(Feature.CHUNK_PREVIEW);
         Player admin = player();
         noPreview.preview(admin);
         noPreview.apply(admin);
         verify(textsOf(noPreview), times(2)).say(admin, "feature-off");
-        VeinsPlugin noGeneration = plugin(Feature.GENERATION);
+        VeinsRuntime noGeneration = plugin(Feature.GENERATION);
         Player other = player();
         when(textsOf(noGeneration).word(other, Feature.GENERATION.label())).thenReturn("Ore veins in new chunks");
         noGeneration.preview(other);
         verify(textsOf(noGeneration)).say(other, "feature-needs", "generation.enabled", "Ore veins in new chunks");
-        VeinsPlugin noClaims = plugin(Feature.CLAIMS);
+        VeinsRuntime noClaims = plugin(Feature.CLAIMS);
         Player claimer = player();
         noClaims.claimCommand(claimer, false);
         verify(textsOf(noClaims)).say(claimer, "feature-off");
     }
 
     @Test void givenJournalOff_whenAnOreIsMined_thenNothingIsCounted() throws Exception {
-        VeinsPlugin plugin = plugin(Feature.JOURNAL);
+        VeinsRuntime plugin = plugin(Feature.JOURNAL);
         Player player = player();
         Block block = mock(Block.class);
         when(block.getType()).thenReturn(Material.IRON_ORE);
@@ -161,7 +169,7 @@ class SwitchesTest {
 
     @Test void givenASwitchOff_whenTheCommandTreesAreAsked_thenItsCommandsAreHiddenAndReturnWhenItIsOnAgain() throws Exception {
         assertTrue(CoreLink.liveCommands(), "built against Core 0.65.0");
-        VeinsPlugin plugin = plugin();
+        VeinsRuntime plugin = plugin();
         Map<String, CommandSpec> trees = new HashMap<>();
         for (CommandSpec spec : VeinsCommands.specs(plugin)) trees.put(spec.name(), spec);
         for (CommandSpec spec : trees.values()) assertTrue(spec.visibleTo(null), spec.name());
@@ -191,13 +199,13 @@ class SwitchesTest {
     }
 
     @Test void givenASwitchChangedByAReload_whenTheSwitchesApply_thenCommandListsAreRefreshedWithoutAdoptingAgain() throws Exception {
-        VeinsPlugin plugin = plugin(Feature.JOURNAL);
+        VeinsRuntime plugin = plugin(Feature.JOURNAL);
         Vystorm.vystorm_core.API api = mock(Vystorm.vystorm_core.API.class);
         Vystorm.vystorm_core._uiMethods.commands.CommandInterface commands = mock(Vystorm.vystorm_core._uiMethods.commands.CommandInterface.class);
         when(api.command()).thenReturn(commands);
         field(plugin, "core", new CoreLink(api));
         field(plugin, "commandSwitches", Feature.Switches.without());
-        java.lang.reflect.Method apply = VeinsPlugin.class.getDeclaredMethod("applySwitches");
+        java.lang.reflect.Method apply = VeinsRuntime.class.getDeclaredMethod("applySwitches");
         apply.setAccessible(true);
         apply.invoke(plugin);
         verify(commands, times(1)).refresh();
@@ -249,21 +257,22 @@ class SwitchesTest {
     }
 
     /** A plugin object without a server: texts and the switches set, real methods run. */
-    private static VeinsPlugin plugin(Feature... off) throws Exception {
-        VeinsPlugin plugin = mock(VeinsPlugin.class, Mockito.withSettings().defaultAnswer(Mockito.CALLS_REAL_METHODS));
+    private static VeinsRuntime plugin(Feature... off) throws Exception {
+        VeinsRuntime plugin = RuntimeFixture.create(CALLS_REAL_METHODS);
         field(plugin, "texts", mock(VeinsTexts.class));
         field(plugin, "switches", Feature.Switches.without(off));
         return plugin;
     }
 
-    private static VeinsTexts textsOf(VeinsPlugin plugin) throws Exception {
-        Field field = VeinsPlugin.class.getDeclaredField("texts");
+    private static VeinsTexts textsOf(VeinsRuntime plugin) throws Exception {
+        Field field = VeinsRuntime.class.getDeclaredField("texts");
         field.setAccessible(true);
         return (VeinsTexts) field.get(plugin);
     }
 
     private static void field(Object target, String name, Object value) throws Exception {
-        Field field = VeinsPlugin.class.getDeclaredField(name);
+        if (name.equals("switches")) target = ((VeinsRuntime) target).config;
+        Field field = target.getClass().getDeclaredField(name);
         field.setAccessible(true);
         field.set(target, value);
     }

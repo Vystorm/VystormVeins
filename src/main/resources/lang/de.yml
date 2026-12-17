@@ -1,3 +1,4 @@
+chat-prefix: "[VystormVeins] "
 journal-header: "<yellow>Bergbaujournal: {0} Funde, {1}/{2} Erzarten."
 journal-line: "<yellow>{0}: {1} Funde • Stufe {2}/{3} • nächstes Ziel: {4}"
 journal-unlocked: "<yellow>Sammlung freigeschaltet: {0}, {1} Funde (Stufe {2})."

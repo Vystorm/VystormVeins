@@ -1,3 +1,8 @@
+## 1.27.1 — 2026-12-17
+
+- Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.
+- Vystorm Core stays optional. With Core installed, Veins needs Core 0.84.0 or newer (0.88.0 on Folia).
+
 ## 1.27.0 — 2026-12-16
 
 - Runs on Folia, with or without Vystorm Core. Vein mining, the mining journal, prospecting and the ore map work on each player's and block's own thread there. Ore regrowth stays off on Folia (one console line says so); its saved veins are kept. With Core, use Core 0.88.0 or newer on Folia.

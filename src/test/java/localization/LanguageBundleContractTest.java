@@ -41,6 +41,12 @@ class LanguageBundleContractTest {
     }
     private static void compare(String englishPath, String translatedPath) throws Exception {
         Map<String, String> english = load(englishPath), translated = load(translatedPath);
+        if (englishPath.equals("lang/en.yml")) {
+            // Only the invariant plugin name may use the English fallback.
+            assertEquals("[VystormVeins] ", english.get("/chat-prefix"));
+            if (!translated.containsKey("/chat-prefix")) english.remove("/chat-prefix");
+            else assertEquals(english.get("/chat-prefix"), translated.get("/chat-prefix"), translatedPath);
+        }
         assertEquals(english.keySet(), translated.keySet(), translatedPath + " keys/list lengths");
         for (var entry : english.entrySet()) {
             String key = entry.getKey(), a = entry.getValue(), b = translated.get(key);

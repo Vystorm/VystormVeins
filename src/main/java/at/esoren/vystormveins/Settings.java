@@ -1,5 +1,8 @@
 package at.esoren.vystormveins;
 
+import at.esoren.vystormveins.generation.NaturalReplacement;
+import at.esoren.vystormveins.mining.DeepVeins;
+
 import at.esoren.vystormveins.engine.VeinRule;
 import java.util.*;
 import org.bukkit.Material;
@@ -7,7 +10,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.configuration.ConfigurationSection;
 
-/** Validated configuration snapshot; swaps happen only after complete validation. */
+/** Validated configuration snapshot; swaps happen only after complete validation. Server thread only. */
 public record Settings(Set<String> worlds, Set<String> replaceNatural, List<VeinRule> rules) {
     public Settings { worlds = Set.copyOf(worlds); replaceNatural = Set.copyOf(replaceNatural); rules = List.copyOf(rules); }
     /** Compatibility constructor for callers predating per-ore replacement. */
@@ -44,7 +47,8 @@ public record Settings(Set<String> worlds, Set<String> replaceNatural, List<Vein
                 s.getInt("attempts", 3), s.getInt("size", 32), s.getDouble("chance", 1));
     }
 
-    static void warnRanges(ConfigurationSection config, java.util.function.Consumer<String> warn) {
+    /** Internal, not API. */
+    public static void warnRanges(ConfigurationSection config, java.util.function.Consumer<String> warn) {
         range(config, "claims.minutes", 1, 240, warn);
         range(config, "claims.max-blocks", 1, 512, warn);
         range(config, "deep-veins.players", 1, 16, warn);

@@ -1,3 +1,4 @@
+chat-prefix: "[VystormVeins] "
 journal-header: "<yellow>Mining journal: {0} discoveries, {1}/{2} ore families."
 journal-line: "<yellow>{0}: {1} discoveries • tier {2}/{3} • next goal: {4}"
 journal-unlocked: "<yellow>Collection unlocked: {0}, {1} discoveries (tier {2})."

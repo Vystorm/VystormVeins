@@ -12,8 +12,9 @@ import org.bukkit.configuration.file.YamlConfiguration;
  * the key existed, so an old config behaves as before. No Core types: the switches work without Vystorm Core, read
  * from config.yml and applied with /vveins reload; with Core they are also listed in /vadmin features with the
  * description {@code switches.<id>} ({@link #description()}). Keys that existed before 1.22.0 keep their names.
+ * Server thread only. Internal, not API.
  */
-enum Feature {
+public enum Feature {
     /** Master switch of the generation: no veins in new chunks, no vanilla ore removed, no chunk preview or apply. */
     GENERATION("generation.enabled", true, null),
     REPLACE_COAL("replace_natural.coal", false, GENERATION),
@@ -46,10 +47,11 @@ enum Feature {
     /** Read once when the plugin starts; needs Vystorm Core. */
     TUTORIAL("tutorial.enabled", true, null);
 
-    /** Keys that did not exist before 1.22.0; the plugin adds them to an existing config.yml with their comments. */
-    static final List<Feature> NEW_KEYS = List.of(GENERATION, CHUNK_PREVIEW, JOURNAL, RANKINGS, TUTORIAL, REGROWTH_MASTER);
+    /** Keys that did not exist before 1.22.0; the plugin adds them to an existing config.yml with their comments. Internal, not API. */
+    public static final List<Feature> NEW_KEYS = List.of(GENERATION, CHUNK_PREVIEW, JOURNAL, RANKINGS, TUTORIAL, REGROWTH_MASTER);
 
-    final String path;
+    /** Internal, not API. */
+    public final String path;
     /** The value a missing key has (today's behaviour). */
     final boolean defaultOn;
     /** The switch this one needs, or null. */
@@ -61,11 +63,11 @@ enum Feature {
         this.needs = needs;
     }
 
-    /** Language key of the one-line description. */
-    String description() { return "switches." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
+    /** Language key of the one-line description. Internal, not API. */
+    public String description() { return "switches." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
 
-    /** Language key of the readable name in {@code /vadmin features} and in "This needs ..." (1.22.1). */
-    String label() { return "switch-names." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
+    /** Language key of the readable name in {@code /vadmin features} and in "This needs ..." (1.22.1). Internal, not API. */
+    public String label() { return "switch-names." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
 
     /** Applies only after a server restart. */
     boolean needsRestart() { return this == TUTORIAL; }
@@ -91,11 +93,12 @@ enum Feature {
         return changed;
     }
 
-    /** The switches as read from a config; a missing key keeps its default. */
-    static final class Switches {
+    /** The switches as read from a config; a missing key keeps its default. Server thread only. Internal, not API. */
+    public static final class Switches {
         private final Set<Feature> off = EnumSet.noneOf(Feature.class);
 
-        static Switches read(ConfigurationSection config) {
+        /** Internal, not API. */
+        public static Switches read(ConfigurationSection config) {
             Switches switches = new Switches();
             for (Feature feature : values()) {
                 boolean on = config == null ? feature.defaultOn : config.getBoolean(feature.path, feature.defaultOn);
@@ -104,15 +107,15 @@ enum Feature {
             return switches;
         }
 
-        /** Every switch on, except the given ones. */
-        static Switches without(Feature... off) {
+        /** Every switch on, except the given ones. Internal, not API. */
+        public static Switches without(Feature... off) {
             Switches switches = new Switches();
             switches.off.addAll(List.of(off));
             return switches;
         }
 
-        /** On when its own switch and the switch it needs are on. */
-        boolean on(Feature feature) {
+        /** On when its own switch and the switch it needs are on. Internal, not API. */
+        public boolean on(Feature feature) {
             if (off.contains(feature)) return false;
             return feature.needs == null || on(feature.needs);
         }
