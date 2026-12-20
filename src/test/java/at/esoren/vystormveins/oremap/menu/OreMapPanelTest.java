@@ -52,7 +52,7 @@ class OreMapPanelTest {
         String detail = PanelTesting.find(doc, "detail").toString();
         assertTrue(detail.contains("Diamond") && detail.contains("3"), detail);
         assertFalse(detail.contains("Iron"), detail);
-        assertTrue(doc.toString().contains("Counts ores from Y -32 to Y -16."), doc.toString());
+        assertTrue(doc.toString().contains("Ores from Y -32 to Y -16, listed north to south."), doc.toString());
         assertEquals("all", PanelTesting.find(doc, "filter").get("value").getAsString());
         assertEquals("Scan again (30 s)", PanelTesting.plain(PanelTesting.find(doc, "refresh").get("label")));
     }

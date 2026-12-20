@@ -197,13 +197,13 @@ final class OreMapPanel implements OreMapMenu.Screen {
         if (m.journal() != null) {
             MyMining.Journal j = m.journal();
             box.child(Ui.heading(texts.text("mine-journal")).level(3));
-            box.child(Ui.text(texts.text("journal-header", j.total(), j.discovered(), j.families())).id("journal-total"));
+            box.child(Ui.text(texts.text("mine-journal-total", j.total(), j.discovered(), j.families())).id("journal-total"));
             Ui.Kv rows = Ui.kv().id("journal");
             for (MyMining.Line line : j.lines())
                 rows.row(line.ore(), texts.text("mine-journal-row", line.count(), line.tier(), j.goals(),
                         line.next() == null ? texts.text("journal-complete") : line.next()));
             box.child(rows);
-            box.child(Ui.text(texts.text("journal-goals", j.collectionTier())).style(Ui.TextStyle.MUTED));
+            box.child(Ui.text(texts.text("mine-journal-goals", j.collectionTier())).style(Ui.TextStyle.MUTED));
         }
         if (m.claims()) {
             box.child(Ui.heading(texts.text("mine-claim")).level(3));
@@ -254,7 +254,7 @@ final class OreMapPanel implements OreMapMenu.Screen {
                     return result;
                 });
         data.families().forEach((id, name) -> filter.option(id, name, Ui.item(OreMap.icon(id))));
-        Ui.Box map = Ui.col().gap(6).children(Ui.text(texts.text("map-info-band", data.fromY(), data.toY())), filter,
+        Ui.Box map = Ui.col().gap(6).children(Ui.text(texts.text("map-panel-band", data.fromY(), data.toY())).style(Ui.TextStyle.MUTED), filter,
                 Ui.row().gap(8).children(Ui.col().grow(2).scrollY(300).child(list), detail));
         Ui.Tabs body = Ui.tabs("views").tab("map", texts.text("mine-tab-map"), map);
         if (data.mine() != null && !data.mine().empty())
@@ -263,7 +263,7 @@ final class OreMapPanel implements OreMapMenu.Screen {
             if ("hub".equals(tab)) a.closeAndThen(actions::hub);
             return Result.ok();
         });
-        return Panel.page(texts.text("map-menu-title")).subtitle(texts.text("map-panel-subtitle"))
+        return Panel.page(texts.text("map-menu-title"))
                 .icon(Ui.item(Material.FILLED_MAP)).size(Panel.Size.LARGE)
                 .children(body)
                 .footer(Ui.button("refresh").label(data.cooldownSeconds() > 0

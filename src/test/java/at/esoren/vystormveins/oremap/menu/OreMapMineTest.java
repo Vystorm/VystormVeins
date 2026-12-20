@@ -49,8 +49,12 @@ class OreMapMineTest {
         assertTrue(PanelTesting.find(doc, "vein-mining").get("value").getAsBoolean());
         assertTrue(PanelTesting.find(doc, "vein-mining").get("disabled").getAsBoolean());
         String text = doc.toString();
-        assertTrue(text.contains("70 discoveries") && text.contains("64 discoveries") && text.contains("next goal: 256"), text);
+        assertTrue(text.contains("70 discoveries") && text.contains("64 found") && text.contains("next 256"), text);
         assertTrue(text.contains("12 block(s) of Iron, 5 more minute(s)"), text);
+        // 1.28.0: the total no longer repeats the "Mining journal" heading, the scan band carries the list order
+        assertFalse(text.contains("Mining journal:"), text);
+        assertTrue(text.contains("listed north to south"), text);
+        assertFalse(text.contains("Select a chunk to see its ores"), text);
         JsonObject release = PanelTesting.find(doc, "release-claim");
         assertEquals("danger", release.get("style").getAsString());
         assertTrue(release.getAsJsonObject("confirm").toString().contains("12 block(s) of Iron"), release.toString());

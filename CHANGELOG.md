@@ -1,3 +1,9 @@
+## 1.28.0 — 2026-12-20
+
+- Ore map menu: the hint line under the title is gone; the line above the filter now says the Y range and that the chunk list runs north to south, in grey.
+- "My mining" tab: the journal line no longer repeats the "Mining journal" heading, the ore rows are shorter ("64 found • tier 3/4 • next 256") so they fit, and the family goal line is one short sentence.
+- `/vadmin features VystormVeins`: clearer one-line descriptions for ore generation, the ore map, regrowing veins and the ranking; the "(needs Vystorm Core)" notes are gone there, since that menu only exists with Core.
+
 ## 1.27.1 — 2026-12-17
 
 - Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Commands, permissions, configs and saved data stay exactly the same.
