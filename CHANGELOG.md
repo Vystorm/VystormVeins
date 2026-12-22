@@ -1,3 +1,7 @@
+## 1.28.1 — 2026-12-22
+
+- config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 1.28.0 — 2026-12-20
 
 - Ore map menu: the hint line under the title is gone; the line above the filter now says the Y range and that the chunk list runs north to south, in grey.

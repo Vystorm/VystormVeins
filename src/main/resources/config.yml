@@ -11,6 +11,8 @@
 # already exist stay. Prospecting, vein mining, claims and the journal keep working on any ore.
 generation:
   enabled: true
+# Names of the worlds that get these ore deposits, exactly as the world folder is called.
+# A world that is not listed here keeps its normal ore.
 worlds:
 - world
 # replace_natural: true removes that vanilla ore family from new chunks; your own veins stay.
@@ -37,16 +39,24 @@ deposits:
     #   warning-sound: true
     #   warning-message: "80% mined! {remaining} left; leave at least {minimum}."
     ore: minecraft:iron_ore
+    # Block used instead below Y 0.
     deep-ore: minecraft:deepslate_iron_ore
+    # The vein only replaces these blocks.
     hosts:
     - minecraft:stone
     - minecraft:deepslate
     - minecraft:tuff
+    # Only in these biomes. [] = everywhere.
     biomes: []
+    # Lowest height.
     min-y: -48
+    # Highest height.
     max-y: 96
+    # Tries per chunk (0-64). More = more veins, 0 = none.
     attempts: 3
+    # Most blocks in one vein (1-256).
     size: 40
+    # Chance per try, 0.0-1.0 (0.7 = 70 %).
     chance: 0.75
   coal:
     # Optional per-node overrides; absent keys inherit global regrowth defaults.
@@ -56,14 +66,21 @@ deposits:
     #   warning-sound: true
     #   warning-message: "80% mined! {remaining} left; leave at least {minimum}."
     ore: minecraft:coal_ore
+    # Block used instead below Y 0.
     deep-ore: minecraft:deepslate_coal_ore
+    # The vein only replaces these blocks.
     hosts:
     - minecraft:stone
     - minecraft:deepslate
+    # Lowest height.
     min-y: 0
+    # Highest height.
     max-y: 192
+    # Tries per chunk (0-64). More = more veins, 0 = none.
     attempts: 3
+    # Most blocks in one vein (1-256).
     size: 56
+    # Chance per try, 0.0-1.0 (0.7 = 70 %).
     chance: 0.7
   copper:
     # Optional per-node overrides; absent keys inherit global regrowth defaults.
@@ -73,14 +90,21 @@ deposits:
     #   warning-sound: true
     #   warning-message: "80% mined! {remaining} left; leave at least {minimum}."
     ore: minecraft:copper_ore
+    # Block used instead below Y 0.
     deep-ore: minecraft:deepslate_copper_ore
+    # The vein only replaces these blocks.
     hosts:
     - minecraft:stone
     - minecraft:deepslate
+    # Lowest height.
     min-y: -16
+    # Highest height.
     max-y: 96
+    # Tries per chunk (0-64). More = more veins, 0 = none.
     attempts: 2
+    # Most blocks in one vein (1-256).
     size: 48
+    # Chance per try, 0.0-1.0 (0.7 = 70 %).
     chance: 0.65
   diamond:
     # Optional per-node overrides; absent keys inherit global regrowth defaults.
@@ -90,14 +114,21 @@ deposits:
     #   warning-sound: true
     #   warning-message: "80% mined! {remaining} left; leave at least {minimum}."
     ore: minecraft:diamond_ore
+    # Block used instead below Y 0.
     deep-ore: minecraft:deepslate_diamond_ore
+    # The vein only replaces these blocks.
     hosts:
     - minecraft:stone
     - minecraft:deepslate
+    # Lowest height.
     min-y: -60
+    # Highest height.
     max-y: -16
+    # Tries per chunk (0-64). More = more veins, 0 = none.
     attempts: 1
+    # Most blocks in one vein (1-256).
     size: 12
+    # Chance per try, 0.0-1.0 (0.7 = 70 %).
     chance: 0.22
 # Texts: plugins/VystormVeins/lang/en.yml and de.yml (with Vystorm Core: in each player's language).
 # Texts you changed under "messages:" or "ore-names:" in older versions keep working and win.
