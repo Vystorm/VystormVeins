@@ -1,0 +1,11 @@
+title: 'Veins'
+pages:
+  - title: 'Encontrar menas'
+    text: |
+      Sostén un fragmento de amatista, agáchate y haz clic derecho: la varilla de prospección muestra las menas más cercanas con distancia y dirección y deja un rastro de partículas.
+  - title: 'Minar vetas enteras'
+    text: |
+      Agáchate y pica una mena con un pico adecuado: toda la veta conectada sale con ella. Fortuna, protección y el desgaste de la herramienta funcionan como siempre.
+  - title: 'Mapa de menas y diario'
+    text: |
+      /veinmap muestra las menas de los chunks a tu alrededor. /veinjournal registra qué tipos de mena has encontrado.

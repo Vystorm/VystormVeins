@@ -68,7 +68,7 @@ class AnnoyanceTest {
         var plugin = mock(org.bukkit.plugin.java.JavaPlugin.class);
         when(plugin.getResource(anyString())).thenAnswer(i -> getClass().getResourceAsStream("/" + i.getArgument(0)));
         var texts = VeinsTexts.bundledOnly(plugin);
-        for (String locale : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String locale : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             var player = mock(Player.class);
             when(player.getLocale()).thenReturn(locale);
             texts.say(player, "test-message");

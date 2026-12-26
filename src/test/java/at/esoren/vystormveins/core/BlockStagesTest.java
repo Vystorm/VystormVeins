@@ -244,7 +244,9 @@ class BlockStagesTest {
         verify(manager).registerEvent(eq(BlockBreakEvent.class), any(), eq(EventPriority.HIGHEST), any(), eq(plugin.owner), eq(true));
         verify(manager, times(4)).registerEvent(eq(BlockBreakEvent.class), any(), eq(EventPriority.MONITOR), any(), eq(plugin.owner), eq(true));
         verify(manager, times(2)).registerEvent(eq(BlockPlaceEvent.class), any(), eq(EventPriority.MONITOR), any(), eq(plugin.owner), eq(true));
-        verify(manager, times(9)).registerEvent(any(), any(), any(), any(), any(), anyBoolean());
+        // the drops of a vein move to its first block at FINISH
+        verify(manager).registerEvent(eq(org.bukkit.event.block.BlockDropItemEvent.class), any(), eq(EventPriority.HIGHEST), any(), eq(plugin.owner), eq(true));
+        verify(manager, times(10)).registerEvent(any(), any(), any(), any(), any(), anyBoolean());
     }
 
     @Test
@@ -263,5 +265,28 @@ class BlockStagesTest {
         verifyNoInteractions(server);
         for (EventOrder.Stage stage : EventOrder.Stage.values())
             assertEquals(EventStage.valueOf(stage.name()).bukkit(), stage.bukkit(), stage.name());
+    }
+
+    @ParameterizedTest
+    @EnumSource(Fired.Mode.class)
+    void givenVeinDrops_whenTheirItemsAreMoved_thenThatHappensAtFinishAfterOtherPluginsChangedThem(Fired.Mode mode) {
+        doNothing().when(miner).extraDrops(any());
+        Player owner = player(OWNER, world);
+        BlockState state = mock(BlockState.class);
+        java.util.List<org.bukkit.entity.Item> items = new java.util.ArrayList<>();
+        boolean[] otherRanFirst = {false};
+        Fired fired = Fired.in(mode, plugin.owner, order -> {
+            miner.handleBlockEvents(order);
+            order.handle(org.bukkit.event.block.BlockDropItemEvent.class, EventOrder.Stage.ACT, e -> otherRanFirst[0] = true);
+        });
+        org.mockito.Mockito.doAnswer(call -> { assertTrue(otherRanFirst[0], "drops are moved after the ACT stage"); return null; })
+                .when(miner).extraDrops(any());
+        var drop = new org.bukkit.event.block.BlockDropItemEvent(block, state, owner, items);
+        fired.fire(drop);
+        verify(miner).extraDrops(drop);
+        var cancelled = new org.bukkit.event.block.BlockDropItemEvent(block, state, owner, items);
+        cancelled.setCancelled(true);
+        fired.fire(cancelled);
+        verify(miner, never()).extraDrops(cancelled);
     }
 }

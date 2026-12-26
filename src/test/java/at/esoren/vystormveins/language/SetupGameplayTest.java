@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** The gameplay features declared in setup.yml (Core reads its "gameplay" section; the setup can switch them off). Any thread. */
 class SetupGameplayTest {
     static final Path RESOURCES = Path.of("src/main/resources");
-    static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
 
     /** Everything that changes how the game plays. */
     static final List<String> GAMEPLAY = List.of(

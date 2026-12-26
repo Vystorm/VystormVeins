@@ -26,11 +26,11 @@ public final class Guides {
             question.addProperty("recommended", "keep");
             Gson gson = new Gson();
             question.add("text", gson.toJsonTree(Map.of("en", "Where should deposits generate?", "de", "Wo sollen Erze entstehen?",
-                    "fr", "Où générer les filons ?", "it", "Dove generare i giacimenti?", "pt_br", "Onde gerar jazidas?",
+                    "fr", "Où générer les filons ?", "es", "¿Dónde generar los yacimientos?", "it", "Dove generare i giacimenti?", "pt_br", "Onde gerar jazidas?",
                     "ru", "Где создавать залежи?", "zh_cn", "要在哪个世界生成矿床？")));
             var choices = new JsonArray();
             choices.add(gson.toJsonTree(Map.of("id", "keep", "label", Map.of("en", "Keep configured worlds", "de", "Konfigurierte Welten behalten",
-                    "fr", "Garder les mondes configurés", "it", "Mantieni i mondi configurati", "pt_br", "Manter mundos configurados",
+                    "fr", "Garder les mondes configurés", "es", "Mantener los mundos configurados", "it", "Mantieni i mondi configurati", "pt_br", "Manter mundos configurados",
                     "ru", "Сохранить выбор миров", "zh_cn", "保留已配置的世界"), "set", Map.of("config.yml:worlds", configured))));
             for (String world : worlds) choices.add(gson.toJsonTree(Map.of("id", "world-" + choices.size(),
                     "label", Map.of("en", world), "set", Map.of("config.yml:worlds", List.of(world)))));

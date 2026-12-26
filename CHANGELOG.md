@@ -1,3 +1,8 @@
+## 1.28.2 — 2026-12-26
+
+- Mining claims are saved a few seconds after they change, not only when the server stops. After a crash or a killed server, claims are no longer lost. The file is written in the background, so the server does not wait for the disk.
+- With Vystorm Core, moving the collected drops of a vein to its first block now runs in Core's shared event order, after the other Vystorm plugins have changed the drops. Without Core nothing changes.
+
 ## 1.28.1 — 2026-12-22
 
 - config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.

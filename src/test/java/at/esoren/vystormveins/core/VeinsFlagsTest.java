@@ -47,7 +47,7 @@ class VeinsFlagsTest {
             keys.add(key.id);
             keys.add(key.id + "-desc");
         }
-        for (String lang : List.of("de", "en", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String lang : List.of("de", "en", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             try (var reader = new InputStreamReader(getClass().getResourceAsStream("/lang/" + lang + ".yml"), StandardCharsets.UTF_8)) {
                 var section = YamlConfiguration.loadConfiguration(reader).getConfigurationSection("area-flag");
                 assertEquals(keys, section.getKeys(false), lang);

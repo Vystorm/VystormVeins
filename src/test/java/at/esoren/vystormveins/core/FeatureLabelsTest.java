@@ -22,7 +22,7 @@ import org.mockito.invocation.Invocation;
  * Any thread.
  */
 class FeatureLabelsTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     /** Core's housekeeping names that are never listed as features (ConfigEditorService.NOT_FEATURES). */
     private static final Set<String> NOT_FEATURES = Set.of("metrics", "debug", "verbose", "sound", "console-log", "placeholderapi", "update-check");
     private static final Pattern REF = Pattern.compile("\\{lang:([^:}]+):([^}]+)}");

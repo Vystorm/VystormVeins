@@ -33,7 +33,7 @@ public final class VeinsTexts {
             String locale = java.util.Objects.toString(player.getLocale(), "").toLowerCase(java.util.Locale.ROOT).replace('-', '_');
             String language = locale.split("_", 2)[0];
             String file = switch (language) {
-                case "fr", "it", "ru", "de" -> language;
+                case "fr", "es", "it", "ru", "de" -> language;
                 case "zh" -> "zh_cn";
                 case "pt" -> "pt_br";
                 default -> "en";

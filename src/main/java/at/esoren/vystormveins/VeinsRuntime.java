@@ -1,6 +1,7 @@
 package at.esoren.vystormveins;
 
 import at.esoren.vystormveins.claims.ClaimListener;
+import at.esoren.vystormveins.claims.ClaimsSaver;
 import at.esoren.vystormveins.claims.MiningClaims;
 import at.esoren.vystormveins.command.StandaloneCommands;
 import at.esoren.vystormveins.generation.Generation;
@@ -95,6 +96,7 @@ public final class VeinsRuntime implements Listener {
     }
     private volatile Regrowth regrowth;
     private boolean claimStoreReady;
+    private ClaimsSaver claimSaver;
     private final MiningClaims claims = new MiningClaims();
     private OreMapMenu oreMapMenu;
     private MiningJournal journal;
@@ -130,10 +132,14 @@ public final class VeinsRuntime implements Listener {
         texts = new VeinsTexts(owner, core);
         if (core != null) flags = core.flags(this);
         config.readFeatures();
+        if (claimSaver != null) { claimSaver.close(); claimSaver = null; }
         try {
             claims.load(owner.getDataFolder().toPath().resolve("claims.yml"), System.currentTimeMillis());
             if (!claimsEnabled()) claims.clear();
             claimStoreReady = true;
+            // saved a few seconds after each change, written off the server thread, so claims survive a crash
+            claimSaver = new ClaimsSaver(claims, owner.getDataFolder().toPath().resolve("claims.yml"), ticks(),
+                    owner.getLogger()::severe, System::currentTimeMillis);
         } catch (Exception failure) { owner.getLogger().severe("Could not restore claims.yml: " + VeinsSettings.reason(failure)); }
         if (core != null) core.updateTutorial(this);
         if (core != null) core.updatePreviewMenu(this);
@@ -348,7 +354,8 @@ public final class VeinsRuntime implements Listener {
     }
     void stop() {
         config.settings = null;
-        if (claimStoreReady) try { claims.save(owner.getDataFolder().toPath().resolve("claims.yml"), System.currentTimeMillis()); }
+        if (claimSaver != null) { claimSaver.close(); claimSaver = null; }
+        else if (claimStoreReady) try { claims.save(owner.getDataFolder().toPath().resolve("claims.yml"), System.currentTimeMillis()); }
         catch (java.io.IOException failure) { owner.getLogger().severe("Could not save claims.yml: " + VeinsSettings.reason(failure)); }
         if (regrowth != null) {
             try {

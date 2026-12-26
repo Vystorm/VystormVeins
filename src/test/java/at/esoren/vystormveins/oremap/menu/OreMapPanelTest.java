@@ -77,7 +77,7 @@ class OreMapPanelTest {
     }
 
     @Test void givenAllLanguages_whenRendered_thenTranslatedLabelsHaveNoUnfilledKeys() {
-        for (String language : List.of("de", "en", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String language : List.of("de", "en", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             var labels = texts(language);
             JsonObject doc = PanelTesting.render(OreMapPanel.panel(overview("22", null), labels, actions));
             assertFalse(doc.toString().contains("map-panel-"), language);

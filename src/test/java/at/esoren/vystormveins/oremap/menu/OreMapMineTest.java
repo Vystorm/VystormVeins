@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 
 /** "My mining" in the ore map panel (1.24.0). Any thread. */
 class OreMapMineTest {
-    private static final String[] LANGUAGES = {"de", "en", "fr", "it", "pt_br", "ru", "zh_cn"};
+    private static final String[] LANGUAGES = {"de", "en", "fr", "es", "it", "pt_br", "ru", "zh_cn"};
     private final OreMapPanel.Actions actions = mock(OreMapPanel.Actions.class);
 
     private static OreMapPanel.Texts texts(String language) {

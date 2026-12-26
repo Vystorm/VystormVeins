@@ -43,12 +43,14 @@ public final class VeinMiner implements Listener {
      * Block break and place are registered by what they do (see {@link EventOrder}): ordered by Vystorm Core when it
      * is installed, plain Bukkit listeners otherwise. Vein mining starts one tick after a break
      * that really happened and never touches that event: OBSERVE. The experience of the extra blocks is collected after
-     * every other plugin has set it: FINISH.
+     * every other plugin has set it, and their drops are moved to the first block once every other plugin has changed
+     * the items: FINISH.
      * Internal, not API.
      */
     public void handleBlockEvents(EventOrder order) {
         order.handle(BlockBreakEvent.class, EventOrder.Stage.OBSERVE, this::broken);
         order.handle(BlockBreakEvent.class, EventOrder.Stage.FINISH, this::extraBroken);
+        order.handle(BlockDropItemEvent.class, EventOrder.Stage.FINISH, this::extraDrops);
     }
 
     private boolean eligible(BlockBreakEvent event, boolean tell) {
@@ -121,8 +123,7 @@ public final class VeinMiner implements Listener {
         event.setExpToDrop(0);
     }
 
-    /** Extra blocks of a vein (collect-drops): their items fall where the first block was. */
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    /** Stage FINISH, registered in {@link #handleBlockEvents}: extra blocks of a vein (collect-drops) drop their items where the first block was. */
     public void extraDrops(BlockDropItemEvent event) {
         Location at = collectAt.get(event.getPlayer().getUniqueId());
         if (at == null || !at.getWorld().equals(event.getBlock().getWorld())) return;

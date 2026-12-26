@@ -35,7 +35,7 @@ import org.mockito.Mockito;
  * Any thread.
  */
 class SwitchesTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final List<String> PLACEHOLDERS = List.of("journal_total", "journal_discovered", "journal_families",
             "journal_collection_tier", "journal_family", "journal_family_tier", "claim_family", "claim_blocks_left", "veins_tracked",
             "veins_renewable");

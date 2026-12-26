@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Diario de minería: {0} descubrimientos, {1}/{2} familias de menas."
+journal-line: "<yellow>{0}: {1} descubrimientos • nivel {2}/{3} • próxima meta: {4}"
+journal-unlocked: "<yellow>Colección desbloqueada: {0}, {1} descubrimientos (nivel {2})."
+journal-collection: "<yellow>¡Meta de colección desbloqueada: {0}/{1} familias de menas!"
+journal-goals: "<yellow>Metas de familias: 3 / 6 / 10 • desbloqueadas: {0}/3. Metas cosméticas; sin objetos de recompensa."
+journal-rules: "<yellow>Solo cuentan las primeras extracciones en supervivencia en posiciones distintas. Las menas colocadas/movidas con pistón y las que vuelven a crecer no cuentan."
+journal-complete: "completo"
+denied: "<red>No tienes permiso para esto."
+status: "<gray>Mundos: {0}; reglas: {1}; chunks nuevos: {2}; bloques colocados: {3}."
+reloaded: "<green>Configuración comprobada y recargada."
+player-only: "<red>Ejecuta este comando dentro del juego."
+world-disabled: "<red>Este mundo no está activado o el chunk no está cargado."
+preview: "<gold>Chunk {0}/{1}: quitar {2} menas, colocar {3} bloques. ¡Haz una copia del mundo! Ejecuta /vveins apply en el mismo chunk en 30 segundos."
+preview-needed: "<red>Ejecuta primero /vveins preview y quédate en el mismo chunk."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> bloques previstos"
+preview-material-more: "<gray>  Y {0} materiales más."
+applied: "<green>Hecho: {0} menas quitadas, {1} bloques colocados."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Vista previa descartada. No ha cambiado ningún bloque."
+failed: "<red>Ha fallado. Los detalles están en el registro del servidor."
+reload-failed: "<red>Configuración no válida, se mantienen los ajustes anteriores: {0}"
+reload-still-off: "<red>config.yml sigue teniendo un error, las vetas de mena siguen desactivadas: {0}"
+config-paused: "<red>Vystorm Veins está en pausa: config.yml tiene un error. Un admin puede corregirlo y ejecutar /vveins reload."
+no-preview: "<gray>No hay ninguna vista previa abierta."
+preview-expired: "<red>La vista previa caducó (30 segundos). Ejecuta /vveins preview de nuevo."
+regrowth-warning: "<gold>Cuidado: el 80% de esta veta está minado. Deja al menos {0} bloque(s) de mena para que vuelva a crecer. Quedan: {1}."
+status-regrowth: "<gray>Regeneración: activada – {0} vetas seguidas, {1} de ellas renovables ({2} de como máximo {3} bloques originales)."
+status-regrowth-off: "<gray>Regeneración: desactivada."
+status-prospecting: "<gray>Varilla de prospección: activada (agáchate + clic derecho con {0}, radio {1} bloques)."
+status-prospecting-off: "<gray>Varilla de prospección: desactivada."
+status-prospecting-hidden: "<gray>Ocultas para la varilla: {0}."
+prospect-header: "<gold>La varilla tiembla (radio {0} bloques):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} bloques, {2} – {3} en alcance"
+prospect-none: "La varilla no detectó nada en {0} bloques."
+prospect-cooldown: "<red>La varilla necesita {0} s para calmarse."
+directions:
+  N: norte
+  NE: noreste
+  E: este
+  SE: sureste
+  S: sur
+  SW: suroeste
+  W: oeste
+  NW: noroeste
+  up: más arriba
+  down: más abajo
+  level: a tu altura
+  above: justo encima de ti
+  below: justo debajo de ti
+ore-names:
+  coal: Carbón
+  iron: Hierro
+  copper: Cobre
+  gold: Oro
+  redstone: Redstone
+  lapis: Lapislázuli
+  diamond: Diamante
+  emerald: Esmeralda
+  nether_gold: Oro del Nether
+  nether_quartz: Cuarzo del Nether
+  ancient_debris: Escombros ancestrales
+veinmine-regrowth: "<gray>La minería de vetas dejó {0} bloque(s) de mena en pie para que esta veta pueda volver a crecer."
+veinmine-tool: "<red>La minería de vetas se detuvo tras {0} bloque(s): tu pico está casi roto."
+status-veinmine: "<gray>Minería de vetas: activada (hasta {0} bloques, {1})."
+status-veinmine-off: "<gray>Minería de vetas: desactivada."
+status-sneak: "agáchate + pica una mena con un pico"
+status-no-sneak: "pica una mena con un pico"
+status-map: "<gray>Mapa de menas: activado (/veinmap y /vmenu, {0} bloques por encima y por debajo del jugador)."
+status-map-off: "<gray>Mapa de menas: desactivado."
+status-map-no-core: "<gray>Mapa de menas: activado, pero necesita Vystorm Core 0.84.0 o superior."
+status-claims: "<gray>Reservas de minería: activadas ({0} minutos, hasta {1} bloques por veta)."
+status-claims-off: "<gray>Reservas de minería: desactivadas."
+status-deep: "<gray>Vetas profundas: activadas (los bloques núcleo necesitan {0} jugadores a {1} bloques, en Y {2} o menos)."
+status-deep-off: "<gray>Vetas profundas: desactivadas."
+map-off: "<red>El mapa de menas está desactivado en este servidor."
+map-needs-core: "<red>El mapa de menas necesita Vystorm Core en el servidor."
+map-cooldown: "<red>El mapa de menas se puede redibujar en {0} s."
+map-menu-title: "Mapa de menas"
+map-menu-description: "Qué menas hay en los chunks a tu alrededor"
+map-title: "Mapa de menas - norte arriba"
+map-hint: "<gray>¿Quieres ver el panorama completo?"
+map-button: "[Mapa de menas]"
+map-button-hover: "Muestra las menas de los chunks a tu alrededor"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Estás aquí – <yellow>{0}: {1}"
+map-empty: "<gray>Sin menas"
+map-here-empty: "<green>Estás aquí – <gray>sin menas"
+map-unloaded: "<dark_gray>No cargado"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Mapa de menas"
+map-info-band: "<gray>Cuenta las menas de Y {0} a Y {1}."
+map-info-north: "<gray>El norte está arriba, tú estás en el centro."
+map-info-click: "<gray>Haz clic en un chunk para ver su dirección en el chat."
+map-refresh: "<aqua>Escanear de nuevo"
+map-refresh-hint: "<gray>Vuelve a escanear desde donde estás ahora (cada {0} s)."
+map-filter: "<yellow>Mostrado: {0}"
+map-filter-all: "todas las menas"
+map-filter-hint: "<gray>Clic izquierdo: siguiente mena, clic derecho: anterior."
+map-close: "<red>Cerrar"
+map-none: "sin menas"
+map-chunk: "<gray>Chunk {0}/{1}: unos {2} bloques al {3}. <yellow>{4}"
+map-chunk-here: "<gray>Tu chunk: <yellow>{0}"
+map-chunk-unloaded: "<gray>Ese chunk no está cargado, así que no se escaneó."
+
+# /vveins y /veinmap mediante Vystorm Core 0.64.0+: descripción, ayuda y autocompletado por jugador. "aliases" bajo
+# commands.<comando> son comandos raíz adicionales (en todo el servidor; el admin elige qué idiomas: config de Core
+# commands.localized-aliases); "name" y "aliases" de un subcomando se aceptan en todos los idiomas, el inglés siempre funciona.
+veinmine-enabled: "<green>Minería de vetas activada para ti. Agacharse y los requisitos de herramienta siguen los ajustes del servidor."
+veinmine-disabled: "<gray>Minería de vetas desactivada para ti. Ahora picas bloques sueltos."
+veinmine-server-off: "<gray>La minería de vetas está desactivada en este servidor; tu preferencia se ha guardado."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Muestra todas las familias y las reglas del diario
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Lee tus descubrimientos de minería y metas de colección"
+  vveins:
+    description: "Vetas de mena: estado, recarga, vista previa y aplicar el chunk actual"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Mundos, reglas, chunks generados, regeneración, prospección, minería de vetas y mapa de menas"
+      reload:
+        name: reload
+        aliases: []
+        description: "Comprueba y recarga config.yml (un archivo no válido mantiene los ajustes antiguos)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Vista previa de regenerar las menas de tu chunk (válida 30 segundos)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Abre el menú de vista previa del chunk"
+      apply:
+        name: apply
+        aliases: []
+        description: "Aplica la vista previa de tu chunk – haz antes una copia del mundo"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Descarta tu vista previa sin cambiar bloques"
+  veinmap:
+    description: "Mapa de menas de los chunks a tu alrededor"
+    aliases: []
+  veinclaim:
+    description: "Muestra o libera tu reserva de minería"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Libera tu reserva"
+  veinmine:
+    description: "Activa o desactiva tu minería de vetas (se guarda entre sesiones)"
+    aliases: []
+
+safety-stopped: 'La minería de vetas se detuvo tras {0} bloques extra: {1} junto a la mena en {2}, {3}, {4}. Haz la zona segura antes de intentarlo de nuevo.'
+safety-lava: 'lava'
+safety-water: 'agua'
+safety-falling: 'bloque que cae encima'
+safety-unloaded: 'chunk vecino sin cargar'
+status-safety-on: 'Seguridad de minería: activada.'
+status-safety-off: 'Seguridad de minería: desactivada.'
+claim-made: "<green>⛏ Has reservado esta veta: {0} bloque(s) de {1} durante {2} minutos. /veinclaim release la libera."
+claim-taken: "<red>{0} tiene reservada esta veta durante {1} minuto(s) más."
+claim-blocked: "<red>⛏ Reservada por {0} – {1} minuto(s) más."
+claim-disabled: "<gray>Las reservas de minería están desactivadas en este servidor."
+claim-released: "<green>Tu reserva de minería se ha liberado."
+claim-none: "<gray>Ahora mismo no tienes ninguna reserva de minería."
+claim-status: "<gold>Tu reserva: {0} bloque(s) de {1}, {2} minuto(s) más. /veinclaim release la libera."
+deep-needs: "<gold>⛏ Un núcleo de veta profunda necesita {0} mineros cerca – {1} aquí, faltan {2}."
+deep-shared: "<aqua>⛏ Veta profunda: +{0} XP para cada uno de los {1} mineros."
+map-panel-subtitle: "Elige un chunk para ver sus menas. La lista va de norte a sur."
+map-panel-direction: "Mostrar dirección en el chat"
+map-panel-expired: "Este escaneo ya no está disponible. Escanea de nuevo."
+map-panel-filter: "Filtro de menas"
+feature-off: "<red>Esta función está desactivada en este servidor."
+feature-needs: "<red>Esto necesita “{1}” ({0}), que está desactivado en este servidor."
+switch-names:
+  regrowth-master: Toda la regeneración de menas
+  generation: "Vetas de mena en chunks nuevos"
+  replace-coal: "Sustituir la mena de carbón vanilla"
+  replace-iron: "Sustituir la mena de hierro vanilla"
+  replace-copper: "Sustituir la mena de cobre vanilla"
+  replace-gold: "Sustituir la mena de oro vanilla"
+  replace-redstone: "Sustituir la mena de redstone vanilla"
+  replace-lapis: "Sustituir la mena de lapislázuli vanilla"
+  replace-diamond: "Sustituir la mena de diamante vanilla"
+  replace-emerald: "Sustituir la mena de esmeralda vanilla"
+  replace-nether-gold: "Sustituir la mena de oro del Nether vanilla"
+  replace-nether-quartz: "Sustituir la mena de cuarzo del Nether vanilla"
+  replace-ancient-debris: "Sustituir los escombros ancestrales vanilla"
+  chunk-preview: "Vista previa y aplicación de chunks"
+  prospecting: "Varilla de prospección"
+  vein-mining: "Minería de vetas"
+  mining-safety: "Seguridad de minería"
+  ore-map: "Mapa de menas"
+  claims: "Reservas de minería"
+  deep-veins: "Vetas profundas"
+  regrowth: "Vetas que vuelven a crecer"
+  journal: "Diario de minería"
+  rankings: "Clasificaciones"
+  tutorial: "Tutorial"
+switches:
+  regrowth-master: Pausa o reanuda la regeneración de todos los yacimientos, incluidas las excepciones.
+  generation: "Coloca vetas de mena en los chunks recién generados"
+  replace-coal: "Quita la mena de carbón vanilla de los chunks nuevos"
+  replace-iron: "Quita la mena de hierro vanilla de los chunks nuevos"
+  replace-copper: "Quita la mena de cobre vanilla de los chunks nuevos"
+  replace-gold: "Quita la mena de oro vanilla de los chunks nuevos"
+  replace-redstone: "Quita la mena de redstone vanilla de los chunks nuevos"
+  replace-lapis: "Quita la mena de lapislázuli vanilla de los chunks nuevos"
+  replace-diamond: "Quita la mena de diamante vanilla de los chunks nuevos"
+  replace-emerald: "Quita la mena de esmeralda vanilla de los chunks nuevos"
+  replace-nether-gold: "Quita la mena de oro del Nether vanilla de los chunks nuevos"
+  replace-nether-quartz: "Quita la mena de cuarzo del Nether vanilla de los chunks nuevos"
+  replace-ancient-debris: "Quita los escombros ancestrales vanilla de los chunks nuevos"
+  chunk-preview: "Vista previa y aplicación de chunks para admins"
+  prospecting: "Varilla de prospección"
+  vein-mining: "Minería de vetas"
+  mining-safety: "La minería de vetas se detiene antes de lava, agua y bloques que caen"
+  ore-map: "Las menas de los chunks a tu alrededor, como menú"
+  claims: "Reservas de minería en vetas"
+  deep-veins: "Vetas profundas que necesitan varios mineros"
+  regrowth: "Las vetas minadas vuelven a crecer tras un tiempo"
+  journal: "Diario de minería"
+  rankings: "Clasificación veins:mined para paneles y placeholders"
+  tutorial: Tutorial en el menú principal
+placeholder:
+  journal_total: "Todos los descubrimientos de menas del jugador"
+  journal_discovered: "Familias de menas que descubrió el jugador"
+  journal_families: "Todas las familias de menas del diario"
+  journal_collection_tier: "Nivel de colección del jugador (0 a 3)"
+  journal_family: "Descubrimientos de esta familia de menas"
+  journal_family_tier: "Nivel de esta familia de menas (0 a 4)"
+  claim_family: "Familia de menas de la reserva del jugador, vacío si no tiene"
+  claim_blocks_left: "Bloques que quedan en la reserva del jugador"
+  veins_tracked: "Vetas regenerables que se siguen"
+  veins_renewable: "Vetas seguidas que aún pueden volver a crecer"
+rankings:
+  mined:
+    label: "Mineros de menas"
+    description: "Bloques de mena que minó un jugador, según los cuenta el diario de minería"
+mine-tab-map: "Mapa de menas"
+mine-tab: "Mi minería"
+mine-vein: "Minar vetas"
+mine-vein-text: "Agáchate y rompe una mena con un pico para minar toda la veta."
+mine-vein-on: "<green>Minería de vetas: activada"
+mine-vein-off: "<gray>Minería de vetas: desactivada"
+mine-click-switch: "<yellow>Clic para cambiar"
+mine-journal: "Diario de minería"
+mine-journal-row: "{0} encontradas • nivel {1}/{2} • siguiente {3}"
+mine-claim: "Reserva de minería"
+mine-claim-status: "Tu reserva: {0} bloque(s) de {1}, {2} minuto(s) más."
+mine-release: "Liberar"
+mine-release-confirm: "¿Liberar tu reserva de {0} bloque(s) de {1}? Entonces otros jugadores podrán minarlos."
+mine-release-click: "<yellow>Clic para liberarla (pregunta una vez más)"
+mine-release-again: "<red>Haz clic otra vez para liberar la reserva"
+area-flag:
+  vein-mining: "Minería de vetas"
+  vein-mining-desc: "Aquí los mineros solo pueden romper un bloque de mena a la vez."
+  deep-veins: "Vetas profundas"
+  deep-veins-desc: "Aquí los núcleos de vetas profundas se pueden minar a solas y no dan experiencia compartida."
+  vein-regrowth: "Regeneración de vetas"
+  vein-regrowth-desc: "Aquí los bloques de mena minados no vuelven a crecer."
+  mining-claims: "Reservas de minería"
+  mining-claims-desc: "Aquí los jugadores no pueden reservar una veta haciendo clic en la mena."
+  prospecting: "Prospección"
+  prospecting-desc: "Aquí los jugadores no pueden usar la varilla de prospección para buscar menas."
+command-usage: "Uso: {0}"
+claim-confirm: "¿Liberar {0} bloques de {1} para otros mineros? Repite /veinclaim release en 15 segundos."
+claim-changed: "Tu reserva ha cambiado. Revísala de nuevo."
+map-scanning: "Escaneando chunks cercanos…"
+map-scanning-busy: "Escaneo en curso."
+map-refresh-wait: "Escanear de nuevo ({0} s)"
+map-filter-miss: "Sin {0}"
+map-hub: "Inicio"
+mine-description: "Consulta tus preferencias de minería, tu diario y tu reserva."
+preview-apply: "¿Aplicar la regeneración del chunk?"
+preview-summary: "Chunk {0}/{1}: quitar {2} menas y colocar {3} bloques. Haz una copia del mundo antes de aplicar."
+apply-button: "Aplicar"
+cancel-button: "Cancelar"
+claim-replace: "Haz clic otra vez en esta mena en 15 segundos para sustituir tu reserva de {0} bloques de {1}."
+prospect-incomplete: "La varilla no detectó nada en {0} bloques. Algunos chunks no estaban cargados."
+guard-override: "Para un solo bloque, desactiva la minería de vetas con /veinmine."
+batch-limit: "Se alcanzó el límite de lote de {0} bloques extra."
+map-restricted: "Zona de exploración restringida"
+journal-full: "El registro antiguo de descubrimientos de este chunk está lleno."
+preview-inhabited: "Hay jugadores que han usado este chunk. Las construcciones antiguas pueden ser indistinguibles de la piedra natural."
+journal-more: "Todas las familias y reglas: /veinjournal full"
+core-contact: "El núcleo necesita {0} mineros a {1} bloques. Cerca: {2}."
+feedback-on: "{0} activado."
+feedback-off: "{0} desactivado."
+reward-xp: "Veta profunda: +{0} XP"
+seed-warning: "Romper esta semilla agotará la veta. Deja al menos {0}."
+staff-confirm: "Repite /veinclaimadmin release para liberar la reserva de {0}."
+staff-released: "Reserva de {0} liberada."
+claim-target-none: "No hay ninguna reserva activa en el bloque apuntado."
+reconcile-usage: "Usa /veinreconcile con el nombre de un jugador conectado mientras las clasificaciones estén disponibles."
+reconciled: "{0}: la clasificación cambió de {1} a {2}."
+preset-plan: "{0} cambios. Aplícalos con /veinpreset {1} apply."
+guide-rod: "Haz clic derecho con {0} para prospectar."
+guide-crouch: "Agáchate mientras lo haces."
+guide-mine: "Mina con un pico adecuado para romper hasta {0} bloques de mena extra. /veinmine lo activa o desactiva."
+scan-origin: "Origen de la exploración: chunk {0}, {1}"
+veinmine-intro: "La minería de vetas puede romper hasta {0} bloques extra y usa tu herramienta en cada uno. Actívala o desactívala con /veinmine."
+map-panel-band: "Menas de Y {0} a Y {1}, de norte a sur."
+mine-journal-total: "{0} descubrimientos, {1}/{2} familias de menas"
+mine-journal-goals: "Metas de familias (3, 6, 10): {0}/3 alcanzadas"
