@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>採掘日誌: 発見 {0}件、鉱石系統 {1}/{2}。"
+journal-line: "<yellow>{0}: 発見 {1}件 • ティア {2}/{3} • 次の目標: {4}"
+journal-unlocked: "<yellow>コレクション解放: {0}、発見 {1}件（ティア {2}）。"
+journal-collection: "<yellow>コレクション目標を解放: 鉱石系統 {0}/{1}！"
+journal-goals: "<yellow>系統目標: 3 / 6 / 10 • 解放済み: {0}/3。装飾目標のみでアイテム報酬はありません。"
+journal-rules: "<yellow>サバイバルで異なる位置での初回採掘のみカウント。設置・ピストンで動かした鉱石と再生の繰り返しは対象外。"
+journal-complete: "完了"
+denied: "<red>この操作の権限がありません。"
+status: "<gray>ワールド: {0}、ルール: {1}、新規チャンク: {2}、設置ブロック: {3}。"
+reloaded: "<green>設定を確認して再読み込みしました。"
+player-only: "<red>ゲーム内でこのコマンドを実行してください。"
+world-disabled: "<red>このワールドは無効か、チャンクが読み込まれていません。"
+preview: "<gold>チャンク {0}/{1}: 鉱石{2}個を削除、ブロック{3}個を設置。ワールドをバックアップ！30秒以内に同じチャンクで /vveins apply を実行。"
+preview-needed: "<red>先に /vveins preview を実行し、同じチャンクにいてください。"
+preview-material: "<gray>  {0}: <yellow>{1}</yellow>ブロック予定"
+preview-material-more: "<gray>  他の素材 {0}種。"
+applied: "<green>完了: 鉱石{0}個を削除、ブロック{1}個を設置。"
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>プレビューを破棄しました。ブロックは変更されていません。"
+failed: "<red>失敗しました。詳細はサーバーログを確認してください。"
+reload-failed: "<red>設定が無効です。以前の設定を維持します: {0}"
+reload-still-off: "<red>config.yml にエラーが残っています。鉱脈は無効のままです: {0}"
+config-paused: "<red>Vystorm Veinsは停止中: config.yml にエラーがあります。管理者が修正して /vveins reload を実行してください。"
+no-preview: "<gray>開いているプレビューはありません。"
+preview-expired: "<red>プレビューの期限切れ（30秒）。/vveins preview をやり直してください。"
+regrowth-warning: "<gold>注意: この鉱脈の80%が採掘済みです。再生のため鉱石を{0}個以上残してください。現在: {1}。"
+status-regrowth: "<gray>再生: オン – 追跡中の鉱脈 {0}、うち再生可能 {1}（元ブロック最大{3}のうち{2}）。"
+status-regrowth-off: "<gray>再生: オフ。"
+status-prospecting: "<gray>探鉱ロッド: オン（{0}でスニーク+右クリック、半径{1}ブロック）。"
+status-prospecting-off: "<gray>探鉱ロッド: オフ。"
+status-prospecting-hidden: "<gray>ロッドから隠す鉱石: {0}。"
+prospect-header: "<gold>ロッドが震えた（半径{0}ブロック）:"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1}ブロック、{2} – 範囲内 {3}"
+prospect-none: "ロッドは{0}ブロック以内で何も検出しませんでした。"
+prospect-cooldown: "<red>ロッドが落ち着くまで{0}秒必要です。"
+directions:
+  N: 北
+  NE: 北東
+  E: 東
+  SE: 南東
+  S: 南
+  SW: 南西
+  W: 西
+  NW: 北西
+  up: もっと上
+  down: もっと下
+  level: 同じ高さ
+  above: 真上
+  below: 真下
+ore-names:
+  coal: 石炭
+  iron: 鉄
+  copper: 銅
+  gold: 金
+  redstone: レッドストーン
+  lapis: ラピスラズリ
+  diamond: ダイヤモンド
+  emerald: エメラルド
+  nether_gold: ネザーゴールド
+  nether_quartz: ネザークォーツ
+  ancient_debris: 古代の残骸
+veinmine-regrowth: "<gray>鉱脈採掘は、この鉱脈が再生できるよう鉱石を{0}個残しました。"
+veinmine-tool: "<red>鉱脈採掘は{0}ブロックで停止: ツルハシが壊れかけです。"
+status-veinmine: "<gray>鉱脈採掘: オン（最大{0}ブロック、{1}）。"
+status-veinmine-off: "<gray>鉱脈採掘: オフ。"
+status-sneak: "スニーク+ツルハシで鉱石を採掘"
+status-no-sneak: "ツルハシで鉱石を採掘"
+status-map: "<gray>鉱石マップ: オン（/veinmap と /vmenu、プレイヤーの上下{0}ブロック）。"
+status-map-off: "<gray>鉱石マップ: オフ。"
+status-map-no-core: "<gray>鉱石マップ: オンですが、Vystorm Core 0.84.0以降が必要です。"
+status-claims: "<gray>採掘権: オン（{0}分、鉱脈ごとに最大{1}ブロック）。"
+status-claims-off: "<gray>採掘権: オフ。"
+status-deep: "<gray>深部鉱脈: オン（核ブロックは{1}ブロック以内に{0}人、Y {2}以下）。"
+status-deep-off: "<gray>深部鉱脈: オフ。"
+map-off: "<red>このサーバーでは鉱石マップは無効です。"
+map-needs-core: "<red>鉱石マップにはサーバーのVystorm Coreが必要です。"
+map-cooldown: "<red>鉱石マップは{0}秒後に再描画できます。"
+map-menu-title: "鉱石マップ"
+map-menu-description: "周囲のチャンクにある鉱石"
+map-title: "鉱石マップ - 上が北"
+map-hint: "<gray>全体像を見ますか？"
+map-button: "[鉱石マップ]"
+map-button-hover: "周囲のチャンクの鉱石を表示"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>現在地 – <yellow>{0}: {1}"
+map-empty: "<gray>鉱石なし"
+map-here-empty: "<green>現在地 – <gray>鉱石なし"
+map-unloaded: "<dark_gray>未読み込み"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>チャンク {0}/{1}"
+map-info: "<gold>鉱石マップ"
+map-info-band: "<gray>Y {0}〜Y {1}の鉱石を集計。"
+map-info-north: "<gray>上が北、中央があなたです。"
+map-info-click: "<gray>チャンクをクリックでチャットに方角を表示。"
+map-refresh: "<aqua>再スキャン"
+map-refresh-hint: "<gray>今の位置から再スキャン（{0}秒ごと）。"
+map-filter: "<yellow>表示中: {0}"
+map-filter-all: "すべての鉱石"
+map-filter-hint: "<gray>左クリック: 次の鉱石、右クリック: 前の鉱石。"
+map-close: "<red>閉じる"
+map-none: "鉱石なし"
+map-chunk: "<gray>チャンク {0}/{1}: {3}へ約{2}ブロック。<yellow>{4}"
+map-chunk-here: "<gray>現在のチャンク: <yellow>{0}"
+map-chunk-unloaded: "<gray>そのチャンクは未読み込みのためスキャンされていません。"
+
+# Vystorm Core 0.64.0+経由の /vveins と /veinmap: プレイヤーごとの説明、ヘルプ、タブ補完。
+# commands.<command> の "aliases" は追加のルートコマンド（サーバー全体、使う言語は管理者が Core設定
+# commands.localized-aliases で選択）。サブコマンドの "name" と "aliases" はどの言語でも使え、英語は常に使えます。
+veinmine-enabled: "<green>鉱脈採掘があなたに対して有効になりました。スニークとツールの条件はサーバー設定に従います。"
+veinmine-disabled: "<gray>鉱脈採掘があなたに対して無効になりました。ブロックを1つずつ採掘します。"
+veinmine-server-off: "<gray>鉱脈採掘はこのサーバーで現在無効です。設定は保存されました。"
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: 全系統と日誌のルールを表示
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "個人の採掘発見とコレクション目標を確認"
+  vveins:
+    description: "鉱脈: 状態、再読み込み、現在のチャンクのプレビューと適用"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "ワールド、ルール、生成チャンク、再生、探鉱、鉱脈採掘、鉱石マップ"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml を確認して再読み込み（無効なファイルは旧設定を維持）"
+      preview:
+        name: preview
+        aliases: []
+        description: "現在のチャンクの鉱石再生成をプレビュー（30秒有効）"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "チャンクプレビューメニューを開く"
+      apply:
+        name: apply
+        aliases: []
+        description: "現在のチャンクのプレビューを適用 – 先にワールドをバックアップ"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "ブロックを変更せずプレビューを破棄"
+  veinmap:
+    description: "周囲のチャンクの鉱石マップ"
+    aliases: []
+  veinclaim:
+    description: "採掘権を表示または解除"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "採掘権を解除"
+  veinmine:
+    description: "鉱脈採掘の設定を切替（セッション間で保存）"
+    aliases: []
+
+safety-stopped: '鉱脈採掘は追加{0}ブロックで停止: {2}, {3}, {4}の鉱石の隣に{1}。安全にしてからやり直してください。'
+safety-lava: '溶岩'
+safety-water: '水'
+safety-falling: '上に落下中のブロック'
+safety-unloaded: '未読み込みの隣接チャンク'
+status-safety-on: '採掘の安全機能: 有効。'
+status-safety-off: '採掘の安全機能: 無効。'
+claim-made: "<green>⛏ この鉱脈を確保: {1}ブロック中{0}ブロック、{2}分間。/veinclaim release で解除。"
+claim-taken: "<red>この鉱脈は{0}が確保中（あと{1}分）。"
+claim-blocked: "<red>⛏ {0}が確保中 – あと{1}分。"
+claim-disabled: "<gray>このサーバーでは採掘権は無効です。"
+claim-released: "<green>採掘権を解除しました。"
+claim-none: "<gray>現在、採掘権はありません。"
+claim-status: "<gold>あなたの採掘権: {1}ブロック中{0}ブロック、あと{2}分。/veinclaim release で解除。"
+deep-needs: "<gold>⛏ 深部鉱脈の核には範囲内に{0}人の鉱夫が必要 – ここに{1}人、あと{2}人。"
+deep-shared: "<aqua>⛏ 深部鉱脈: {1}人の鉱夫それぞれに+{0} XP。"
+map-panel-subtitle: "チャンクを選ぶと鉱石を表示。リストは北から南の順。"
+map-panel-direction: "チャットに方角を表示"
+map-panel-expired: "このスキャンは使えなくなりました。再スキャンしてください。"
+map-panel-filter: "鉱石フィルタ"
+feature-off: "<red>この機能はこのサーバーでは無効です。"
+feature-needs: "<red>これには「{1}」（{0}）が必要ですが、このサーバーでは無効です。"
+switch-names:
+  regrowth-master: 全鉱石の再生
+  generation: "新しいチャンクの鉱脈"
+  replace-coal: "バニラの石炭鉱石を置換"
+  replace-iron: "バニラの鉄鉱石を置換"
+  replace-copper: "バニラの銅鉱石を置換"
+  replace-gold: "バニラの金鉱石を置換"
+  replace-redstone: "バニラのレッドストーン鉱石を置換"
+  replace-lapis: "バニラのラピスラズリ鉱石を置換"
+  replace-diamond: "バニラのダイヤモンド鉱石を置換"
+  replace-emerald: "バニラのエメラルド鉱石を置換"
+  replace-nether-gold: "バニラのネザー金鉱石を置換"
+  replace-nether-quartz: "バニラのネザークォーツ鉱石を置換"
+  replace-ancient-debris: "バニラの古代の残骸を置換"
+  chunk-preview: "チャンクのプレビューと適用"
+  prospecting: "探鉱ロッド"
+  vein-mining: "鉱脈採掘"
+  mining-safety: "採掘の安全機能"
+  ore-map: "鉱石マップ"
+  claims: "採掘権"
+  deep-veins: "深部鉱脈"
+  regrowth: "再生する鉱脈"
+  journal: "採掘日誌"
+  rankings: "ランキング"
+  tutorial: "チュートリアル"
+switches:
+  regrowth-master: 上書き設定を含め、全鉱床の再生を一時停止/再開。
+  generation: "新規生成チャンクに鉱脈を配置"
+  replace-coal: "新しいチャンクからバニラの石炭鉱石を除去"
+  replace-iron: "新しいチャンクからバニラの鉄鉱石を除去"
+  replace-copper: "新しいチャンクからバニラの銅鉱石を除去"
+  replace-gold: "新しいチャンクからバニラの金鉱石を除去"
+  replace-redstone: "新しいチャンクからバニラのレッドストーン鉱石を除去"
+  replace-lapis: "新しいチャンクからバニラのラピスラズリ鉱石を除去"
+  replace-diamond: "新しいチャンクからバニラのダイヤモンド鉱石を除去"
+  replace-emerald: "新しいチャンクからバニラのエメラルド鉱石を除去"
+  replace-nether-gold: "新しいチャンクからバニラのネザー金鉱石を除去"
+  replace-nether-quartz: "新しいチャンクからバニラのネザークォーツ鉱石を除去"
+  replace-ancient-debris: "新しいチャンクからバニラの古代の残骸を除去"
+  chunk-preview: "管理者用チャンクのプレビューと適用"
+  prospecting: "探鉱ロッド"
+  vein-mining: "鉱脈採掘"
+  mining-safety: "鉱脈採掘は溶岩・水・落下ブロックの手前で停止"
+  ore-map: "周囲のチャンクの鉱石をメニューで表示"
+  claims: "鉱脈の採掘権"
+  deep-veins: "複数の鉱夫が必要な深部鉱脈"
+  regrowth: "採掘した鉱脈は時間が経つと再生"
+  journal: "採掘日誌"
+  rankings: "ボードとプレースホルダー用ランキング veins:mined"
+  tutorial: メインメニューのチュートリアル
+placeholder:
+  journal_total: "プレイヤーのすべての鉱石発見"
+  journal_discovered: "プレイヤーが発見した鉱石系統"
+  journal_families: "日誌のすべての鉱石系統"
+  journal_collection_tier: "プレイヤーのコレクションティア（0〜3）"
+  journal_family: "この鉱石系統の発見数"
+  journal_family_tier: "この鉱石系統のティア（0〜4）"
+  claim_family: "プレイヤーの採掘権の鉱石系統、なければ空"
+  claim_blocks_left: "プレイヤーの採掘権の残りブロック"
+  veins_tracked: "追跡中の再生鉱脈"
+  veins_renewable: "まだ再生できる追跡中の鉱脈"
+rankings:
+  mined:
+    label: "鉱石の採掘者"
+    description: "採掘日誌が数えるプレイヤーの採掘鉱石ブロック数"
+mine-tab-map: "鉱石マップ"
+mine-tab: "自分の採掘"
+mine-vein: "鉱脈採掘"
+mine-vein-text: "スニークしてツルハシで鉱石を壊すと鉱脈全体を採掘。"
+mine-vein-on: "<green>鉱脈採掘: オン"
+mine-vein-off: "<gray>鉱脈採掘: オフ"
+mine-click-switch: "<yellow>クリックで切替"
+mine-journal: "採掘日誌"
+mine-journal-row: "発見 {0} • ティア {1}/{2} • 次 {3}"
+mine-claim: "採掘権"
+mine-claim-status: "あなたの採掘権: {1}ブロック中{0}ブロック、あと{2}分。"
+mine-release: "採掘権を解除"
+mine-release-confirm: "{1}ブロック中{0}ブロックの採掘権を解除しますか？他のプレイヤーが採掘できます。"
+mine-release-click: "<yellow>クリックで解除（もう一度確認）"
+mine-release-again: "<red>もう一度クリックで採掘権を解除"
+area-flag:
+  vein-mining: "鉱脈採掘"
+  vein-mining-desc: "ここでは鉱石ブロックを1つずつしか壊せません。"
+  deep-veins: "深部鉱脈"
+  deep-veins-desc: "ここの深部鉱脈の核は1人で採掘でき、共有経験値はありません。"
+  vein-regrowth: "鉱脈の再生"
+  vein-regrowth-desc: "ここでは採掘した鉱石ブロックは再生しません。"
+  mining-claims: "採掘権"
+  mining-claims-desc: "ここでは鉱石をクリックして鉱脈を確保できません。"
+  prospecting: "探鉱"
+  prospecting-desc: "ここでは探鉱ロッドで鉱石を探せません。"
+command-usage: "使い方: {0}"
+claim-confirm: "{1}ブロック中{0}ブロックを他の鉱夫に解放しますか？15秒以内に /veinclaim release をもう一度。"
+claim-changed: "採掘権が変更されました。もう一度確認してください。"
+map-scanning: "近くのチャンクをスキャン中…"
+map-scanning-busy: "スキャン中です。"
+map-refresh-wait: "再スキャン（{0}秒）"
+map-filter-miss: "{0}なし"
+map-hub: "ハブ"
+mine-description: "採掘の設定、日誌、採掘権を確認。"
+preview-apply: "チャンク再生成を適用しますか？"
+preview-summary: "チャンク {0}/{1}: 鉱石{2}個を削除、ブロック{3}個を設置。適用前にワールドをバックアップ。"
+apply-button: "適用"
+cancel-button: "キャンセル"
+claim-replace: "15秒以内にこの鉱石をもう一度クリックで{0} {1}ブロックの採掘権を置き換え。"
+prospect-incomplete: "ロッドは{0}ブロック以内で何も検出しませんでした。未読み込みのチャンクがありました。"
+guard-override: "1ブロックだけ壊すなら /veinmine で鉱脈採掘をオフに。"
+batch-limit: "追加{0}ブロックのバッチ上限に達しました。"
+map-restricted: "調査制限エリア"
+journal-full: "このチャンクの古い発見台帳がいっぱいです。"
+preview-inhabited: "このチャンクはプレイヤーが使用済みです。古い建築は自然の石と区別できない場合があります。"
+journal-more: "全系統とルール: /veinjournal full"
+core-contact: "Coreには{1}ブロック以内に鉱夫{0}人が必要。近く: {2}。"
+feedback-on: "{0}を有効にしました。"
+feedback-off: "{0}を無効にしました。"
+reward-xp: "深部鉱脈: +{0} XP"
+seed-warning: "この種を壊すと鉱脈が尽きます。{0}個以上残してください。"
+staff-confirm: "{0}の採掘権を解除するには /veinclaimadmin release をもう一度。"
+staff-released: "{0}の採掘権を解除しました。"
+claim-target-none: "狙ったブロックに有効な採掘権はありません。"
+reconcile-usage: "ランキングが使える間、オンラインのプレイヤー名で /veinreconcile を使ってください。"
+reconciled: "{0}: ランキングが{1}から{2}に変更。"
+preset-plan: "変更{0}件。/veinpreset {1} apply で適用。"
+guide-rod: "{0}で右クリックして探鉱。"
+guide-crouch: "その間スニークしてください。"
+guide-mine: "適したツルハシで採掘すると最大{0}個の追加鉱石を壊せます。/veinmine で切替。"
+scan-origin: "調査起点: チャンク {0}、{1}"
+veinmine-intro: "鉱脈採掘は最大{0}個の追加ブロックを壊し、1つごとにツールを消耗します。/veinmine で切替。"
+map-panel-band: "Y {0}〜Y {1}の鉱石、北から南の順。"
+mine-journal-total: "発見 {0}件、鉱石系統 {1}/{2}"
+mine-journal-goals: "系統目標（3、6、10）: {0}/3 達成"

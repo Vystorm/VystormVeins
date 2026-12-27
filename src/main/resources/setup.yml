@@ -8,7 +8,15 @@
     "it": "Veins aggiunge grandi giacimenti, una bacchetta da prospezione e l’estrazione di vene. I minerali cambiano solo nei nuovi chunk.",
     "pt_br": "Veins adiciona grandes jazidas, uma varinha de prospecção e mineração de veios. Minérios mudam só em chunks novos.",
     "ru": "Veins добавляет большие залежи, лозу и добычу жил. Руды меняются только в новых чанках.",
-    "zh_cn": "Veins 添加大型矿脉、探矿杖和连锁采矿。矿石更改仅影响新生成的区块。"
+    "zh_cn": "Veins 添加大型矿脉、探矿杖和连锁采矿。矿石更改仅影响新生成的区块。",
+    "nl": "Veins voegt grote ertsafzettingen, een prospectiestaf en aderdelven toe. Ertswijzigingen werken alleen in nieuw gegenereerde chunks.",
+    "pl": "Veins dodaje duże złoża rud, różdżkę poszukiwacza i górnictwo żył. Zmiany rud dotyczą tylko nowo wygenerowanych chunków.",
+    "id": "Veins menambahkan endapan bijih besar, tongkat prospeksi, dan penambangan urat. Perubahan bijih hanya memengaruhi chunk yang baru dibuat.",
+    "ja": "Veinsは大規模な鉱床、探鉱ロッド、鉱脈採掘を追加します。鉱石の変更は新しく生成されたチャンクのみに影響します。",
+    "ko": "Veins는 대형 광상, 탐사 막대, 광맥 채굴을 추가합니다. 광석 변경은 새로 생성된 청크에만 적용됩니다.",
+    "tr": "Veins büyük cevher yatakları, bir arama çubuğu ve damar madenciliği ekler. Cevher değişiklikleri yalnızca yeni üretilen chunk'ları etkiler.",
+    "vi": "Veins thêm các mỏ quặng lớn, gậy thăm dò và khai thác mạch. Thay đổi quặng chỉ ảnh hưởng đến chunk mới tạo.",
+    "el": "Το Veins προσθέτει μεγάλα κοιτάσματα μεταλλευμάτων, ράβδο έρευνας και εξόρυξη φλεβών. Οι αλλαγές μεταλλευμάτων επηρεάζουν μόνο νεοδημιουργημένα chunks."
   },
   "questions": [
     {
@@ -21,7 +29,15 @@
         "it": "Cosa fare con la generazione normale dei minerali?",
         "pt_br": "O que fazer com a geração normal de minérios?",
         "ru": "Что делать с обычной генерацией руд?",
-        "zh_cn": "如何处理原版矿石生成？"
+        "zh_cn": "如何处理原版矿石生成？",
+        "nl": "Wat moet er met de normale ertsgeneratie gebeuren?",
+        "pl": "Co ma się stać z normalną generacją rud?",
+        "id": "Apa yang harus terjadi pada pembuatan bijih normal?",
+        "ja": "通常の鉱石生成をどうしますか？",
+        "ko": "일반 광석 생성은 어떻게 할까요?",
+        "tr": "Normal cevher üretimine ne olsun?",
+        "vi": "Việc tạo quặng bình thường nên ra sao?",
+        "el": "Τι να γίνει με την κανονική παραγωγή μεταλλευμάτων;"
       },
       "type": "choice",
       "recommended": "keep",
@@ -36,7 +52,15 @@
             "it": "Mantenerla e aggiungere vene",
             "pt_br": "Manter e adicionar veios",
             "ru": "Оставить и добавить жилы",
-            "zh_cn": "保留并添加矿脉"
+            "zh_cn": "保留并添加矿脉",
+            "nl": "Behouden en aders toevoegen",
+            "pl": "Zachowaj ją i dodaj żyły",
+            "id": "Pertahankan dan tambahkan urat",
+            "ja": "維持して鉱脈を追加",
+            "ko": "유지하고 광맥 추가",
+            "tr": "Koru ve damar ekle",
+            "vi": "Giữ lại và thêm mạch",
+            "el": "Διατήρηση και προσθήκη φλεβών"
           },
           "set": {
             "config.yml:replace_natural.iron": false,
@@ -55,7 +79,15 @@
             "it": "Sostituire ferro, carbone, rame e diamante",
             "pt_br": "Substituir ferro, carvão, cobre e diamante",
             "ru": "Заменить железо, уголь, медь и алмазы",
-            "zh_cn": "替换铁、煤、铜和钻石"
+            "zh_cn": "替换铁、煤、铜和钻石",
+            "nl": "IJzer, steenkool, koper en diamant vervangen",
+            "pl": "Zastąp żelazo, węgiel, miedź i diament",
+            "id": "Ganti besi, batu bara, tembaga, dan berlian",
+            "ja": "鉄・石炭・銅・ダイヤモンドを置換",
+            "ko": "철, 석탄, 구리, 다이아몬드 교체",
+            "tr": "Demir, kömür, bakır ve elması değiştir",
+            "vi": "Thay sắt, than, đồng và kim cương",
+            "el": "Αντικατάσταση σιδήρου, άνθρακα, χαλκού και διαμαντιού"
           },
           "set": {
             "config.yml:replace_natural.iron": true,
@@ -76,7 +108,15 @@
         "it": "Come deve funzionare l’estrazione di vene?",
         "pt_br": "Como a mineração de veios deve funcionar?",
         "ru": "Как должна работать добыча жил?",
-        "zh_cn": "连锁采矿如何工作？"
+        "zh_cn": "连锁采矿如何工作？",
+        "nl": "Hoe moet aderdelven werken?",
+        "pl": "Jak ma działać górnictwo żył?",
+        "id": "Bagaimana penambangan urat bekerja?",
+        "ja": "鉱脈採掘の動作は？",
+        "ko": "광맥 채굴은 어떻게 작동할까요?",
+        "tr": "Damar madenciliği nasıl çalışsın?",
+        "vi": "Khai thác mạch nên hoạt động thế nào?",
+        "el": "Πώς να λειτουργεί η εξόρυξη φλεβών;"
       },
       "type": "choice",
       "recommended": "sneak",
@@ -91,7 +131,15 @@
             "it": "Solo da accovacciati",
             "pt_br": "Só agachado",
             "ru": "Только крадучись",
-            "zh_cn": "仅潜行时"
+            "zh_cn": "仅潜行时",
+            "nl": "Alleen tijdens sluipen",
+            "pl": "Tylko podczas kucania",
+            "id": "Hanya saat berjongkok",
+            "ja": "スニーク中のみ",
+            "ko": "웅크릴 때만",
+            "tr": "Yalnızca eğilirken",
+            "vi": "Chỉ khi ngồi xổm",
+            "el": "Μόνο όσο σκύβεις"
           },
           "set": {
             "config.yml:vein-mining.enabled": true,
@@ -108,7 +156,15 @@
             "it": "Sempre con il piccone",
             "pt_br": "Sempre com picareta",
             "ru": "Всегда киркой",
-            "zh_cn": "使用镐时始终生效"
+            "zh_cn": "使用镐时始终生效",
+            "nl": "Altijd met een pikhouweel",
+            "pl": "Zawsze z kilofem",
+            "id": "Selalu dengan beliung",
+            "ja": "ツルハシがあれば常に",
+            "ko": "곡괭이가 있으면 항상",
+            "tr": "Kazmayla her zaman",
+            "vi": "Luôn khi có cúp",
+            "el": "Πάντα με αξίνα"
           },
           "set": {
             "config.yml:vein-mining.enabled": true,
@@ -125,7 +181,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wył.",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:vein-mining.enabled": false
@@ -143,7 +207,15 @@
         "it": "Attivare la bacchetta da prospezione?",
         "pt_br": "Ativar a varinha de prospecção?",
         "ru": "Включить лозу?",
-        "zh_cn": "启用探矿杖？"
+        "zh_cn": "启用探矿杖？",
+        "nl": "De prospectiestaf inschakelen?",
+        "pl": "Włączyć różdżkę poszukiwacza?",
+        "id": "Aktifkan tongkat prospeksi?",
+        "ja": "探鉱ロッドを有効にしますか？",
+        "ko": "탐사 막대를 켤까요?",
+        "tr": "Arama çubuğu etkinleştirilsin mi?",
+        "vi": "Bật gậy thăm dò?",
+        "el": "Ενεργοποίηση της ράβδου έρευνας;"
       },
       "type": "choice",
       "recommended": "on",
@@ -158,7 +230,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Wł.",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:prospecting.enabled": true
@@ -174,7 +254,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wył.",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:prospecting.enabled": false
@@ -192,7 +280,15 @@
         "it": "Le nuove vene devono ricrescere lentamente?",
         "pt_br": "Veios novos devem crescer aos poucos?",
         "ru": "Должны ли новые жилы медленно восстанавливаться?",
-        "zh_cn": "新生成的矿脉是否缓慢再生？"
+        "zh_cn": "新生成的矿脉是否缓慢再生？",
+        "nl": "Moeten nieuw gegenereerde aders langzaam terug groeien?",
+        "pl": "Czy nowo wygenerowane żyły mają powoli odrastać?",
+        "id": "Haruskah urat yang baru dibuat tumbuh kembali perlahan?",
+        "ja": "新しく生成された鉱脈をゆっくり再生させますか？",
+        "ko": "새로 생성된 광맥이 천천히 다시 자라게 할까요?",
+        "tr": "Yeni üretilen damarlar yavaşça yeniden büyüsün mü?",
+        "vi": "Các mạch mới tạo có nên từ từ mọc lại?",
+        "el": "Να μεγαλώνουν σιγά σιγά ξανά οι νεοδημιουργημένες φλέβες;"
       },
       "type": "choice",
       "recommended": "off",
@@ -207,7 +303,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Wł.",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:regrowth.enabled": true
@@ -223,7 +327,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wył.",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:regrowth.enabled": false
@@ -241,7 +353,15 @@
         "it": "Permettere di rivendicare una vena per 20 minuti con la bacchetta?",
         "pt_br": "Permitir reivindicar um veio por 20 minutos com a vara?",
         "ru": "Разрешить застолбить жилу на 20 минут лозой?",
-        "zh_cn": "允许玩家用探矿杖占有矿脉 20 分钟？"
+        "zh_cn": "允许玩家用探矿杖占有矿脉 20 分钟？",
+        "nl": "Spelers een ertsader 20 minuten laten claimen met de prospectiestaf?",
+        "pl": "Pozwolić graczom zająć żyłę rudy na 20 minut różdżką poszukiwacza?",
+        "id": "Izinkan pemain mengklaim urat bijih selama 20 menit dengan tongkat prospeksi?",
+        "ja": "探鉱ロッドで鉱脈を20分間確保できるようにしますか？",
+        "ko": "탐사 막대로 광맥을 20분 동안 점유할 수 있게 할까요?",
+        "tr": "Oyuncular arama çubuğuyla bir cevher damarını 20 dakika sahiplenebilsin mi?",
+        "vi": "Cho phép người chơi chiếm một mạch quặng trong 20 phút bằng gậy thăm dò?",
+        "el": "Να μπορούν οι παίκτες να διεκδικούν φλέβα μεταλλεύματος για 20 λεπτά με τη ράβδο έρευνας;"
       },
       "type": "choice",
       "recommended": "on",
@@ -256,7 +376,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Wł.",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:claims.enabled": true
@@ -272,7 +400,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wył.",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:claims.enabled": false
@@ -290,7 +426,15 @@
         "it": "Generare vene profonde che richiedono più minatori insieme?",
         "pt_br": "Gerar veios profundos que exigem vários mineradores juntos?",
         "ru": "Создавать глубинные жилы, для которых нужно несколько шахтёров?",
-        "zh_cn": "生成需要多名矿工合作的深层矿脉？"
+        "zh_cn": "生成需要多名矿工合作的深层矿脉？",
+        "nl": "Diepe aders genereren waarvoor meerdere mijnwerkers samen nodig zijn?",
+        "pl": "Generować głębokie żyły wymagające kilku górników razem?",
+        "id": "Buat urat dalam yang butuh beberapa penambang bersama?",
+        "ja": "複数の鉱夫が必要な深部鉱脈を生成しますか？",
+        "ko": "여러 광부가 함께 필요한 심층 광맥을 생성할까요?",
+        "tr": "Birkaç madencinin birlikte çalışması gereken derin damarlar üretilsin mi?",
+        "vi": "Tạo mạch sâu cần nhiều thợ mỏ cùng làm?",
+        "el": "Δημιουργία βαθιών φλεβών που χρειάζονται πολλούς εξορύκτες μαζί;"
       },
       "type": "choice",
       "recommended": "on",
@@ -305,7 +449,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Wł.",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:deep-veins.enabled": true
@@ -321,7 +473,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wył.",
+            "id": "Mati",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:deep-veins.enabled": false
@@ -342,7 +502,15 @@
           "it": "Giacimenti nei nuovi chunk",
           "pt_br": "Depósitos de minério em chunks novos",
           "ru": "Залежи руды в новых чанках",
-          "zh_cn": "新区块中的矿脉"
+          "zh_cn": "新区块中的矿脉",
+          "nl": "Ertsafzettingen in nieuwe chunks",
+          "pl": "Złoża rud w nowych chunkach",
+          "id": "Endapan bijih di chunk baru",
+          "ja": "新しいチャンクの鉱床",
+          "ko": "새 청크의 광상",
+          "tr": "Yeni chunk'larda cevher yatakları",
+          "vi": "Mỏ quặng trong chunk mới",
+          "el": "Κοιτάσματα μεταλλευμάτων σε νέα chunks"
         },
         "description": {
           "en": "Connected ore deposits and rare deep veins (mined together with other players) in the worlds of config.yml. Only chunks generated after switching on are affected.",
@@ -352,7 +520,15 @@
           "it": "Giacimenti di minerale collegati e rare vene profonde (da scavare insieme ad altri giocatori) nei mondi di config.yml. Solo i chunk generati dopo l’attivazione ne sono interessati.",
           "pt_br": "Depósitos de minério conectados e raros veios profundos (minerados junto com outros jogadores) nos mundos do config.yml. Só chunks gerados depois de ligar são afetados.",
           "ru": "Связанные залежи руды и редкие глубокие жилы (добываются вместе с другими игроками) в мирах из config.yml. Затрагиваются только чанки, созданные после включения.",
-          "zh_cn": "在 config.yml 所列世界中生成相连的矿脉和稀有的深层矿脉（需与其他玩家一起开采）。只影响开启后生成的区块。"
+          "zh_cn": "在 config.yml 所列世界中生成相连的矿脉和稀有的深层矿脉（需与其他玩家一起开采）。只影响开启后生成的区块。",
+          "nl": "Verbonden ertsafzettingen en zeldzame diepe aders (samen met andere spelers gedolven) in de werelden van config.yml. Alleen chunks die na het inschakelen worden gegenereerd, worden beïnvloed.",
+          "pl": "Połączone złoża rud i rzadkie głębokie żyły (wydobywane razem z innymi graczami) w światach z config.yml. Dotyczy tylko chunków wygenerowanych po włączeniu.",
+          "id": "Endapan bijih yang terhubung dan urat dalam langka (ditambang bersama pemain lain) di dunia config.yml. Hanya chunk yang dibuat setelah diaktifkan yang terpengaruh.",
+          "ja": "config.yml のワールドに、つながった鉱床とまれな深部鉱脈（他のプレイヤーと一緒に採掘）を生成。オンにした後に生成されたチャンクのみ対象。",
+          "ko": "config.yml의 월드에 연결된 광상과 희귀한 심층 광맥(다른 플레이어와 함께 채굴)을 생성합니다. 켠 뒤에 생성된 청크에만 적용됩니다.",
+          "tr": "config.yml dünyalarında bağlantılı cevher yatakları ve nadir derin damarlar (diğer oyuncularla birlikte kazılır). Yalnızca açıldıktan sonra üretilen chunk'lar etkilenir.",
+          "vi": "Các mỏ quặng liền kề và mạch sâu hiếm (khai thác cùng người chơi khác) trong các thế giới của config.yml. Chỉ chunk tạo sau khi bật bị ảnh hưởng.",
+          "el": "Συνδεδεμένα κοιτάσματα μεταλλευμάτων και σπάνιες βαθιές φλέβες (εξορύσσονται μαζί με άλλους παίκτες) στους κόσμους του config.yml. Επηρεάζονται μόνο chunks που δημιουργούνται μετά την ενεργοποίηση."
         },
         "recommended": true,
         "switches": [
@@ -370,7 +546,15 @@
           "it": "Rimuovere i minerali vanilla",
           "pt_br": "Remover minérios vanilla",
           "ru": "Убрать ванильные руды",
-          "zh_cn": "移除原版矿石"
+          "zh_cn": "移除原版矿石",
+          "nl": "Vanilla ertsen verwijderen",
+          "pl": "Usuń waniliowe rudy",
+          "id": "Hapus bijih vanilla",
+          "ja": "バニラ鉱石を除去",
+          "ko": "바닐라 광석 제거",
+          "tr": "Vanilla cevherleri kaldır",
+          "vi": "Xóa quặng vanilla",
+          "el": "Αφαίρεση vanilla μεταλλευμάτων"
         },
         "description": {
           "en": "Chosen vanilla ore families no longer appear in new chunks, so ore is only found in the deposits. Needs the ore deposits. Off in the shipped settings too.",
@@ -380,7 +564,15 @@
           "it": "Le famiglie di minerali vanilla scelte non compaiono più nei nuovi chunk, quindi il minerale si trova solo nei giacimenti. Richiede i giacimenti. Spento anche nelle impostazioni fornite.",
           "pt_br": "As famílias de minério vanilla escolhidas não aparecem mais em chunks novos, então minério só existe nos depósitos. Precisa dos depósitos. Desligado também nas configurações de fábrica.",
           "ru": "Выбранные ванильные руды больше не появляются в новых чанках, руду можно найти только в залежах. Требует залежей руды. В стандартных настройках тоже выключено.",
-          "zh_cn": "所选的原版矿石种类不再出现在新区块中，矿石只存在于矿脉里。需要开启矿脉。默认设置中也是关闭的。"
+          "zh_cn": "所选的原版矿石种类不再出现在新区块中，矿石只存在于矿脉里。需要开启矿脉。默认设置中也是关闭的。",
+          "nl": "Gekozen vanilla ertsfamilies verschijnen niet meer in nieuwe chunks, dus erts vind je alleen in de afzettingen. Vereist de ertsafzettingen. Ook uit in de meegeleverde instellingen.",
+          "pl": "Wybrane waniliowe rodziny rud nie pojawiają się już w nowych chunkach, więc rudę znajdziesz tylko w złożach. Wymaga złóż rud. W dostarczonych ustawieniach też wyłączone.",
+          "id": "Keluarga bijih vanilla yang dipilih tidak muncul lagi di chunk baru, jadi bijih hanya ada di endapan. Butuh endapan bijih. Juga mati di pengaturan bawaan.",
+          "ja": "選んだバニラ鉱石系統は新しいチャンクに出現しなくなり、鉱石は鉱床でのみ見つかります。鉱床が必要。初期設定でもオフ。",
+          "ko": "선택한 바닐라 광석 계열이 새 청크에 더 이상 나타나지 않아 광석은 광상에서만 찾을 수 있습니다. 광상이 필요합니다. 기본 설정에서도 꺼져 있습니다.",
+          "tr": "Seçilen vanilla cevher aileleri artık yeni chunk'larda görünmez, bu yüzden cevher yalnızca yataklarda bulunur. Cevher yataklarını gerektirir. Gelen ayarlarda da kapalı.",
+          "vi": "Các họ quặng vanilla đã chọn không còn xuất hiện trong chunk mới, nên quặng chỉ có trong các mỏ. Cần các mỏ quặng. Mặc định cũng tắt.",
+          "el": "Οι επιλεγμένες οικογένειες vanilla μεταλλευμάτων δεν εμφανίζονται πια σε νέα chunks, οπότε μετάλλευμα βρίσκεται μόνο στα κοιτάσματα. Χρειάζεται τα κοιτάσματα μεταλλευμάτων. Ανενεργό και στις προεπιλογές."
         },
         "switches": [
           "replace_natural.coal",
@@ -406,7 +598,15 @@
           "it": "Scavo a vena",
           "pt_br": "Mineração de veio",
           "ru": "Добыча жилы целиком",
-          "zh_cn": "连锁挖矿"
+          "zh_cn": "连锁挖矿",
+          "nl": "Aderdelven",
+          "pl": "Górnictwo żył",
+          "id": "Penambangan urat",
+          "ja": "鉱脈採掘",
+          "ko": "광맥 채굴",
+          "tr": "Damar madenciliği",
+          "vi": "Khai thác mạch",
+          "el": "Εξόρυξη φλεβών"
         },
         "description": {
           "en": "Breaking one ore block (while sneaking) mines the connected ore of the vein at once.",
@@ -416,7 +616,15 @@
           "it": "Rompere un blocco di minerale (da accovacciati) scava in un colpo il minerale collegato della vena.",
           "pt_br": "Quebrar um bloco de minério (agachado) minera de uma vez o minério conectado do veio.",
           "ru": "Разрушение одного блока руды (крадучись) сразу добывает всю связанную руду жилы.",
-          "zh_cn": "（潜行时）挖掉一个矿石方块会一次性挖掉整条相连的矿脉。"
+          "zh_cn": "（潜行时）挖掉一个矿石方块会一次性挖掉整条相连的矿脉。",
+          "nl": "Eén ertsblok breken (tijdens sluipen) delft in één keer het verbonden erts van de ader.",
+          "pl": "Złamanie jednego bloku rudy (podczas kucania) wydobywa od razu połączoną rudę żyły.",
+          "id": "Menghancurkan satu blok bijih (sambil jongkok) langsung menambang bijih terhubung dari urat.",
+          "ja": "鉱石ブロックを1つ壊す（スニーク中）と、つながった鉱石を一度に採掘します。",
+          "ko": "광석 블록 하나를 부수면(웅크린 채) 광맥에 연결된 광석을 한꺼번에 채굴합니다.",
+          "tr": "Bir cevher bloğunu kırmak (eğilirken) damarın bağlantılı cevherini bir kerede kazar.",
+          "vi": "Phá một khối quặng (khi ngồi xổm) sẽ đào luôn quặng liền kề của mạch.",
+          "el": "Το σπάσιμο ενός μπλοκ μεταλλεύματος (σκύβοντας) εξορύσσει αμέσως το συνδεδεμένο μετάλλευμα της φλέβας."
         },
         "recommended": true,
         "switches": [
@@ -433,7 +641,15 @@
           "it": "Bacchetta da prospezione",
           "pt_br": "Vara de prospecção",
           "ru": "Лоза рудоискателя",
-          "zh_cn": "探矿杖"
+          "zh_cn": "探矿杖",
+          "nl": "Prospectiestaf",
+          "pl": "Różdżka poszukiwacza",
+          "id": "Tongkat prospeksi",
+          "ja": "探鉱ロッド",
+          "ko": "탐사 막대",
+          "tr": "Arama çubuğu",
+          "vi": "Gậy thăm dò",
+          "el": "Ράβδος έρευνας"
         },
         "description": {
           "en": "Sneak and right-click with the rod item to find nearby ore.",
@@ -443,7 +659,15 @@
           "it": "Accovacciati e clic destro con la bacchetta per trovare minerale vicino.",
           "pt_br": "Agache e clique com o botão direito com a vara para achar minério por perto.",
           "ru": "Присядьте и нажмите ПКМ лозой, чтобы найти руду поблизости.",
-          "zh_cn": "潜行并用探矿杖右键即可找到附近的矿石。"
+          "zh_cn": "潜行并用探矿杖右键即可找到附近的矿石。",
+          "nl": "Sluip en klik met rechts met het stafitem om erts in de buurt te vinden.",
+          "pl": "Kucnij i kliknij prawym przyciskiem przedmiotem różdżki, aby znaleźć pobliską rudę.",
+          "id": "Jongkok dan klik kanan dengan item tongkat untuk menemukan bijih di dekat.",
+          "ja": "ロッドのアイテムでスニーク+右クリックすると近くの鉱石を探せます。",
+          "ko": "막대 아이템으로 웅크리고 우클릭하면 근처 광석을 찾습니다.",
+          "tr": "Yakındaki cevheri bulmak için çubuk eşyasıyla eğil ve sağ tıkla.",
+          "vi": "Ngồi xổm và nhấp chuột phải bằng vật phẩm gậy để tìm quặng gần đó.",
+          "el": "Σκύψε και κάνε δεξί κλικ με το αντικείμενο της ράβδου για να βρεις κοντινό μετάλλευμα."
         },
         "recommended": true,
         "switches": [
@@ -460,7 +684,15 @@
           "it": "Rivendicazione delle vene",
           "pt_br": "Reivindicação de veios",
           "ru": "Заявки на жилы",
-          "zh_cn": "矿脉占领"
+          "zh_cn": "矿脉占领",
+          "nl": "Aderclaims",
+          "pl": "Zajęcia żył",
+          "id": "Klaim urat",
+          "ja": "鉱脈の確保",
+          "ko": "광맥 점유",
+          "tr": "Damar sahiplenmeleri",
+          "vi": "Chiếm mạch",
+          "el": "Διεκδικήσεις φλεβών"
         },
         "description": {
           "en": "Players can claim a vein for a few minutes; others cannot mine it until the claim ends.",
@@ -470,7 +702,15 @@
           "it": "I giocatori possono rivendicare una vena per alcuni minuti; gli altri non possono scavarla finché la rivendicazione non scade.",
           "pt_br": "Jogadores podem reivindicar um veio por alguns minutos; outros não podem minerá-lo até a reivindicação acabar.",
           "ru": "Игроки могут занять жилу на несколько минут; другие не могут её добывать, пока заявка не истечёт.",
-          "zh_cn": "玩家可以占领一条矿脉几分钟；占领结束前其他人无法开采。"
+          "zh_cn": "玩家可以占领一条矿脉几分钟；占领结束前其他人无法开采。",
+          "nl": "Spelers kunnen een ader enkele minuten claimen; anderen kunnen hem pas delven als de claim afloopt.",
+          "pl": "Gracze mogą zająć żyłę na kilka minut; inni nie mogą jej wydobywać do końca zajęcia.",
+          "id": "Pemain dapat mengklaim urat selama beberapa menit; yang lain tidak bisa menambangnya sampai klaim berakhir.",
+          "ja": "プレイヤーは数分間鉱脈を確保でき、期限が切れるまで他の人は採掘できません。",
+          "ko": "플레이어는 몇 분 동안 광맥을 점유할 수 있으며, 점유가 끝날 때까지 다른 사람은 채굴할 수 없습니다.",
+          "tr": "Oyuncular bir damarı birkaç dakika sahiplenebilir; sahiplenme bitene kadar başkaları kazamaz.",
+          "vi": "Người chơi có thể chiếm một mạch trong vài phút; người khác không đào được cho đến khi hết hạn.",
+          "el": "Οι παίκτες μπορούν να διεκδικήσουν μια φλέβα για λίγα λεπτά· οι άλλοι δεν μπορούν να την εξορύξουν μέχρι να λήξει η διεκδίκηση."
         },
         "recommended": true,
         "switches": [
@@ -487,7 +727,15 @@
           "it": "Vene che ricrescono",
           "pt_br": "Veios que regeneram",
           "ru": "Восстанавливающиеся жилы",
-          "zh_cn": "可再生矿脉"
+          "zh_cn": "可再生矿脉",
+          "nl": "Hergroeiende aders",
+          "pl": "Odrastające żyły",
+          "id": "Urat tumbuh ulang",
+          "ja": "再生する鉱脈",
+          "ko": "재생하는 광맥",
+          "tr": "Yeniden büyüyen damarlar",
+          "vi": "Mạch mọc lại",
+          "el": "Φλέβες που αναγεννώνται"
         },
         "description": {
           "en": "Mined deposits slowly grow back. Needs Vystorm Core. Off in the shipped settings too.",
@@ -497,7 +745,15 @@
           "it": "I giacimenti scavati ricrescono lentamente. Richiede Vystorm Core. Spento anche nelle impostazioni fornite.",
           "pt_br": "Depósitos minerados voltam a crescer aos poucos. Precisa do Vystorm Core. Desligado também nas configurações de fábrica.",
           "ru": "Выработанные залежи медленно восстанавливаются. Нужен Vystorm Core. В стандартных настройках тоже выключено.",
-          "zh_cn": "被开采的矿脉会慢慢长回来。需要 Vystorm Core。默认设置中也是关闭的。"
+          "zh_cn": "被开采的矿脉会慢慢长回来。需要 Vystorm Core。默认设置中也是关闭的。",
+          "nl": "Gedolven afzettingen groeien langzaam terug. Vereist Vystorm Core. Ook uit in de meegeleverde instellingen.",
+          "pl": "Wydobyte złoża powoli odrastają. Wymaga Vystorm Core. W dostarczonych ustawieniach też wyłączone.",
+          "id": "Endapan yang ditambang tumbuh kembali perlahan. Butuh Vystorm Core. Juga mati di pengaturan bawaan.",
+          "ja": "採掘した鉱床はゆっくり再生します。Vystorm Coreが必要。初期設定でもオフ。",
+          "ko": "채굴한 광상이 천천히 다시 자랍니다. Vystorm Core가 필요합니다. 기본 설정에서도 꺼져 있습니다.",
+          "tr": "Kazılan yataklar yavaşça yeniden büyür. Vystorm Core gerektirir. Gelen ayarlarda da kapalı.",
+          "vi": "Mỏ đã khai thác từ từ mọc lại. Cần Vystorm Core. Mặc định cũng tắt.",
+          "el": "Τα κοιτάσματα που εξορύχθηκαν μεγαλώνουν σιγά σιγά ξανά. Χρειάζεται Vystorm Core. Ανενεργό και στις προεπιλογές."
         },
         "switches": [
           "regrowth.master",
@@ -516,7 +772,15 @@
           "it": "Solo aiuti allo scavo (generazione vanilla)",
           "pt_br": "Só ajudas de mineração (geração vanilla)",
           "ru": "Только помощь в добыче (ванильная генерация руды)",
-          "zh_cn": "仅挖矿辅助（原版矿石生成）"
+          "zh_cn": "仅挖矿辅助（原版矿石生成）",
+          "nl": "Alleen mijnhulpmiddelen (vanilla ertsgeneratie)",
+          "pl": "Tylko pomoce górnicze (waniliowa generacja rud)",
+          "id": "Hanya bantuan menambang (pembuatan bijih vanilla)",
+          "ja": "採掘補助のみ（バニラ鉱石生成）",
+          "ko": "채굴 보조만 (바닐라 광석 생성)",
+          "tr": "Yalnızca madencilik yardımcıları (vanilla cevher üretimi)",
+          "vi": "Chỉ trợ giúp khai thác (tạo quặng vanilla)",
+          "el": "Μόνο βοηθήματα εξόρυξης (vanilla παραγωγή μεταλλευμάτων)"
         },
         "groups": [
           "vein-mining",
@@ -534,7 +798,15 @@
           "it": "Solo i giacimenti",
           "pt_br": "Só os depósitos de minério",
           "ru": "Только залежи руды",
-          "zh_cn": "仅矿脉生成"
+          "zh_cn": "仅矿脉生成",
+          "nl": "Alleen de ertsafzettingen",
+          "pl": "Tylko złoża rud",
+          "id": "Hanya endapan bijih",
+          "ja": "鉱床のみ",
+          "ko": "광상만",
+          "tr": "Yalnızca cevher yatakları",
+          "vi": "Chỉ các mỏ quặng",
+          "el": "Μόνο τα κοιτάσματα μεταλλευμάτων"
         },
         "groups": [
           "generation"

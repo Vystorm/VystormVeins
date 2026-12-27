@@ -1,0 +1,11 @@
+title: 'Veins'
+pages:
+  - title: 'Tìm quặng'
+    text: |
+      Cầm một mảnh thạch anh tím, ngồi xổm và nhấp chuột phải: gậy thăm dò liệt kê các quặng gần nhất kèm khoảng cách và hướng, đồng thời để lại vệt hạt.
+  - title: 'Khai thác cả mạch'
+    text: |
+      Ngồi xổm và đào một khối quặng bằng cúp phù hợp: cả mạch liền kề sẽ được đào cùng. May mắn, bảo vệ và độ mòn dụng cụ hoạt động như bình thường.
+  - title: 'Bản đồ quặng và nhật ký'
+    text: |
+      /veinmap hiện quặng trong các chunk quanh bạn. /veinjournal ghi lại những loại quặng bạn đã tìm thấy.

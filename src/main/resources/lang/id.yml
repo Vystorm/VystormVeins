@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Jurnal pertambangan: {0} penemuan, {1}/{2} keluarga bijih."
+journal-line: "<yellow>{0}: {1} penemuan • tingkat {2}/{3} • target berikutnya: {4}"
+journal-unlocked: "<yellow>Koleksi terbuka: {0}, {1} penemuan (tingkat {2})."
+journal-collection: "<yellow>Target koleksi terbuka: {0}/{1} keluarga bijih!"
+journal-goals: "<yellow>Target keluarga: 3 / 6 / 10 • terbuka: {0}/3. Target kosmetik; tanpa hadiah item."
+journal-rules: "<yellow>Hanya panen survival pertama yang berhasil di posisi berbeda yang dihitung. Bijih yang dipasang/dipindah piston dan pertumbuhan ulang berulang tidak dihitung."
+journal-complete: "selesai"
+denied: "<red>Kamu tidak punya izin untuk ini."
+status: "<gray>Dunia: {0}; aturan: {1}; chunk baru: {2}; blok dipasang: {3}."
+reloaded: "<green>Konfigurasi diperiksa dan dimuat ulang."
+player-only: "<red>Jalankan perintah ini di dalam game."
+world-disabled: "<red>Dunia ini tidak aktif atau chunk belum dimuat."
+preview: "<gold>Chunk {0}/{1}: hapus {2} bijih, pasang {3} blok. Cadangkan dunia! Jalankan /vveins apply di chunk yang sama dalam 30 detik."
+preview-needed: "<red>Jalankan /vveins preview dulu dan tetap di chunk yang sama."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> blok direncanakan"
+preview-material-more: "<gray>  Ditambah {0} material lain."
+applied: "<green>Selesai: {0} bijih dihapus, {1} blok dipasang."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Pratinjau dibuang. Tidak ada blok yang berubah."
+failed: "<red>Gagal. Detailnya ada di log server."
+reload-failed: "<red>Konfigurasi tidak valid, pengaturan sebelumnya tetap aktif: {0}"
+reload-still-off: "<red>config.yml masih punya kesalahan, urat bijih tetap mati: {0}"
+config-paused: "<red>Vystorm Veins dijeda: config.yml punya kesalahan. Admin bisa memperbaikinya dan menjalankan /vveins reload."
+no-preview: "<gray>Tidak ada pratinjau yang terbuka."
+preview-expired: "<red>Pratinjau kedaluwarsa (30 detik). Jalankan /vveins preview lagi."
+regrowth-warning: "<gold>Hati-hati: 80% urat ini sudah ditambang. Sisakan setidaknya {0} blok bijih agar tumbuh kembali. Tersisa sekarang: {1}."
+status-regrowth: "<gray>Pertumbuhan ulang: aktif – {0} urat dilacak, {1} di antaranya dapat diperbarui ({2} dari maksimal {3} blok asli)."
+status-regrowth-off: "<gray>Pertumbuhan ulang: mati."
+status-prospecting: "<gray>Tongkat prospeksi: aktif (jongkok + klik kanan dengan {0}, radius {1} blok)."
+status-prospecting-off: "<gray>Tongkat prospeksi: mati."
+status-prospecting-hidden: "<gray>Disembunyikan dari tongkat: {0}."
+prospect-header: "<gold>Tongkat bergetar (radius {0} blok):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} blok, {2} – {3} dalam jangkauan"
+prospect-none: "Tongkat tidak mendeteksi apa pun dalam {0} blok."
+prospect-cooldown: "<red>Tongkat butuh {0} dtk untuk tenang."
+directions:
+  N: utara
+  NE: timur laut
+  E: timur
+  SE: tenggara
+  S: selatan
+  SW: barat daya
+  W: barat
+  NW: barat laut
+  up: lebih tinggi
+  down: lebih dalam
+  level: setinggi dirimu
+  above: tepat di atasmu
+  below: tepat di bawahmu
+ore-names:
+  coal: Batu Bara
+  iron: Besi
+  copper: Tembaga
+  gold: Emas
+  redstone: Redstone
+  lapis: Lapis Lazuli
+  diamond: Berlian
+  emerald: Zamrud
+  nether_gold: Emas Nether
+  nether_quartz: Kuarsa Nether
+  ancient_debris: Puing Purba
+veinmine-regrowth: "<gray>Penambangan urat menyisakan {0} blok bijih agar urat ini bisa tumbuh kembali."
+veinmine-tool: "<red>Penambangan urat berhenti setelah {0} blok: beliungmu hampir rusak."
+status-veinmine: "<gray>Penambangan urat: aktif (hingga {0} blok, {1})."
+status-veinmine-off: "<gray>Penambangan urat: mati."
+status-sneak: "jongkok + tambang bijih dengan beliung"
+status-no-sneak: "tambang bijih dengan beliung"
+status-map: "<gray>Peta bijih: aktif (/veinmap dan /vmenu, {0} blok di atas dan bawah pemain)."
+status-map-off: "<gray>Peta bijih: mati."
+status-map-no-core: "<gray>Peta bijih: aktif, tetapi butuh Vystorm Core 0.84.0 atau lebih baru."
+status-claims: "<gray>Klaim tambang: aktif ({0} menit, hingga {1} blok per urat)."
+status-claims-off: "<gray>Klaim tambang: mati."
+status-deep: "<gray>Urat dalam: aktif (blok inti butuh {0} pemain dalam {1} blok, di Y {2} atau lebih rendah)."
+status-deep-off: "<gray>Urat dalam: mati."
+map-off: "<red>Peta bijih dimatikan di server ini."
+map-needs-core: "<red>Peta bijih butuh Vystorm Core di server."
+map-cooldown: "<red>Peta bijih bisa digambar ulang dalam {0} dtk."
+map-menu-title: "Peta bijih"
+map-menu-description: "Bijih apa saja yang ada di chunk sekitarmu"
+map-title: "Peta bijih - utara di atas"
+map-hint: "<gray>Ingin gambaran lebih besar?"
+map-button: "[Peta bijih]"
+map-button-hover: "Tampilkan bijih di chunk sekitarmu"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Kamu di sini – <yellow>{0}: {1}"
+map-empty: "<gray>Tidak ada bijih"
+map-here-empty: "<green>Kamu di sini – <gray>tidak ada bijih"
+map-unloaded: "<dark_gray>Belum dimuat"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Peta bijih"
+map-info-band: "<gray>Menghitung bijih dari Y {0} sampai Y {1}."
+map-info-north: "<gray>Utara di atas, kamu di tengah."
+map-info-click: "<gray>Klik chunk untuk arahnya di chat."
+map-refresh: "<aqua>Pindai lagi"
+map-refresh-hint: "<gray>Memindai ulang dari tempatmu berdiri sekarang (setiap {0} dtk)."
+map-filter: "<yellow>Ditampilkan: {0}"
+map-filter-all: "semua bijih"
+map-filter-hint: "<gray>Klik kiri: bijih berikutnya, klik kanan: sebelumnya."
+map-close: "<red>Tutup"
+map-none: "tidak ada bijih"
+map-chunk: "<gray>Chunk {0}/{1}: sekitar {2} blok {3}. <yellow>{4}"
+map-chunk-here: "<gray>Chunkmu: <yellow>{0}"
+map-chunk-unloaded: "<gray>Chunk itu belum dimuat, jadi tidak dipindai."
+
+# /vveins dan /veinmap melalui Vystorm Core 0.64.0+: deskripsi, bantuan, dan pelengkapan tab per pemain. "aliases" di bawah
+# commands.<command> adalah perintah utama tambahan (seluruh server, admin memilih bahasanya: konfigurasi Core
+# commands.localized-aliases); "name" dan "aliases" sub-perintah diterima di semua bahasa, bahasa Inggris selalu berfungsi.
+veinmine-enabled: "<green>Penambangan urat diaktifkan untukmu. Jongkok dan syarat alat tetap mengikuti pengaturan server."
+veinmine-disabled: "<gray>Penambangan urat dinonaktifkan untukmu. Sekarang kamu menambang blok satuan."
+veinmine-server-off: "<gray>Penambangan urat sedang dimatikan di server ini; preferensimu sudah disimpan."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Tampilkan setiap keluarga dan aturan jurnal
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Baca penemuan tambang pribadi dan target koleksimu"
+  vveins:
+    description: "Urat bijih: status, muat ulang, pratinjau, dan terapkan chunk saat ini"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Dunia, aturan, chunk yang dibuat, pertumbuhan ulang, prospeksi, penambangan urat, dan peta bijih"
+      reload:
+        name: reload
+        aliases: []
+        description: "Periksa dan muat ulang config.yml (file tidak valid mempertahankan pengaturan lama)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Pratinjau pembuatan ulang bijih di chunkmu (berlaku 30 detik)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Buka menu pratinjau chunk"
+      apply:
+        name: apply
+        aliases: []
+        description: "Terapkan pratinjau chunkmu – cadangkan dunia dulu"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Buang pratinjaumu tanpa mengubah blok"
+  veinmap:
+    description: "Peta bijih chunk di sekitarmu"
+    aliases: []
+  veinclaim:
+    description: "Tampilkan atau lepas klaim tambangmu"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Lepas klaimmu"
+  veinmine:
+    description: "Alihkan preferensi penambangan urat (disimpan antar sesi)"
+    aliases: []
+
+safety-stopped: 'Penambangan urat berhenti setelah {0} blok tambahan: {1} di samping bijih di {2}, {3}, {4}. Amankan area sebelum mencoba lagi.'
+safety-lava: 'lava'
+safety-water: 'air'
+safety-falling: 'balok jatuh di atas'
+safety-unloaded: 'chunk tetangga belum dimuat'
+status-safety-on: 'Keamanan tambang: aktif.'
+status-safety-off: 'Keamanan tambang: nonaktif.'
+claim-made: "<green>⛏ Kamu mengklaim urat ini: {0} blok dari {1} selama {2} menit. /veinclaim release melepasnya."
+claim-taken: "<red>Urat ini diklaim oleh {0} selama {1} menit lagi."
+claim-blocked: "<red>⛏ Diklaim oleh {0} – {1} menit lagi."
+claim-disabled: "<gray>Klaim tambang dimatikan di server ini."
+claim-released: "<green>Klaim tambangmu dilepas."
+claim-none: "<gray>Kamu tidak punya klaim tambang saat ini."
+claim-status: "<gold>Klaimmu: {0} blok dari {1}, {2} menit lagi. /veinclaim release melepasnya."
+deep-needs: "<gold>⛏ Inti urat dalam butuh {0} penambang dalam jangkauan – {1} di sini, butuh {2} lagi."
+deep-shared: "<aqua>⛏ Urat dalam: +{0} XP untuk masing-masing dari {1} penambang."
+map-panel-subtitle: "Pilih chunk untuk melihat bijihnya. Daftar berjalan dari utara ke selatan."
+map-panel-direction: "Tampilkan arah di chat"
+map-panel-expired: "Pemindaian ini tidak tersedia lagi. Pindai lagi."
+map-panel-filter: "Filter bijih"
+feature-off: "<red>Fitur ini dimatikan di server ini."
+feature-needs: "<red>Ini butuh “{1}” ({0}), yang dimatikan di server ini."
+switch-names:
+  regrowth-master: Semua pertumbuhan ulang bijih
+  generation: "Urat bijih di chunk baru"
+  replace-coal: "Ganti bijih batu bara vanilla"
+  replace-iron: "Ganti bijih besi vanilla"
+  replace-copper: "Ganti bijih tembaga vanilla"
+  replace-gold: "Ganti bijih emas vanilla"
+  replace-redstone: "Ganti bijih redstone vanilla"
+  replace-lapis: "Ganti bijih lapis vanilla"
+  replace-diamond: "Ganti bijih berlian vanilla"
+  replace-emerald: "Ganti bijih zamrud vanilla"
+  replace-nether-gold: "Ganti bijih emas Nether vanilla"
+  replace-nether-quartz: "Ganti bijih kuarsa Nether vanilla"
+  replace-ancient-debris: "Ganti puing purba vanilla"
+  chunk-preview: "Pratinjau dan terapkan chunk"
+  prospecting: "Tongkat prospeksi"
+  vein-mining: "Penambangan urat"
+  mining-safety: "Keamanan tambang"
+  ore-map: "Peta bijih"
+  claims: "Klaim tambang"
+  deep-veins: "Urat dalam"
+  regrowth: "Urat yang tumbuh kembali"
+  journal: "Jurnal pertambangan"
+  rankings: "Peringkat"
+  tutorial: "Tutorial"
+switches:
+  regrowth-master: Jeda atau lanjutkan pertumbuhan ulang tiap endapan, termasuk penimpaan.
+  generation: "Menempatkan urat bijih di chunk yang baru dibuat"
+  replace-coal: "Hapus bijih batu bara vanilla dari chunk baru"
+  replace-iron: "Hapus bijih besi vanilla dari chunk baru"
+  replace-copper: "Hapus bijih tembaga vanilla dari chunk baru"
+  replace-gold: "Hapus bijih emas vanilla dari chunk baru"
+  replace-redstone: "Hapus bijih redstone vanilla dari chunk baru"
+  replace-lapis: "Hapus bijih lapis vanilla dari chunk baru"
+  replace-diamond: "Hapus bijih berlian vanilla dari chunk baru"
+  replace-emerald: "Hapus bijih zamrud vanilla dari chunk baru"
+  replace-nether-gold: "Hapus bijih emas Nether vanilla dari chunk baru"
+  replace-nether-quartz: "Hapus bijih kuarsa Nether vanilla dari chunk baru"
+  replace-ancient-debris: "Hapus puing purba vanilla dari chunk baru"
+  chunk-preview: "Pratinjau dan terapkan chunk untuk admin"
+  prospecting: "Tongkat prospeksi"
+  vein-mining: "Penambangan urat"
+  mining-safety: "Penambangan urat berhenti sebelum lava, air, dan balok jatuh"
+  ore-map: "Bijih di chunk sekitarmu, sebagai menu"
+  claims: "Klaim tambang pada urat"
+  deep-veins: "Urat dalam yang butuh beberapa penambang"
+  regrowth: "Urat yang ditambang tumbuh kembali setelah beberapa waktu"
+  journal: "Jurnal pertambangan"
+  rankings: "Peringkat veins:mined untuk papan dan placeholder"
+  tutorial: Tutorial di menu utama
+placeholder:
+  journal_total: "Semua penemuan bijih pemain"
+  journal_discovered: "Keluarga bijih yang ditemukan pemain"
+  journal_families: "Semua keluarga bijih di jurnal"
+  journal_collection_tier: "Tingkat koleksi pemain (0 sampai 3)"
+  journal_family: "Penemuan keluarga bijih ini"
+  journal_family_tier: "Tingkat keluarga bijih ini (0 sampai 4)"
+  claim_family: "Keluarga bijih dari klaim tambang pemain, kosong tanpa klaim"
+  claim_blocks_left: "Blok tersisa di klaim tambang pemain"
+  veins_tracked: "Urat tumbuh ulang yang dilacak"
+  veins_renewable: "Urat yang dilacak yang masih bisa tumbuh kembali"
+rankings:
+  mined:
+    label: "Penambang bijih"
+    description: "Blok bijih yang ditambang pemain, sesuai hitungan jurnal pertambangan"
+mine-tab-map: "Peta bijih"
+mine-tab: "Tambangku"
+mine-vein: "Tambang urat"
+mine-vein-text: "Jongkok dan hancurkan bijih dengan beliung untuk menambang seluruh urat."
+mine-vein-on: "<green>Penambangan urat: aktif"
+mine-vein-off: "<gray>Penambangan urat: mati"
+mine-click-switch: "<yellow>Klik untuk mengganti"
+mine-journal: "Jurnal pertambangan"
+mine-journal-row: "{0} ditemukan • tingkat {1}/{2} • berikutnya {3}"
+mine-claim: "Klaim tambang"
+mine-claim-status: "Klaimmu: {0} blok dari {1}, {2} menit lagi."
+mine-release: "Lepas klaim"
+mine-release-confirm: "Lepas klaimmu atas {0} blok dari {1}? Pemain lain lalu bisa menambangnya."
+mine-release-click: "<yellow>Klik untuk melepas (bertanya sekali lagi)"
+mine-release-again: "<red>Klik lagi untuk melepas klaim"
+area-flag:
+  vein-mining: "Penambangan urat"
+  vein-mining-desc: "Penambang hanya bisa menghancurkan satu blok bijih sekaligus di sini."
+  deep-veins: "Urat dalam"
+  deep-veins-desc: "Inti urat dalam di sini bisa ditambang sendirian dan tidak memberi pengalaman bersama."
+  vein-regrowth: "Pertumbuhan ulang urat"
+  vein-regrowth-desc: "Blok bijih yang ditambang tidak tumbuh kembali di sini."
+  mining-claims: "Klaim tambang"
+  mining-claims-desc: "Pemain tidak bisa memesan urat dengan mengklik bijih di sini."
+  prospecting: "Prospeksi"
+  prospecting-desc: "Pemain tidak bisa memakai tongkat prospeksi untuk mencari bijih di sini."
+command-usage: "Penggunaan: {0}"
+claim-confirm: "Lepas {0} blok dari {1} untuk penambang lain? Ulangi /veinclaim release dalam 15 detik."
+claim-changed: "Klaimmu berubah. Periksa lagi."
+map-scanning: "Memindai chunk terdekat…"
+map-scanning-busy: "Pemindaian berlangsung."
+map-refresh-wait: "Pindai lagi ({0} dtk)"
+map-filter-miss: "Tidak ada {0}"
+map-hub: "Hub"
+mine-description: "Lihat preferensi tambang, jurnal, dan klaimmu."
+preview-apply: "Terapkan regenerasi chunk?"
+preview-summary: "Chunk {0}/{1}: hapus {2} bijih dan pasang {3} blok. Cadangkan dunia sebelum menerapkan."
+apply-button: "Terapkan"
+cancel-button: "Batal"
+claim-replace: "Klik bijih ini lagi dalam 15 detik untuk mengganti klaimmu atas {0} {1} blok."
+prospect-incomplete: "Tongkat tidak mendeteksi apa pun dalam {0} blok. Beberapa chunk belum dimuat."
+guard-override: "Untuk satu blok, matikan penambangan urat dengan /veinmine."
+batch-limit: "Batas batch {0} blok tambahan tercapai."
+map-restricted: "Area survei terbatas"
+journal-full: "Buku penemuan lama chunk ini penuh."
+preview-inhabited: "Pemain telah memakai chunk ini. Bangunan lama mungkin tidak bisa dibedakan dari batu alami."
+journal-more: "Semua keluarga dan aturan: /veinjournal full"
+core-contact: "Core butuh {0} penambang dalam {1} blok. Di dekat: {2}."
+feedback-on: "{0} diaktifkan."
+feedback-off: "{0} dinonaktifkan."
+reward-xp: "Urat dalam: +{0} XP"
+seed-warning: "Menghancurkan benih ini akan menghabiskan urat. Sisakan setidaknya {0}."
+staff-confirm: "Ulangi /veinclaimadmin release untuk melepas klaim {0}."
+staff-released: "Klaim {0} dilepas."
+claim-target-none: "Tidak ada klaim aktif di blok yang dibidik."
+reconcile-usage: "Gunakan /veinreconcile dengan nama pemain online selagi peringkat tersedia."
+reconciled: "{0}: peringkat berubah dari {1} ke {2}."
+preset-plan: "{0} perubahan. Terapkan dengan /veinpreset {1} apply."
+guide-rod: "Klik kanan dengan {0} untuk memprospeksi."
+guide-crouch: "Jongkok saat melakukannya."
+guide-mine: "Tambang dengan beliung yang sesuai untuk menghancurkan hingga {0} blok bijih tambahan. /veinmine mengalihkannya."
+scan-origin: "Asal survei: chunk {0}, {1}"
+veinmine-intro: "Penambangan urat bisa menghancurkan hingga {0} blok tambahan dan memakai alatmu untuk tiap blok. Alihkan dengan /veinmine."
+map-panel-band: "Bijih dari Y {0} sampai Y {1}, diurutkan utara ke selatan."
+mine-journal-total: "{0} penemuan, {1}/{2} keluarga bijih"
+mine-journal-goals: "Target keluarga (3, 6, 10): {0}/3 tercapai"

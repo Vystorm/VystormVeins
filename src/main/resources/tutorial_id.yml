@@ -1,0 +1,11 @@
+title: 'Veins'
+pages:
+  - title: 'Temukan bijih'
+    text: |
+      Pegang pecahan ametis, jongkok, dan klik kanan: tongkat prospeksi menampilkan bijih terdekat dengan jarak dan arah serta meninggalkan jejak partikel.
+  - title: 'Tambang seluruh urat'
+    text: |
+      Jongkok dan tambang bijih dengan beliung yang sesuai: seluruh urat yang terhubung ikut terambil. Fortune, perlindungan, dan keausan alat bekerja seperti biasa.
+  - title: 'Peta bijih dan jurnal'
+    text: |
+      /veinmap menampilkan bijih di chunk sekitarmu. /veinjournal mencatat jenis bijih apa saja yang sudah kamu temukan.

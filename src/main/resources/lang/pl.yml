@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Dziennik górniczy: {0} odkryć, {1}/{2} rodzin rud."
+journal-line: "<yellow>{0}: {1} odkryć • poziom {2}/{3} • następny cel: {4}"
+journal-unlocked: "<yellow>Odblokowano kolekcję: {0}, {1} odkryć (poziom {2})."
+journal-collection: "<yellow>Odblokowano cel kolekcji: {0}/{1} rodzin rud!"
+journal-goals: "<yellow>Cele rodzin: 3 / 6 / 10 • odblokowane: {0}/3. Cele kosmetyczne; bez nagród w przedmiotach."
+journal-rules: "<yellow>Liczą się tylko pierwsze udane wydobycia w trybie przetrwania na różnych pozycjach. Postawiona/przesunięta tłokiem ruda i ponowny odrost się nie liczą."
+journal-complete: "ukończono"
+denied: "<red>Nie masz uprawnień do tego."
+status: "<gray>Światy: {0}; reguły: {1}; nowe chunki: {2}; postawione bloki: {3}."
+reloaded: "<green>Konfiguracja sprawdzona i przeładowana."
+player-only: "<red>Uruchom tę komendę w grze."
+world-disabled: "<red>Ten świat nie jest włączony lub chunk nie jest załadowany."
+preview: "<gold>Chunk {0}/{1}: usunąć {2} rud, postawić {3} bloków. Zrób kopię zapasową świata! Uruchom /vveins apply w tym samym chunku w ciągu 30 sekund."
+preview-needed: "<red>Najpierw uruchom /vveins preview i zostań w tym samym chunku."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> zaplanowanych bloków"
+preview-material-more: "<gray>  Plus {0} innych materiałów."
+applied: "<green>Gotowe: usunięto {0} rud, postawiono {1} bloków."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Podgląd odrzucony. Żadne bloki nie zostały zmienione."
+failed: "<red>To się nie udało. Szczegóły są w logu serwera."
+reload-failed: "<red>Konfiguracja nieprawidłowa, poprzednie ustawienia pozostają aktywne: {0}"
+reload-still-off: "<red>config.yml nadal zawiera błąd, żyły rud pozostają wyłączone: {0}"
+config-paused: "<red>Vystorm Veins jest wstrzymany: config.yml zawiera błąd. Admin może go naprawić i uruchomić /vveins reload."
+no-preview: "<gray>Nie ma otwartego podglądu."
+preview-expired: "<red>Podgląd wygasł (30 sekund). Uruchom /vveins preview ponownie."
+regrowth-warning: "<gold>Uwaga: 80% tej żyły jest wydobyte. Zostaw co najmniej {0} blok(ów) rudy, aby odrosła. Teraz zostało: {1}."
+status-regrowth: "<gray>Odrost: włączony – śledzonych żył: {0}, w tym odnawialnych: {1} ({2} z maks. {3} oryginalnych bloków)."
+status-regrowth-off: "<gray>Odrost: wyłączony."
+status-prospecting: "<gray>Różdżka poszukiwacza: włączona (kucnij + PPM z {0}, promień {1} bloków)."
+status-prospecting-off: "<gray>Różdżka poszukiwacza: wyłączona."
+status-prospecting-hidden: "<gray>Ukryte przed różdżką: {0}."
+prospect-header: "<gold>Różdżka drga (promień {0} bloków):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} bloków, {2} – {3} w zasięgu"
+prospect-none: "Różdżka nic nie wykryła w promieniu {0} bloków."
+prospect-cooldown: "<red>Różdżka potrzebuje {0} s, aby się uspokoić."
+directions:
+  N: północ
+  NE: północny wschód
+  E: wschód
+  SE: południowy wschód
+  S: południe
+  SW: południowy zachód
+  W: zachód
+  NW: północny zachód
+  up: wyżej
+  down: niżej
+  level: na twojej wysokości
+  above: tuż nad tobą
+  below: tuż pod tobą
+ore-names:
+  coal: Węgiel
+  iron: Żelazo
+  copper: Miedź
+  gold: Złoto
+  redstone: Czerwony kamień
+  lapis: Lazuryt
+  diamond: Diament
+  emerald: Szmaragd
+  nether_gold: Netherowe złoto
+  nether_quartz: Netherowy kwarc
+  ancient_debris: Pradawne zgliszcza
+veinmine-regrowth: "<gray>Górnictwo żył zostawiło {0} blok(ów) rudy, aby ta żyła mogła odrosnąć."
+veinmine-tool: "<red>Górnictwo żył zatrzymało się po {0} blok(ach): twój kilof jest prawie zepsuty."
+status-veinmine: "<gray>Górnictwo żył: włączone (do {0} bloków, {1})."
+status-veinmine-off: "<gray>Górnictwo żył: wyłączone."
+status-sneak: "kucnij + wykop rudę kilofem"
+status-no-sneak: "wykop rudę kilofem"
+status-map: "<gray>Mapa rud: włączona (/veinmap i /vmenu, {0} bloków nad i pod graczem)."
+status-map-off: "<gray>Mapa rud: wyłączona."
+status-map-no-core: "<gray>Mapa rud: włączona, ale wymaga Vystorm Core 0.84.0 lub nowszego."
+status-claims: "<gray>Zajęcia kopalni: włączone ({0} minut, do {1} bloków na żyłę)."
+status-claims-off: "<gray>Zajęcia kopalni: wyłączone."
+status-deep: "<gray>Głębokie żyły: włączone (bloki rdzenia wymagają {0} graczy w promieniu {1} bloków, na Y {2} lub niżej)."
+status-deep-off: "<gray>Głębokie żyły: wyłączone."
+map-off: "<red>Mapa rud jest wyłączona na tym serwerze."
+map-needs-core: "<red>Mapa rud wymaga Vystorm Core na serwerze."
+map-cooldown: "<red>Mapę rud można przerysować za {0} s."
+map-menu-title: "Mapa rud"
+map-menu-description: "Jakie rudy leżą w chunkach wokół ciebie"
+map-title: "Mapa rud - północ u góry"
+map-hint: "<gray>Chcesz zobaczyć szerszy obraz?"
+map-button: "[Mapa rud]"
+map-button-hover: "Pokaż rudy w chunkach wokół ciebie"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Jesteś tutaj – <yellow>{0}: {1}"
+map-empty: "<gray>Brak rud"
+map-here-empty: "<green>Jesteś tutaj – <gray>brak rud"
+map-unloaded: "<dark_gray>Niezaładowany"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Mapa rud"
+map-info-band: "<gray>Liczy rudy od Y {0} do Y {1}."
+map-info-north: "<gray>Północ u góry, ty jesteś na środku."
+map-info-click: "<gray>Kliknij chunk, aby zobaczyć kierunek na czacie."
+map-refresh: "<aqua>Skanuj ponownie"
+map-refresh-hint: "<gray>Skanuje ponownie od miejsca, w którym stoisz (co {0} s)."
+map-filter: "<yellow>Pokazano: {0}"
+map-filter-all: "wszystkie rudy"
+map-filter-hint: "<gray>LPM: następna ruda, PPM: poprzednia."
+map-close: "<red>Zamknij"
+map-none: "brak rud"
+map-chunk: "<gray>Chunk {0}/{1}: około {2} bloków {3}. <yellow>{4}"
+map-chunk-here: "<gray>Twój chunk: <yellow>{0}"
+map-chunk-unloaded: "<gray>Ten chunk nie jest załadowany, więc nie został przeskanowany."
+
+# /vveins i /veinmap przez Vystorm Core 0.64.0+: opis, pomoc i uzupełnianie tabem dla każdego gracza. "aliases" w
+# commands.<command> to dodatkowe komendy główne (dla całego serwera, admin wybiera języki: konfiguracja Core
+# commands.localized-aliases); "name" i "aliases" podkomendy są akceptowane w każdym języku, angielski zawsze działa.
+veinmine-enabled: "<green>Górnictwo żył włączone dla ciebie. Kucanie i wymagania narzędzia nadal wynikają z ustawień serwera."
+veinmine-disabled: "<gray>Górnictwo żył wyłączone dla ciebie. Teraz kopiesz pojedyncze bloki."
+veinmine-server-off: "<gray>Górnictwo żył jest teraz wyłączone na tym serwerze; twoje ustawienie zostało zapisane."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Pokaż każdą rodzinę i reguły dziennika
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Odczytaj swoje odkrycia górnicze i cele kolekcji"
+  vveins:
+    description: "Żyły rud: status, przeładowanie, podgląd i zastosowanie dla bieżącego chunku"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Światy, reguły, wygenerowane chunki, odrost, poszukiwanie, górnictwo żył i mapa rud"
+      reload:
+        name: reload
+        aliases: []
+        description: "Sprawdź i przeładuj config.yml (nieprawidłowy plik zachowuje stare ustawienia)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Podgląd ponownego generowania rud w twoim chunku (ważny 30 sekund)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Otwórz menu podglądu chunku"
+      apply:
+        name: apply
+        aliases: []
+        description: "Zastosuj podgląd swojego chunku – najpierw zrób kopię zapasową świata"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Odrzuć swój podgląd bez zmiany bloków"
+  veinmap:
+    description: "Mapa rud chunków wokół ciebie"
+    aliases: []
+  veinclaim:
+    description: "Pokaż lub zwolnij swoje zajęcie kopalni"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Zwolnij swoje zajęcie"
+  veinmine:
+    description: "Przełącz preferencję górnictwa żył (zapisywana między sesjami)"
+    aliases: []
+
+safety-stopped: 'Górnictwo żył zatrzymało się po {0} dodatkowych blokach: {1} obok rudy na {2}, {3}, {4}. Zabezpiecz teren, zanim spróbujesz ponownie.'
+safety-lava: 'lawa'
+safety-water: 'woda'
+safety-falling: 'spadający blok powyżej'
+safety-unloaded: 'niezaładowany sąsiedni chunk'
+status-safety-on: 'Bezpieczeństwo kopania: włączone.'
+status-safety-off: 'Bezpieczeństwo kopania: wyłączone.'
+claim-made: "<green>⛏ Zająłeś tę żyłę: {0} blok(ów) z {1} na {2} minut. /veinclaim release ją zwalnia."
+claim-taken: "<red>Ta żyła jest zajęta przez {0} jeszcze przez {1} min."
+claim-blocked: "<red>⛏ Zajęta przez {0} – jeszcze {1} min."
+claim-disabled: "<gray>Zajęcia kopalni są wyłączone na tym serwerze."
+claim-released: "<green>Twoje zajęcie kopalni zostało zwolnione."
+claim-none: "<gray>Nie masz teraz zajęcia kopalni."
+claim-status: "<gold>Twoje zajęcie: {0} blok(ów) z {1}, jeszcze {2} min. /veinclaim release je zwalnia."
+deep-needs: "<gold>⛏ Rdzeń głębokiej żyły potrzebuje {0} górników w zasięgu – tu jest {1}, brakuje {2}."
+deep-shared: "<aqua>⛏ Głęboka żyła: +{0} XP dla każdego z {1} górników."
+map-panel-subtitle: "Wybierz chunk, aby zobaczyć jego rudy. Lista idzie z północy na południe."
+map-panel-direction: "Pokaż kierunek na czacie"
+map-panel-expired: "Ten skan nie jest już dostępny. Skanuj ponownie."
+map-panel-filter: "Filtr rud"
+feature-off: "<red>Ta funkcja jest wyłączona na tym serwerze."
+feature-needs: "<red>To wymaga „{1}” ({0}), co jest wyłączone na tym serwerze."
+switch-names:
+  regrowth-master: Odrost wszystkich rud
+  generation: "Żyły rud w nowych chunkach"
+  replace-coal: "Zastąp waniliowe złoże węgla"
+  replace-iron: "Zastąp waniliowe złoże żelaza"
+  replace-copper: "Zastąp waniliowe złoże miedzi"
+  replace-gold: "Zastąp waniliowe złoże złota"
+  replace-redstone: "Zastąp waniliowe złoże redstone"
+  replace-lapis: "Zastąp waniliowe złoże lazurytu"
+  replace-diamond: "Zastąp waniliowe złoże diamentu"
+  replace-emerald: "Zastąp waniliowe złoże szmaragdu"
+  replace-nether-gold: "Zastąp waniliowe netherowe złoże złota"
+  replace-nether-quartz: "Zastąp waniliowe złoże netherowego kwarcu"
+  replace-ancient-debris: "Zastąp waniliowe pradawne zgliszcza"
+  chunk-preview: "Podgląd chunku i zastosowanie"
+  prospecting: "Różdżka poszukiwacza"
+  vein-mining: "Górnictwo żył"
+  mining-safety: "Bezpieczeństwo kopania"
+  ore-map: "Mapa rud"
+  claims: "Zajęcia kopalni"
+  deep-veins: "Głębokie żyły"
+  regrowth: "Odrastające żyły"
+  journal: "Dziennik górniczy"
+  rankings: "Rankingi"
+  tutorial: "Samouczek"
+switches:
+  regrowth-master: Wstrzymaj lub wznów odrost każdego złoża, łącznie z nadpisaniami.
+  generation: "Umieszcza żyły rud w nowo wygenerowanych chunkach"
+  replace-coal: "Usuń waniliowe złoże węgla z nowych chunków"
+  replace-iron: "Usuń waniliowe złoże żelaza z nowych chunków"
+  replace-copper: "Usuń waniliowe złoże miedzi z nowych chunków"
+  replace-gold: "Usuń waniliowe złoże złota z nowych chunków"
+  replace-redstone: "Usuń waniliowe złoże redstone z nowych chunków"
+  replace-lapis: "Usuń waniliowe złoże lazurytu z nowych chunków"
+  replace-diamond: "Usuń waniliowe złoże diamentu z nowych chunków"
+  replace-emerald: "Usuń waniliowe złoże szmaragdu z nowych chunków"
+  replace-nether-gold: "Usuń waniliowe netherowe złoże złota z nowych chunków"
+  replace-nether-quartz: "Usuń waniliowe złoże netherowego kwarcu z nowych chunków"
+  replace-ancient-debris: "Usuń waniliowe pradawne zgliszcza z nowych chunków"
+  chunk-preview: "Podgląd chunku i zastosowanie dla adminów"
+  prospecting: "Różdżka poszukiwacza"
+  vein-mining: "Górnictwo żył"
+  mining-safety: "Górnictwo żył zatrzymuje się przed lawą, wodą i spadającymi blokami"
+  ore-map: "Rudy w chunkach wokół ciebie, jako menu"
+  claims: "Zajęcia kopalni na żyłach"
+  deep-veins: "Głębokie żyły wymagające kilku górników"
+  regrowth: "Wydobyte żyły odrastają po pewnym czasie"
+  journal: "Dziennik górniczy"
+  rankings: "Ranking veins:mined dla tablic i placeholderów"
+  tutorial: Samouczek w menu głównym
+placeholder:
+  journal_total: "Wszystkie odkrycia rud gracza"
+  journal_discovered: "Rodziny rud odkryte przez gracza"
+  journal_families: "Wszystkie rodziny rud dziennika"
+  journal_collection_tier: "Poziom kolekcji gracza (0 do 3)"
+  journal_family: "Odkrycia tej rodziny rud"
+  journal_family_tier: "Poziom tej rodziny rud (0 do 4)"
+  claim_family: "Rodzina rud zajęcia kopalni gracza, puste bez zajęcia"
+  claim_blocks_left: "Pozostałe bloki w zajęciu kopalni gracza"
+  veins_tracked: "Śledzone odrastające żyły"
+  veins_renewable: "Śledzone żyły, które mogą jeszcze odrosnąć"
+rankings:
+  mined:
+    label: "Górnicy rud"
+    description: "Bloki rudy wydobyte przez gracza, tak jak liczy je dziennik górniczy"
+mine-tab-map: "Mapa rud"
+mine-tab: "Moje górnictwo"
+mine-vein: "Górnictwo żył"
+mine-vein-text: "Kucnij i wykop rudę kilofem, aby wydobyć całą żyłę."
+mine-vein-on: "<green>Górnictwo żył: włączone"
+mine-vein-off: "<gray>Górnictwo żył: wyłączone"
+mine-click-switch: "<yellow>Kliknij, aby przełączyć"
+mine-journal: "Dziennik górniczy"
+mine-journal-row: "{0} znaleziono • poziom {1}/{2} • następny {3}"
+mine-claim: "Zajęcie kopalni"
+mine-claim-status: "Twoje zajęcie: {0} blok(ów) z {1}, jeszcze {2} min."
+mine-release: "Oddaj zajęcie"
+mine-release-confirm: "Zwolnić zajęcie {0} blok(ów) z {1}? Inni gracze będą mogli je wydobyć."
+mine-release-click: "<yellow>Kliknij, aby zwolnić (zapyta jeszcze raz)"
+mine-release-again: "<red>Kliknij ponownie, aby zwolnić zajęcie"
+area-flag:
+  vein-mining: "Górnictwo żył"
+  vein-mining-desc: "Górnicy mogą tu łamać tylko jeden blok rudy naraz."
+  deep-veins: "Głębokie żyły"
+  deep-veins-desc: "Rdzenie głębokich żył można tu wydobywać samotnie i nie dają wspólnego doświadczenia."
+  vein-regrowth: "Odrost żył"
+  vein-regrowth-desc: "Wydobyte bloki rudy nie odrastają tutaj."
+  mining-claims: "Zajęcia kopalni"
+  mining-claims-desc: "Gracze nie mogą tu zarezerwować żyły, klikając rudę."
+  prospecting: "Poszukiwanie"
+  prospecting-desc: "Gracze nie mogą tu używać różdżki poszukiwacza do szukania rudy."
+command-usage: "Użycie: {0}"
+claim-confirm: "Zwolnić {0} bloków z {1} dla innych górników? Powtórz /veinclaim release w ciągu 15 sekund."
+claim-changed: "Twoje zajęcie się zmieniło. Sprawdź je ponownie."
+map-scanning: "Skanowanie pobliskich chunków…"
+map-scanning-busy: "Skanowanie w toku."
+map-refresh-wait: "Skanuj ponownie ({0} s)"
+map-filter-miss: "Brak: {0}"
+map-hub: "Hub"
+mine-description: "Zobacz swoje preferencje górnicze, dziennik i zajęcie."
+preview-apply: "Zastosować regenerację chunku?"
+preview-summary: "Chunk {0}/{1}: usunąć {2} rud i postawić {3} bloków. Zrób kopię zapasową świata przed zastosowaniem."
+apply-button: "Zastosuj"
+cancel-button: "Anuluj"
+claim-replace: "Kliknij tę rudę ponownie w ciągu 15 sekund, aby zastąpić swoje zajęcie {0} {1} bloków."
+prospect-incomplete: "Różdżka nic nie wykryła w promieniu {0} bloków. Niektóre chunki były niezaładowane."
+guard-override: "Dla pojedynczego bloku wyłącz górnictwo żył przez /veinmine."
+batch-limit: "Osiągnięto limit partii {0} dodatkowych bloków."
+map-restricted: "Ograniczony obszar badania"
+journal-full: "Starszy rejestr odkryć tego chunku jest pełny."
+preview-inhabited: "Gracze używali tego chunku. Starsze budowle mogą być nieodróżnialne od naturalnego kamienia."
+journal-more: "Wszystkie rodziny i reguły: /veinjournal full"
+core-contact: "Core wymaga {0} górników w promieniu {1} bloków. W pobliżu: {2}."
+feedback-on: "Włączono {0}."
+feedback-off: "Wyłączono {0}."
+reward-xp: "Głęboka żyła: +{0} XP"
+seed-warning: "Złamanie tego ziarna wyczerpie żyłę. Zostaw co najmniej {0}."
+staff-confirm: "Powtórz /veinclaimadmin release, aby zwolnić zajęcie gracza {0}."
+staff-released: "Zwolniono zajęcie gracza {0}."
+claim-target-none: "Brak aktywnego zajęcia na wskazanym bloku."
+reconcile-usage: "Użyj /veinreconcile z nazwą gracza online, gdy rankingi są dostępne."
+reconciled: "{0}: ranking zmieniony z {1} na {2}."
+preset-plan: "Zmiany: {0}. Zastosuj przez /veinpreset {1} apply."
+guide-rod: "Kliknij PPM z {0}, aby poszukiwać."
+guide-crouch: "Kucnij przy tym."
+guide-mine: "Kop odpowiednim kilofem, aby złamać do {0} dodatkowych bloków rudy. /veinmine to przełącza."
+scan-origin: "Początek badania: chunk {0}, {1}"
+veinmine-intro: "Górnictwo żył może złamać do {0} dodatkowych bloków i zużywa narzędzie na każdy z nich. Przełącz przez /veinmine."
+map-panel-band: "Rudy od Y {0} do Y {1}, od północy na południe."
+mine-journal-total: "{0} odkryć, {1}/{2} rodzin rud"
+mine-journal-goals: "Cele rodzin (3, 6, 10): osiągnięto {0}/3"

@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Madencilik günlüğü: {0} keşif, {1}/{2} cevher ailesi."
+journal-line: "<yellow>{0}: {1} keşif • seviye {2}/{3} • sonraki hedef: {4}"
+journal-unlocked: "<yellow>Koleksiyon açıldı: {0}, {1} keşif (seviye {2})."
+journal-collection: "<yellow>Koleksiyon hedefi açıldı: {0}/{1} cevher ailesi!"
+journal-goals: "<yellow>Aile hedefleri: 3 / 6 / 10 • açılan: {0}/3. Kozmetik hedefler; eşya ödülü yok."
+journal-rules: "<yellow>Yalnızca farklı konumlardaki ilk başarılı hayatta kalma toplamaları sayılır. Yerleştirilen/piston ile taşınan cevher ve tekrarlanan yeniden büyüme sayılmaz."
+journal-complete: "tamam"
+denied: "<red>Bunun için iznin yok."
+status: "<gray>Dünyalar: {0}; kurallar: {1}; yeni chunk'lar: {2}; yerleştirilen bloklar: {3}."
+reloaded: "<green>Yapılandırma kontrol edildi ve yeniden yüklendi."
+player-only: "<red>Bu komutu oyunda çalıştır."
+world-disabled: "<red>Bu dünya etkin değil veya chunk yüklü değil."
+preview: "<gold>Chunk {0}/{1}: {2} cevher kaldırılacak, {3} blok yerleştirilecek. Dünyanın yedeğini al! 30 saniye içinde aynı chunk'ta /vveins apply çalıştır."
+preview-needed: "<red>Önce /vveins preview çalıştır ve aynı chunk'ta kal."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> planlanan blok"
+preview-material-more: "<gray>  Ayrıca {0} başka malzeme."
+applied: "<green>Bitti: {0} cevher kaldırıldı, {1} blok yerleştirildi."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Önizleme atıldı. Hiçbir blok değişmedi."
+failed: "<red>Bu başarısız oldu. Ayrıntılar sunucu günlüğünde."
+reload-failed: "<red>Yapılandırma geçersiz, önceki ayarlar etkin kalıyor: {0}"
+reload-still-off: "<red>config.yml'de hâlâ hata var, cevher damarları kapalı kalıyor: {0}"
+config-paused: "<red>Vystorm Veins duraklatıldı: config.yml'de hata var. Bir yönetici düzeltip /vveins reload çalıştırabilir."
+no-preview: "<gray>Açık bir önizleme yok."
+preview-expired: "<red>Önizleme süresi doldu (30 saniye). /vveins preview komutunu yeniden çalıştır."
+regrowth-warning: "<gold>Dikkat: bu damarın %80'i kazıldı. Yeniden büyüyebilmesi için en az {0} cevher bloğu bırak. Şimdi kalan: {1}."
+status-regrowth: "<gray>Yeniden büyüme: açık – {0} damar izleniyor, {1} tanesi yenilenebilir ({3} orijinal bloğun {2} tanesi)."
+status-regrowth-off: "<gray>Yeniden büyüme: kapalı."
+status-prospecting: "<gray>Arama çubuğu: açık ({0} ile eğil + sağ tık, yarıçap {1} blok)."
+status-prospecting-off: "<gray>Arama çubuğu: kapalı."
+status-prospecting-hidden: "<gray>Çubuktan gizlenen: {0}."
+prospect-header: "<gold>Çubuk titriyor (yarıçap {0} blok):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} blok, {2} – menzilde {3}"
+prospect-none: "Çubuk {0} blok içinde hiçbir şey algılamadı."
+prospect-cooldown: "<red>Çubuğun durulması için {0} sn gerekiyor."
+directions:
+  N: kuzey
+  NE: kuzeydoğu
+  E: doğu
+  SE: güneydoğu
+  S: güney
+  SW: güneybatı
+  W: batı
+  NW: kuzeybatı
+  up: daha yukarıda
+  down: daha aşağıda
+  level: senin yüksekliğinde
+  above: tam üstünde
+  below: tam altında
+ore-names:
+  coal: Kömür
+  iron: Demir
+  copper: Bakır
+  gold: Altın
+  redstone: Kızıltaş
+  lapis: Lapis Lazuli
+  diamond: Elmas
+  emerald: Zümrüt
+  nether_gold: Nether Altını
+  nether_quartz: Nether Kuvarsı
+  ancient_debris: Antik Kalıntı
+veinmine-regrowth: "<gray>Damar madenciliği bu damar yeniden büyüyebilsin diye {0} cevher bloğu bıraktı."
+veinmine-tool: "<red>Damar madenciliği {0} blok sonra durdu: kazman neredeyse kırılıyor."
+status-veinmine: "<gray>Damar madenciliği: açık (en fazla {0} blok, {1})."
+status-veinmine-off: "<gray>Damar madenciliği: kapalı."
+status-sneak: "eğil + kazmayla bir cevher kaz"
+status-no-sneak: "kazmayla bir cevher kaz"
+status-map: "<gray>Cevher haritası: açık (/veinmap ve /vmenu, oyuncunun {0} blok üstü ve altı)."
+status-map-off: "<gray>Cevher haritası: kapalı."
+status-map-no-core: "<gray>Cevher haritası: açık, ama Vystorm Core 0.84.0 veya daha yenisi gerekiyor."
+status-claims: "<gray>Maden sahiplenmeleri: açık ({0} dakika, damar başına en fazla {1} blok)."
+status-claims-off: "<gray>Maden sahiplenmeleri: kapalı."
+status-deep: "<gray>Derin damarlar: açık (çekirdek bloklar {1} blok içinde {0} oyuncu gerektirir, Y {2} veya daha aşağıda)."
+status-deep-off: "<gray>Derin damarlar: kapalı."
+map-off: "<red>Cevher haritası bu sunucuda kapalı."
+map-needs-core: "<red>Cevher haritası sunucuda Vystorm Core gerektirir."
+map-cooldown: "<red>Cevher haritası {0} sn sonra yeniden çizilebilir."
+map-menu-title: "Cevher haritası"
+map-menu-description: "Çevrendeki chunk'larda hangi cevherler var"
+map-title: "Cevher haritası - kuzey yukarıda"
+map-hint: "<gray>Daha geniş bir bakış mı istiyorsun?"
+map-button: "[Cevher haritası]"
+map-button-hover: "Çevrendeki chunk'lardaki cevherleri göster"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Buradasın – <yellow>{0}: {1}"
+map-empty: "<gray>Cevher yok"
+map-here-empty: "<green>Buradasın – <gray>cevher yok"
+map-unloaded: "<dark_gray>Yüklü değil"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Cevher haritası"
+map-info-band: "<gray>Y {0} ile Y {1} arasındaki cevherleri sayar."
+map-info-north: "<gray>Kuzey yukarıda, sen ortadasın."
+map-info-click: "<gray>Sohbette yönü görmek için bir chunk'a tıkla."
+map-refresh: "<aqua>Yeniden tara"
+map-refresh-hint: "<gray>Şu an durduğun yerden yeniden tarar (her {0} sn)."
+map-filter: "<yellow>Gösterilen: {0}"
+map-filter-all: "tüm cevherler"
+map-filter-hint: "<gray>Sol tık: sonraki cevher, sağ tık: önceki."
+map-close: "<red>Kapat"
+map-none: "cevher yok"
+map-chunk: "<gray>Chunk {0}/{1}: yaklaşık {2} blok {3}. <yellow>{4}"
+map-chunk-here: "<gray>Senin chunk'ın: <yellow>{0}"
+map-chunk-unloaded: "<gray>O chunk yüklü değil, bu yüzden taranmadı."
+
+# Vystorm Core 0.64.0+ üzerinden /vveins ve /veinmap: oyuncu başına açıklama, yardım ve sekme tamamlama. commands.<command> altındaki
+# "aliases" ek kök komutlardır (sunucu genelinde, yönetici dilleri seçer: Core yapılandırması
+# commands.localized-aliases); alt komutların "name" ve "aliases" değerleri her dilde kabul edilir, İngilizce her zaman çalışır.
+veinmine-enabled: "<green>Damar madenciliği senin için etkinleştirildi. Eğilme ve alet gereksinimleri yine sunucu ayarlarını izler."
+veinmine-disabled: "<gray>Damar madenciliği senin için devre dışı. Artık tek tek blok kazıyorsun."
+veinmine-server-off: "<gray>Damar madenciliği şu an bu sunucuda kapalı; tercihin kaydedildi."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Her aileyi ve günlük kurallarını göster
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Kişisel madencilik keşiflerini ve koleksiyon hedeflerini oku"
+  vveins:
+    description: "Cevher damarları: durum, yeniden yükleme, önizleme ve mevcut chunk'a uygulama"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Dünyalar, kurallar, üretilen chunk'lar, yeniden büyüme, arama, damar madenciliği ve cevher haritası"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml dosyasını kontrol et ve yeniden yükle (geçersiz dosya eski ayarları korur)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Chunk'ındaki cevherlerin yeniden üretimini önizle (30 saniye geçerli)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Chunk önizleme menüsünü aç"
+      apply:
+        name: apply
+        aliases: []
+        description: "Chunk'ının önizlemesini uygula – önce dünyanın yedeğini al"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Önizlemeni blokları değiştirmeden at"
+  veinmap:
+    description: "Çevrendeki chunk'ların cevher haritası"
+    aliases: []
+  veinclaim:
+    description: "Maden sahiplenmeni göster veya bırak"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Sahiplenmeni bırak"
+  veinmine:
+    description: "Damar madenciliği tercihini değiştir (oturumlar arasında saklanır)"
+    aliases: []
+
+safety-stopped: 'Damar madenciliği {0} ek blok sonra durdu: {2}, {3}, {4} konumundaki cevherin yanında {1}. Yeniden denemeden önce alanı güvenli hale getir.'
+safety-lava: 'lav'
+safety-water: 'su'
+safety-falling: 'üstte düşen blok'
+safety-unloaded: 'yüklü olmayan komşu chunk'
+status-safety-on: 'Madencilik güvenliği: etkin.'
+status-safety-off: 'Madencilik güvenliği: devre dışı.'
+claim-made: "<green>⛏ Bu damarı sahiplendin: {1} bloktan {0} blok, {2} dakika. /veinclaim release bırakır."
+claim-taken: "<red>Bu damar {0} tarafından {1} dakika daha sahiplenildi."
+claim-blocked: "<red>⛏ {0} tarafından sahiplenildi – {1} dakika kaldı."
+claim-disabled: "<gray>Maden sahiplenmeleri bu sunucuda kapalı."
+claim-released: "<green>Maden sahiplenmen bırakıldı."
+claim-none: "<gray>Şu an maden sahiplenmen yok."
+claim-status: "<gold>Sahiplenmen: {1} bloktan {0} blok, {2} dakika kaldı. /veinclaim release bırakır."
+deep-needs: "<gold>⛏ Derin damar çekirdeği menzilde {0} madenci gerektirir – burada {1}, {2} daha gerekli."
+deep-shared: "<aqua>⛏ Derin damar: {1} madencinin her birine +{0} XP."
+map-panel-subtitle: "Cevherlerini görmek için bir chunk seç. Liste kuzeyden güneye gider."
+map-panel-direction: "Yönü sohbette göster"
+map-panel-expired: "Bu tarama artık kullanılamıyor. Yeniden tara."
+map-panel-filter: "Cevher filtresi"
+feature-off: "<red>Bu özellik bu sunucuda kapalı."
+feature-needs: "<red>Bunun için bu sunucuda kapalı olan “{1}” ({0}) gerekiyor."
+switch-names:
+  regrowth-master: Tüm cevher yeniden büyümesi
+  generation: "Yeni chunk'larda cevher damarları"
+  replace-coal: "Vanilla kömür cevherini değiştir"
+  replace-iron: "Vanilla demir cevherini değiştir"
+  replace-copper: "Vanilla bakır cevherini değiştir"
+  replace-gold: "Vanilla altın cevherini değiştir"
+  replace-redstone: "Vanilla Redstone cevherini değiştir"
+  replace-lapis: "Vanilla lapis lazuli cevherini değiştir"
+  replace-diamond: "Vanilla elmas cevherini değiştir"
+  replace-emerald: "Vanilla zümrüt cevherini değiştir"
+  replace-nether-gold: "Vanilla Nether altın cevherini değiştir"
+  replace-nether-quartz: "Vanilla Nether kuvarsı cevherini değiştir"
+  replace-ancient-debris: "Vanilla antik kalıntıyı değiştir"
+  chunk-preview: "Chunk önizleme ve uygulama"
+  prospecting: "Arama çubuğu"
+  vein-mining: "Damar madenciliği"
+  mining-safety: "Madencilik güvenliği"
+  ore-map: "Cevher haritası"
+  claims: "Maden sahiplenmeleri"
+  deep-veins: "Derin damarlar"
+  regrowth: "Yeniden büyüyen damarlar"
+  journal: "Madencilik günlüğü"
+  rankings: "Sıralamalar"
+  tutorial: "Eğitim"
+switches:
+  regrowth-master: Geçersiz kılmalar dahil her yatağın yeniden büyümesini duraklat veya sürdür.
+  generation: "Yeni üretilen chunk'lara cevher damarları yerleştirir"
+  replace-coal: "Yeni chunk'lardan vanilla kömür cevherini kaldır"
+  replace-iron: "Yeni chunk'lardan vanilla demir cevherini kaldır"
+  replace-copper: "Yeni chunk'lardan vanilla bakır cevherini kaldır"
+  replace-gold: "Yeni chunk'lardan vanilla altın cevherini kaldır"
+  replace-redstone: "Yeni chunk'lardan vanilla Redstone cevherini kaldır"
+  replace-lapis: "Yeni chunk'lardan vanilla lapis lazuli cevherini kaldır"
+  replace-diamond: "Yeni chunk'lardan vanilla elmas cevherini kaldır"
+  replace-emerald: "Yeni chunk'lardan vanilla zümrüt cevherini kaldır"
+  replace-nether-gold: "Yeni chunk'lardan vanilla Nether altın cevherini kaldır"
+  replace-nether-quartz: "Yeni chunk'lardan vanilla Nether kuvarsı cevherini kaldır"
+  replace-ancient-debris: "Yeni chunk'lardan vanilla antik kalıntıyı kaldır"
+  chunk-preview: "Yöneticiler için chunk önizleme ve uygulama"
+  prospecting: "Arama çubuğu"
+  vein-mining: "Damar madenciliği"
+  mining-safety: "Damar madenciliği lav, su ve düşen bloklardan önce durur"
+  ore-map: "Çevrendeki chunk'lardaki cevherler, menü olarak"
+  claims: "Damarlarda maden sahiplenmeleri"
+  deep-veins: "Birkaç madenci gerektiren derin damarlar"
+  regrowth: "Kazılan damarlar bir süre sonra yeniden büyür"
+  journal: "Madencilik günlüğü"
+  rankings: "Panolar ve yer tutucular için veins:mined sıralaması"
+  tutorial: Ana menüde eğitim
+placeholder:
+  journal_total: "Oyuncunun tüm cevher keşifleri"
+  journal_discovered: "Oyuncunun keşfettiği cevher aileleri"
+  journal_families: "Günlükteki tüm cevher aileleri"
+  journal_collection_tier: "Oyuncunun koleksiyon seviyesi (0 ile 3)"
+  journal_family: "Bu cevher ailesinin keşifleri"
+  journal_family_tier: "Bu cevher ailesinin seviyesi (0 ile 4)"
+  claim_family: "Oyuncunun maden sahiplenmesinin cevher ailesi, yoksa boş"
+  claim_blocks_left: "Oyuncunun maden sahiplenmesinde kalan bloklar"
+  veins_tracked: "İzlenen yeniden büyüyen damarlar"
+  veins_renewable: "Hâlâ yeniden büyüyebilen izlenen damarlar"
+rankings:
+  mined:
+    label: "Cevher madencileri"
+    description: "Bir oyuncunun kazdığı cevher blokları, madencilik günlüğünün saydığı şekilde"
+mine-tab-map: "Harita"
+mine-tab: "Madenciliğim"
+mine-vein: "Damar kazısı"
+mine-vein-text: "Eğil ve tüm damarı kazmak için kazmayla bir cevheri kır."
+mine-vein-on: "<green>Damar madenciliği: açık"
+mine-vein-off: "<gray>Damar madenciliği: kapalı"
+mine-click-switch: "<yellow>Değiştirmek için tıkla"
+mine-journal: "Madencilik günlüğü"
+mine-journal-row: "{0} bulundu • seviye {1}/{2} • sonraki {3}"
+mine-claim: "Maden sahiplenmesi"
+mine-claim-status: "Sahiplenmen: {1} bloktan {0} blok, {2} dakika kaldı."
+mine-release: "Bırak"
+mine-release-confirm: "{1} bloktan {0} blokluk sahiplenmeni bırakıyor musun? Diğer oyuncular bunları kazabilir."
+mine-release-click: "<yellow>Bırakmak için tıkla (bir kez daha sorar)"
+mine-release-again: "<red>Sahiplenmeyi bırakmak için tekrar tıkla"
+area-flag:
+  vein-mining: "Damar madenciliği"
+  vein-mining-desc: "Madenciler burada aynı anda yalnızca bir cevher bloğu kırabilir."
+  deep-veins: "Derin damarlar"
+  deep-veins-desc: "Buradaki derin damar çekirdekleri tek başına kazılabilir ve ortak deneyim vermez."
+  vein-regrowth: "Damar yeniden büyümesi"
+  vein-regrowth-desc: "Kazılan cevher blokları burada yeniden büyümez."
+  mining-claims: "Maden sahiplenmeleri"
+  mining-claims-desc: "Oyuncular burada cevhere tıklayarak damar ayıramaz."
+  prospecting: "Arama"
+  prospecting-desc: "Oyuncular burada cevher aramak için arama çubuğunu kullanamaz."
+command-usage: "Kullanım: {0}"
+claim-confirm: "{1} bloktan {0} bloğu diğer madenciler için bırakıyor musun? 15 saniye içinde /veinclaim release komutunu tekrarla."
+claim-changed: "Sahiplenmen değişti. Yeniden kontrol et."
+map-scanning: "Yakındaki chunk'lar taranıyor…"
+map-scanning-busy: "Tarama sürüyor."
+map-refresh-wait: "Yeniden tara ({0} sn)"
+map-filter-miss: "{0} yok"
+map-hub: "Merkez"
+mine-description: "Madencilik tercihlerini, günlüğünü ve sahiplenmeni gör."
+preview-apply: "Chunk yeniden üretimi uygulansın mı?"
+preview-summary: "Chunk {0}/{1}: {2} cevher kaldırılacak, {3} blok yerleştirilecek. Uygulamadan önce dünyanın yedeğini al."
+apply-button: "Uygula"
+cancel-button: "İptal"
+claim-replace: "{0} {1} blokluk sahiplenmeni değiştirmek için 15 saniye içinde bu cevhere tekrar tıkla."
+prospect-incomplete: "Çubuk {0} blok içinde hiçbir şey algılamadı. Bazı chunk'lar yüklü değildi."
+guard-override: "Tek bir blok için damar madenciliğini /veinmine ile kapat."
+batch-limit: "{0} ek blokluk toplu sınıra ulaşıldı."
+map-restricted: "Kısıtlı araştırma alanı"
+journal-full: "Bu chunk'ın eski keşif defteri dolu."
+preview-inhabited: "Oyuncular bu chunk'ı kullandı. Eski yapılar doğal taştan ayırt edilemeyebilir."
+journal-more: "Tüm aileler ve kurallar: /veinjournal full"
+core-contact: "Core, {1} blok içinde {0} madenci gerektirir. Yakında: {2}."
+feedback-on: "{0} etkinleştirildi."
+feedback-off: "{0} devre dışı bırakıldı."
+reward-xp: "Derin damar: +{0} XP"
+seed-warning: "Bu tohumu kırmak damarı tüketir. En az {0} bırak."
+staff-confirm: "{0} sahiplenmesini bırakmak için /veinclaimadmin release komutunu tekrarla."
+staff-released: "{0} sahiplenmesi bırakıldı."
+claim-target-none: "Hedeflenen blokta etkin sahiplenme yok."
+reconcile-usage: "Sıralamalar kullanılabilirken çevrimiçi bir oyuncu adıyla /veinreconcile kullan."
+reconciled: "{0}: sıralama {1} değerinden {2} değerine değişti."
+preset-plan: "{0} değişiklik. /veinpreset {1} apply ile uygula."
+guide-rod: "Aramak için {0} ile sağ tıkla."
+guide-crouch: "Bunu yaparken eğil."
+guide-mine: "Uygun bir kazmayla kazarak {0} ek cevher bloğuna kadar kır. /veinmine bunu değiştirir."
+scan-origin: "Araştırma başlangıcı: chunk {0}, {1}"
+veinmine-intro: "Damar madenciliği {0} ek bloğa kadar kırabilir ve her biri için aletini kullanır. /veinmine ile değiştir."
+map-panel-band: "Y {0} ile Y {1} arasındaki cevherler, kuzeyden güneye sıralı."
+mine-journal-total: "{0} keşif, {1}/{2} cevher ailesi"
+mine-journal-goals: "Aile hedefleri (3, 6, 10): {0}/3 ulaşıldı"

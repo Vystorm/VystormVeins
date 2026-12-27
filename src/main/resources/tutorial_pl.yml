@@ -1,0 +1,11 @@
+title: 'Veins'
+pages:
+  - title: 'Znajdź rudy'
+    text: |
+      Weź w rękę kryształ ametystu, kucnij i kliknij prawym przyciskiem: różdżka poszukiwacza wyświetla najbliższe rudy z odległością i kierunkiem oraz zostawia ślad cząsteczek.
+  - title: 'Wydobywaj całe żyły'
+    text: |
+      Kucnij i wykop rudę odpowiednim kilofem: razem z nią wydobywana jest cała połączona żyła. Szczęście, ochrona i zużycie narzędzia działają jak zwykle.
+  - title: 'Mapa rud i dziennik'
+    text: |
+      /veinmap pokazuje rudy w chunkach wokół ciebie. /veinjournal śledzi, jakie rodzaje rud znalazłeś.

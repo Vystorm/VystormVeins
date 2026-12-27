@@ -1,3 +1,8 @@
+## 1.29.0 — 2026-12-27
+
+- New languages: Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek. All texts are translated, 16 languages in total. Players get the language of their Minecraft client automatically or pick one with `/language`. Vystorm Core 0.92.0 has the same languages for its own menus and the language selection.
+- Still runs without Vystorm Core.
+
 ## 1.28.2 — 2026-12-26
 
 - Mining claims are saved a few seconds after they change, not only when the server stops. After a crash or a killed server, claims are no longer lost. The file is written in the background, so the server does not wait for the disk.

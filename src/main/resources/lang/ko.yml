@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>채굴 일지: 발견 {0}개, 광석 계열 {1}/{2}."
+journal-line: "<yellow>{0}: 발견 {1}개 • 단계 {2}/{3} • 다음 목표: {4}"
+journal-unlocked: "<yellow>수집 해금: {0}, 발견 {1}개 (단계 {2})."
+journal-collection: "<yellow>수집 목표 해금: 광석 계열 {0}/{1}!"
+journal-goals: "<yellow>계열 목표: 3 / 6 / 10 • 해금: {0}/3. 장식용 목표이며 아이템 보상은 없습니다."
+journal-rules: "<yellow>서바이벌에서 서로 다른 위치의 첫 성공 채굴만 집계됩니다. 설치/피스톤으로 옮긴 광석과 반복 재생은 제외됩니다."
+journal-complete: "완료"
+denied: "<red>이 작업을 할 권한이 없습니다."
+status: "<gray>월드: {0}, 규칙: {1}, 새 청크: {2}, 설치한 블록: {3}."
+reloaded: "<green>설정을 확인하고 다시 불러왔습니다."
+player-only: "<red>게임 안에서 이 명령어를 실행하세요."
+world-disabled: "<red>이 월드는 활성화되지 않았거나 청크가 로드되지 않았습니다."
+preview: "<gold>청크 {0}/{1}: 광석 {2}개 제거, 블록 {3}개 설치. 월드를 백업하세요! 30초 안에 같은 청크에서 /vveins apply를 실행하세요."
+preview-needed: "<red>먼저 /vveins preview를 실행하고 같은 청크에 머무르세요."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow>개 블록 예정"
+preview-material-more: "<gray>  그 외 재료 {0}종."
+applied: "<green>완료: 광석 {0}개 제거, 블록 {1}개 설치."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>미리보기를 폐기했습니다. 변경된 블록이 없습니다."
+failed: "<red>실패했습니다. 자세한 내용은 서버 로그를 확인하세요."
+reload-failed: "<red>설정이 잘못되어 이전 설정을 유지합니다: {0}"
+reload-still-off: "<red>config.yml에 아직 오류가 있어 광맥이 꺼진 상태입니다: {0}"
+config-paused: "<red>Vystorm Veins가 일시 중지되었습니다: config.yml에 오류가 있습니다. 관리자가 수정 후 /vveins reload를 실행하세요."
+no-preview: "<gray>열려 있는 미리보기가 없습니다."
+preview-expired: "<red>미리보기가 만료되었습니다 (30초). /vveins preview를 다시 실행하세요."
+regrowth-warning: "<gold>주의: 이 광맥의 80%가 채굴되었습니다. 다시 자라도록 광석 블록을 최소 {0}개 남기세요. 현재 남은 수: {1}."
+status-regrowth: "<gray>재생: 켜짐 – 추적 중인 광맥 {0}개, 그중 재생 가능 {1}개 (원래 블록 최대 {3}개 중 {2}개)."
+status-regrowth-off: "<gray>재생: 꺼짐."
+status-prospecting: "<gray>탐사 막대: 켜짐 ({0}로 웅크리고 우클릭, 반경 {1}블록)."
+status-prospecting-off: "<gray>탐사 막대: 꺼짐."
+status-prospecting-hidden: "<gray>막대에서 숨김: {0}."
+prospect-header: "<gold>막대가 떨립니다 (반경 {0}블록):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1}블록, {2} – 범위 내 {3}"
+prospect-none: "막대가 {0}블록 이내에서 아무것도 감지하지 못했습니다."
+prospect-cooldown: "<red>막대가 안정되려면 {0}초가 필요합니다."
+directions:
+  N: 북쪽
+  NE: 북동쪽
+  E: 동쪽
+  SE: 남동쪽
+  S: 남쪽
+  SW: 남서쪽
+  W: 서쪽
+  NW: 북서쪽
+  up: 더 위
+  down: 더 아래
+  level: 같은 높이
+  above: 바로 위
+  below: 바로 아래
+ore-names:
+  coal: 석탄
+  iron: 철
+  copper: 구리
+  gold: 금
+  redstone: 레드스톤
+  lapis: 청금석
+  diamond: 다이아몬드
+  emerald: 에메랄드
+  nether_gold: 네더 금
+  nether_quartz: 네더 석영
+  ancient_debris: 고대 잔해
+veinmine-regrowth: "<gray>광맥 채굴이 이 광맥이 다시 자라도록 광석 블록 {0}개를 남겼습니다."
+veinmine-tool: "<red>광맥 채굴이 {0}블록 후 중단되었습니다: 곡괭이가 거의 부서졌습니다."
+status-veinmine: "<gray>광맥 채굴: 켜짐 (최대 {0}블록, {1})."
+status-veinmine-off: "<gray>광맥 채굴: 꺼짐."
+status-sneak: "웅크리고 곡괭이로 광석 채굴"
+status-no-sneak: "곡괭이로 광석 채굴"
+status-map: "<gray>광석 지도: 켜짐 (/veinmap, /vmenu, 플레이어 위아래 {0}블록)."
+status-map-off: "<gray>광석 지도: 꺼짐."
+status-map-no-core: "<gray>광석 지도: 켜짐, 하지만 Vystorm Core 0.84.0 이상이 필요합니다."
+status-claims: "<gray>채굴 점유: 켜짐 ({0}분, 광맥당 최대 {1}블록)."
+status-claims-off: "<gray>채굴 점유: 꺼짐."
+status-deep: "<gray>심층 광맥: 켜짐 (핵심 블록은 {1}블록 이내 플레이어 {0}명 필요, Y {2} 이하)."
+status-deep-off: "<gray>심층 광맥: 꺼짐."
+map-off: "<red>이 서버에서는 광석 지도가 꺼져 있습니다."
+map-needs-core: "<red>광석 지도에는 서버의 Vystorm Core가 필요합니다."
+map-cooldown: "<red>광석 지도는 {0}초 후에 다시 그릴 수 있습니다."
+map-menu-title: "광석 지도"
+map-menu-description: "주변 청크에 있는 광석"
+map-title: "광석 지도 - 위쪽이 북쪽"
+map-hint: "<gray>더 넓게 보고 싶으신가요?"
+map-button: "[광석 지도]"
+map-button-hover: "주변 청크의 광석 표시"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>현재 위치 – <yellow>{0}: {1}"
+map-empty: "<gray>광석 없음"
+map-here-empty: "<green>현재 위치 – <gray>광석 없음"
+map-unloaded: "<dark_gray>로드 안 됨"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>청크 {0}/{1}"
+map-info: "<gold>광석 지도"
+map-info-band: "<gray>Y {0}부터 Y {1}까지 광석을 셉니다."
+map-info-north: "<gray>위쪽이 북쪽, 당신은 가운데입니다."
+map-info-click: "<gray>청크를 클릭하면 채팅에 방향이 표시됩니다."
+map-refresh: "<aqua>다시 스캔"
+map-refresh-hint: "<gray>지금 서 있는 곳에서 다시 스캔합니다 ({0}초마다)."
+map-filter: "<yellow>표시 중: {0}"
+map-filter-all: "모든 광석"
+map-filter-hint: "<gray>좌클릭: 다음 광석, 우클릭: 이전."
+map-close: "<red>닫기"
+map-none: "광석 없음"
+map-chunk: "<gray>청크 {0}/{1}: {3} 약 {2}블록. <yellow>{4}"
+map-chunk-here: "<gray>내 청크: <yellow>{0}"
+map-chunk-unloaded: "<gray>그 청크는 로드되지 않아 스캔되지 않았습니다."
+
+# Vystorm Core 0.64.0+를 통한 /vveins와 /veinmap: 플레이어별 설명, 도움말, 탭 완성.
+# commands.<command>의 "aliases"는 추가 루트 명령입니다 (서버 전체, 사용할 언어는 관리자가 Core 설정
+# commands.localized-aliases에서 선택). 하위 명령의 "name"과 "aliases"는 모든 언어에서 사용할 수 있고 영어는 항상 작동합니다.
+veinmine-enabled: "<green>광맥 채굴이 당신에게 활성화되었습니다. 웅크리기와 도구 조건은 계속 서버 설정을 따릅니다."
+veinmine-disabled: "<gray>광맥 채굴이 당신에게 비활성화되었습니다. 이제 블록을 하나씩 채굴합니다."
+veinmine-server-off: "<gray>광맥 채굴은 현재 이 서버에서 꺼져 있습니다. 설정은 저장되었습니다."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: 모든 계열과 일지 규칙 표시
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "개인 채굴 발견과 수집 목표 보기"
+  vveins:
+    description: "광맥: 상태, 다시 불러오기, 현재 청크 미리보기와 적용"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "월드, 규칙, 생성된 청크, 재생, 탐사, 광맥 채굴, 광석 지도"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml 확인 및 다시 불러오기 (잘못된 파일은 이전 설정 유지)"
+      preview:
+        name: preview
+        aliases: []
+        description: "현재 청크의 광석 재생성 미리보기 (30초 유효)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "청크 미리보기 메뉴 열기"
+      apply:
+        name: apply
+        aliases: []
+        description: "현재 청크의 미리보기 적용 – 먼저 월드를 백업하세요"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "블록을 바꾸지 않고 미리보기 폐기"
+  veinmap:
+    description: "주변 청크의 광석 지도"
+    aliases: []
+  veinclaim:
+    description: "채굴 점유 표시 또는 해제"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "점유 해제"
+  veinmine:
+    description: "광맥 채굴 설정 전환 (세션 간 저장)"
+    aliases: []
+
+safety-stopped: '광맥 채굴이 추가 {0}블록 후 중단되었습니다: {2}, {3}, {4}의 광석 옆 {1}. 안전하게 만든 뒤 다시 시도하세요.'
+safety-lava: '용암'
+safety-water: '물'
+safety-falling: '위에 떨어지는 블록'
+safety-unloaded: '로드되지 않은 인접 청크'
+status-safety-on: '채굴 안전: 활성화.'
+status-safety-off: '채굴 안전: 비활성화.'
+claim-made: "<green>⛏ 이 광맥을 점유했습니다: {1}블록 중 {0}블록, {2}분 동안. /veinclaim release로 해제합니다."
+claim-taken: "<red>이 광맥은 {0}이(가) {1}분 더 점유 중입니다."
+claim-blocked: "<red>⛏ {0}이(가) 점유 중 – {1}분 남음."
+claim-disabled: "<gray>이 서버에서는 채굴 점유가 꺼져 있습니다."
+claim-released: "<green>채굴 점유를 해제했습니다."
+claim-none: "<gray>현재 채굴 점유가 없습니다."
+claim-status: "<gold>내 점유: {1}블록 중 {0}블록, {2}분 남음. /veinclaim release로 해제합니다."
+deep-needs: "<gold>⛏ 심층 광맥 핵심에는 범위 내 광부 {0}명이 필요합니다 – 현재 {1}명, {2}명 더 필요."
+deep-shared: "<aqua>⛏ 심층 광맥: 광부 {1}명 각각에게 +{0} XP."
+map-panel-subtitle: "청크를 선택하면 광석을 볼 수 있습니다. 목록은 북쪽에서 남쪽 순입니다."
+map-panel-direction: "채팅에 방향 표시"
+map-panel-expired: "이 스캔은 더 이상 사용할 수 없습니다. 다시 스캔하세요."
+map-panel-filter: "광석 필터"
+feature-off: "<red>이 서버에서는 이 기능이 꺼져 있습니다."
+feature-needs: "<red>이 기능에는 “{1}”({0})이(가) 필요하지만 이 서버에서는 꺼져 있습니다."
+switch-names:
+  regrowth-master: 모든 광석 재생
+  generation: "새 청크의 광맥"
+  replace-coal: "바닐라 석탄 광석 교체"
+  replace-iron: "바닐라 철 광석 교체"
+  replace-copper: "바닐라 구리 광석 교체"
+  replace-gold: "바닐라 금 광석 교체"
+  replace-redstone: "바닐라 레드스톤 광석 교체"
+  replace-lapis: "바닐라 청금석 광석 교체"
+  replace-diamond: "바닐라 다이아몬드 광석 교체"
+  replace-emerald: "바닐라 에메랄드 광석 교체"
+  replace-nether-gold: "바닐라 네더 금 광석 교체"
+  replace-nether-quartz: "바닐라 네더 석영 광석 교체"
+  replace-ancient-debris: "바닐라 고대 잔해 교체"
+  chunk-preview: "청크 미리보기 및 적용"
+  prospecting: "탐사 막대"
+  vein-mining: "광맥 채굴"
+  mining-safety: "채굴 안전"
+  ore-map: "광석 지도"
+  claims: "채굴 점유"
+  deep-veins: "심층 광맥"
+  regrowth: "재생하는 광맥"
+  journal: "채굴 일지"
+  rankings: "순위"
+  tutorial: "튜토리얼"
+switches:
+  regrowth-master: 덮어쓰기를 포함해 모든 광상의 재생을 일시 중지하거나 재개합니다.
+  generation: "새로 생성된 청크에 광맥을 배치"
+  replace-coal: "새 청크에서 바닐라 석탄 광석 제거"
+  replace-iron: "새 청크에서 바닐라 철 광석 제거"
+  replace-copper: "새 청크에서 바닐라 구리 광석 제거"
+  replace-gold: "새 청크에서 바닐라 금 광석 제거"
+  replace-redstone: "새 청크에서 바닐라 레드스톤 광석 제거"
+  replace-lapis: "새 청크에서 바닐라 청금석 광석 제거"
+  replace-diamond: "새 청크에서 바닐라 다이아몬드 광석 제거"
+  replace-emerald: "새 청크에서 바닐라 에메랄드 광석 제거"
+  replace-nether-gold: "새 청크에서 바닐라 네더 금 광석 제거"
+  replace-nether-quartz: "새 청크에서 바닐라 네더 석영 광석 제거"
+  replace-ancient-debris: "새 청크에서 바닐라 고대 잔해 제거"
+  chunk-preview: "관리자용 청크 미리보기 및 적용"
+  prospecting: "탐사 막대"
+  vein-mining: "광맥 채굴"
+  mining-safety: "광맥 채굴은 용암, 물, 떨어지는 블록 앞에서 멈춤"
+  ore-map: "주변 청크의 광석을 메뉴로 표시"
+  claims: "광맥 채굴 점유"
+  deep-veins: "여러 광부가 필요한 심층 광맥"
+  regrowth: "채굴한 광맥은 시간이 지나면 다시 자람"
+  journal: "채굴 일지"
+  rankings: "게시판과 플레이스홀더용 순위 veins:mined"
+  tutorial: 메인 메뉴의 튜토리얼
+placeholder:
+  journal_total: "플레이어의 모든 광석 발견"
+  journal_discovered: "플레이어가 발견한 광석 계열"
+  journal_families: "일지의 모든 광석 계열"
+  journal_collection_tier: "플레이어의 수집 단계 (0~3)"
+  journal_family: "이 광석 계열의 발견 수"
+  journal_family_tier: "이 광석 계열의 단계 (0~4)"
+  claim_family: "플레이어 채굴 점유의 광석 계열, 없으면 비어 있음"
+  claim_blocks_left: "플레이어 채굴 점유에 남은 블록"
+  veins_tracked: "추적 중인 재생 광맥"
+  veins_renewable: "아직 다시 자랄 수 있는 추적 광맥"
+rankings:
+  mined:
+    label: "광석 광부"
+    description: "채굴 일지가 세는 플레이어가 채굴한 광석 블록"
+mine-tab-map: "광석 지도"
+mine-tab: "내 채굴"
+mine-vein: "광맥 채굴"
+mine-vein-text: "웅크리고 곡괭이로 광석을 부수면 광맥 전체를 채굴합니다."
+mine-vein-on: "<green>광맥 채굴: 켜짐"
+mine-vein-off: "<gray>광맥 채굴: 꺼짐"
+mine-click-switch: "<yellow>클릭하여 전환"
+mine-journal: "채굴 일지"
+mine-journal-row: "발견 {0} • 단계 {1}/{2} • 다음 {3}"
+mine-claim: "채굴 점유"
+mine-claim-status: "내 점유: {1}블록 중 {0}블록, {2}분 남음."
+mine-release: "점유 해제"
+mine-release-confirm: "{1}블록 중 {0}블록의 점유를 해제할까요? 다른 플레이어가 채굴할 수 있게 됩니다."
+mine-release-click: "<yellow>클릭하여 해제 (한 번 더 확인)"
+mine-release-again: "<red>다시 클릭하면 점유를 해제합니다"
+area-flag:
+  vein-mining: "광맥 채굴"
+  vein-mining-desc: "여기서는 광석 블록을 한 번에 하나씩만 부술 수 있습니다."
+  deep-veins: "심층 광맥"
+  deep-veins-desc: "여기서는 심층 광맥 핵심을 혼자 채굴할 수 있으며 공유 경험치는 없습니다."
+  vein-regrowth: "광맥 재생"
+  vein-regrowth-desc: "여기서는 채굴한 광석 블록이 다시 자라지 않습니다."
+  mining-claims: "채굴 점유"
+  mining-claims-desc: "여기서는 광석을 클릭해 광맥을 예약할 수 없습니다."
+  prospecting: "탐사"
+  prospecting-desc: "여기서는 탐사 막대로 광석을 찾을 수 없습니다."
+command-usage: "사용법: {0}"
+claim-confirm: "{1}블록 중 {0}블록을 다른 광부에게 풀어줄까요? 15초 안에 /veinclaim release를 다시 입력하세요."
+claim-changed: "점유가 변경되었습니다. 다시 확인하세요."
+map-scanning: "주변 청크를 스캔 중…"
+map-scanning-busy: "스캔 진행 중입니다."
+map-refresh-wait: "다시 스캔 ({0}초)"
+map-filter-miss: "{0} 없음"
+map-hub: "허브"
+mine-description: "채굴 설정, 일지, 점유를 확인합니다."
+preview-apply: "청크 재생성을 적용할까요?"
+preview-summary: "청크 {0}/{1}: 광석 {2}개 제거, 블록 {3}개 설치. 적용 전에 월드를 백업하세요."
+apply-button: "적용"
+cancel-button: "취소"
+claim-replace: "15초 안에 이 광석을 다시 클릭하면 {0} {1}블록의 점유를 교체합니다."
+prospect-incomplete: "막대가 {0}블록 이내에서 아무것도 감지하지 못했습니다. 일부 청크가 로드되지 않았습니다."
+guard-override: "블록 하나만 부수려면 /veinmine으로 광맥 채굴을 끄세요."
+batch-limit: "추가 {0}블록의 일괄 한도에 도달했습니다."
+map-restricted: "제한된 조사 구역"
+journal-full: "이 청크의 오래된 발견 기록이 가득 찼습니다."
+preview-inhabited: "이 청크는 플레이어가 사용했습니다. 오래된 건축물은 자연 돌과 구분되지 않을 수 있습니다."
+journal-more: "모든 계열과 규칙: /veinjournal full"
+core-contact: "Core는 {1}블록 이내에 광부 {0}명이 필요합니다. 근처: {2}."
+feedback-on: "{0}을(를) 켰습니다."
+feedback-off: "{0}을(를) 껐습니다."
+reward-xp: "심층 광맥: +{0} XP"
+seed-warning: "이 씨앗을 부수면 광맥이 고갈됩니다. 최소 {0}개를 남기세요."
+staff-confirm: "{0}의 점유를 해제하려면 /veinclaimadmin release를 다시 입력하세요."
+staff-released: "{0}의 점유를 해제했습니다."
+claim-target-none: "조준한 블록에 활성 점유가 없습니다."
+reconcile-usage: "순위를 사용할 수 있는 동안 접속 중인 플레이어 이름으로 /veinreconcile을 사용하세요."
+reconciled: "{0}: 순위가 {1}에서 {2}(으)로 변경되었습니다."
+preset-plan: "변경 {0}건. /veinpreset {1} apply로 적용하세요."
+guide-rod: "{0}(으)로 우클릭하여 탐사하세요."
+guide-crouch: "이때 웅크리세요."
+guide-mine: "적절한 곡괭이로 채굴하면 추가 광석 블록을 최대 {0}개까지 부숩니다. /veinmine으로 전환."
+scan-origin: "조사 시작점: 청크 {0}, {1}"
+veinmine-intro: "광맥 채굴은 추가 블록을 최대 {0}개 부수며 블록마다 도구를 소모합니다. /veinmine으로 전환."
+map-panel-band: "Y {0}부터 Y {1}까지의 광석, 북쪽에서 남쪽 순."
+mine-journal-total: "발견 {0}개, 광석 계열 {1}/{2}"
+mine-journal-goals: "계열 목표 (3, 6, 10): {0}/3 달성"

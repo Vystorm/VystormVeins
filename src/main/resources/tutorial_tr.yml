@@ -1,0 +1,11 @@
+title: 'Veins'
+pages:
+  - title: 'Cevher bul'
+    text: |
+      Bir ametist parçası tut, eğil ve sağ tıkla: arama çubuğu en yakın cevherleri mesafe ve yönle listeler ve parçacık izi bırakır.
+  - title: 'Tüm damarı kaz'
+    text: |
+      Eğil ve uygun bir kazmayla bir cevher kaz: bağlantılı damarın tamamı onunla gelir. Şans, koruma ve alet aşınması her zamanki gibi çalışır.
+  - title: 'Cevher haritası ve günlük'
+    text: |
+      /veinmap çevrendeki chunk'lardaki cevherleri gösterir. /veinjournal hangi cevher türlerini bulduğunu kaydeder.

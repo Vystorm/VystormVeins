@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Nhật ký khai thác: {0} phát hiện, {1}/{2} họ quặng."
+journal-line: "<yellow>{0}: {1} phát hiện • bậc {2}/{3} • mục tiêu tiếp theo: {4}"
+journal-unlocked: "<yellow>Đã mở khóa bộ sưu tập: {0}, {1} phát hiện (bậc {2})."
+journal-collection: "<yellow>Đã mở khóa mục tiêu sưu tập: {0}/{1} họ quặng!"
+journal-goals: "<yellow>Mục tiêu họ quặng: 3 / 6 / 10 • đã mở: {0}/3. Mục tiêu trang trí; không có phần thưởng vật phẩm."
+journal-rules: "<yellow>Chỉ lần khai thác sinh tồn thành công đầu tiên ở các vị trí khác nhau mới được tính. Quặng đã đặt/bị piston di chuyển và lần mọc lại lặp lại không được tính."
+journal-complete: "hoàn tất"
+denied: "<red>Bạn không có quyền làm điều này."
+status: "<gray>Thế giới: {0}; quy tắc: {1}; chunk mới: {2}; khối đã đặt: {3}."
+reloaded: "<green>Đã kiểm tra và tải lại cấu hình."
+player-only: "<red>Hãy chạy lệnh này trong trò chơi."
+world-disabled: "<red>Thế giới này chưa bật hoặc chunk chưa được tải."
+preview: "<gold>Chunk {0}/{1}: xóa {2} quặng, đặt {3} khối. Hãy sao lưu thế giới! Chạy /vveins apply trong cùng chunk trong vòng 30 giây."
+preview-needed: "<red>Hãy chạy /vveins preview trước và ở yên trong cùng chunk."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> khối dự kiến"
+preview-material-more: "<gray>  Cộng thêm {0} vật liệu khác."
+applied: "<green>Xong: đã xóa {0} quặng, đặt {1} khối."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Đã bỏ bản xem trước. Không có khối nào thay đổi."
+failed: "<red>Thất bại. Chi tiết nằm trong nhật ký máy chủ."
+reload-failed: "<red>Cấu hình không hợp lệ, cài đặt trước đó vẫn được giữ: {0}"
+reload-still-off: "<red>config.yml vẫn còn lỗi, các mạch quặng vẫn tắt: {0}"
+config-paused: "<red>Vystorm Veins đang tạm dừng: config.yml có lỗi. Quản trị viên có thể sửa và chạy /vveins reload."
+no-preview: "<gray>Không có bản xem trước nào đang mở."
+preview-expired: "<red>Bản xem trước đã hết hạn (30 giây). Hãy chạy lại /vveins preview."
+regrowth-warning: "<gold>Cẩn thận: 80% mạch quặng này đã bị khai thác. Hãy chừa ít nhất {0} khối quặng để nó mọc lại. Hiện còn: {1}."
+status-regrowth: "<gray>Mọc lại: bật – theo dõi {0} mạch, {1} trong số đó có thể tái tạo ({2} trên tối đa {3} khối ban đầu)."
+status-regrowth-off: "<gray>Mọc lại: tắt."
+status-prospecting: "<gray>Gậy thăm dò: bật (ngồi xổm + nhấp chuột phải với {0}, bán kính {1} khối)."
+status-prospecting-off: "<gray>Gậy thăm dò: tắt."
+status-prospecting-hidden: "<gray>Ẩn khỏi gậy: {0}."
+prospect-header: "<gold>Gậy rung lên (bán kính {0} khối):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} khối, {2} – {3} trong tầm"
+prospect-none: "Gậy không phát hiện gì trong {0} khối."
+prospect-cooldown: "<red>Gậy cần {0} giây để ổn định."
+directions:
+  N: bắc
+  NE: đông bắc
+  E: đông
+  SE: đông nam
+  S: nam
+  SW: tây nam
+  W: tây
+  NW: tây bắc
+  up: cao hơn
+  down: sâu hơn
+  level: ngang tầm bạn
+  above: ngay phía trên bạn
+  below: ngay phía dưới bạn
+ore-names:
+  coal: Than
+  iron: Sắt
+  copper: Đồng
+  gold: Vàng
+  redstone: Đá đỏ
+  lapis: Ngọc lưu ly
+  diamond: Kim cương
+  emerald: Ngọc lục bảo
+  nether_gold: Vàng Nether
+  nether_quartz: Thạch anh Nether
+  ancient_debris: Mảnh vỡ cổ đại
+veinmine-regrowth: "<gray>Khai thác mạch đã chừa {0} khối quặng để mạch này có thể mọc lại."
+veinmine-tool: "<red>Khai thác mạch dừng sau {0} khối: cúp của bạn sắp hỏng."
+status-veinmine: "<gray>Khai thác mạch: bật (tối đa {0} khối, {1})."
+status-veinmine-off: "<gray>Khai thác mạch: tắt."
+status-sneak: "ngồi xổm + đào quặng bằng cúp"
+status-no-sneak: "đào quặng bằng cúp"
+status-map: "<gray>Bản đồ quặng: bật (/veinmap và /vmenu, {0} khối phía trên và dưới người chơi)."
+status-map-off: "<gray>Bản đồ quặng: tắt."
+status-map-no-core: "<gray>Bản đồ quặng: bật, nhưng cần Vystorm Core 0.84.0 trở lên."
+status-claims: "<gray>Chiếm mạch: bật ({0} phút, tối đa {1} khối mỗi mạch)."
+status-claims-off: "<gray>Chiếm mạch: tắt."
+status-deep: "<gray>Mạch sâu: bật (khối lõi cần {0} người chơi trong {1} khối, ở Y {2} trở xuống)."
+status-deep-off: "<gray>Mạch sâu: tắt."
+map-off: "<red>Bản đồ quặng đã bị tắt trên máy chủ này."
+map-needs-core: "<red>Bản đồ quặng cần Vystorm Core trên máy chủ."
+map-cooldown: "<red>Bản đồ quặng có thể vẽ lại sau {0} giây."
+map-menu-title: "Bản đồ quặng"
+map-menu-description: "Quặng nào nằm trong các chunk quanh bạn"
+map-title: "Bản đồ quặng - phía bắc ở trên"
+map-hint: "<gray>Muốn xem bức tranh lớn hơn?"
+map-button: "[Bản đồ quặng]"
+map-button-hover: "Hiện quặng trong các chunk quanh bạn"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Bạn ở đây – <yellow>{0}: {1}"
+map-empty: "<gray>Không có quặng"
+map-here-empty: "<green>Bạn ở đây – <gray>không có quặng"
+map-unloaded: "<dark_gray>Chưa tải"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Bản đồ quặng"
+map-info-band: "<gray>Đếm quặng từ Y {0} đến Y {1}."
+map-info-north: "<gray>Phía bắc ở trên, bạn ở giữa."
+map-info-click: "<gray>Nhấp vào một chunk để xem hướng trong chat."
+map-refresh: "<aqua>Quét lại"
+map-refresh-hint: "<gray>Quét lại từ chỗ bạn đang đứng (mỗi {0} giây)."
+map-filter: "<yellow>Đang hiện: {0}"
+map-filter-all: "mọi loại quặng"
+map-filter-hint: "<gray>Chuột trái: quặng tiếp, chuột phải: quặng trước."
+map-close: "<red>Đóng"
+map-none: "không có quặng"
+map-chunk: "<gray>Chunk {0}/{1}: khoảng {2} khối {3}. <yellow>{4}"
+map-chunk-here: "<gray>Chunk của bạn: <yellow>{0}"
+map-chunk-unloaded: "<gray>Chunk đó chưa được tải nên chưa được quét."
+
+# /vveins và /veinmap qua Vystorm Core 0.64.0+: mô tả, trợ giúp và gợi ý tab theo từng người chơi. "aliases" dưới
+# commands.<command> là các lệnh gốc bổ sung (toàn máy chủ, quản trị viên chọn ngôn ngữ: cấu hình Core
+# commands.localized-aliases); "name" và "aliases" của lệnh con được chấp nhận ở mọi ngôn ngữ, tiếng Anh luôn dùng được.
+veinmine-enabled: "<green>Khai thác mạch đã bật cho bạn. Việc ngồi xổm và yêu cầu dụng cụ vẫn theo cài đặt máy chủ."
+veinmine-disabled: "<gray>Khai thác mạch đã tắt cho bạn. Giờ bạn đào từng khối riêng lẻ."
+veinmine-server-off: "<gray>Khai thác mạch hiện đang tắt trên máy chủ này; lựa chọn của bạn đã được lưu."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Hiện mọi họ quặng và quy tắc nhật ký
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Xem phát hiện khai thác cá nhân và mục tiêu sưu tập"
+  vveins:
+    description: "Mạch quặng: trạng thái, tải lại, xem trước và áp dụng chunk hiện tại"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Thế giới, quy tắc, chunk đã tạo, mọc lại, thăm dò, khai thác mạch và bản đồ quặng"
+      reload:
+        name: reload
+        aliases: []
+        description: "Kiểm tra và tải lại config.yml (tệp không hợp lệ giữ cài đặt cũ)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Xem trước việc tạo lại quặng của chunk bạn (có hiệu lực 30 giây)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Mở menu xem trước chunk"
+      apply:
+        name: apply
+        aliases: []
+        description: "Áp dụng bản xem trước chunk của bạn – hãy sao lưu thế giới trước"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Bỏ bản xem trước mà không đổi khối nào"
+  veinmap:
+    description: "Bản đồ quặng của các chunk quanh bạn"
+    aliases: []
+  veinclaim:
+    description: "Hiện hoặc nhả quyền chiếm mạch của bạn"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Nhả quyền chiếm của bạn"
+  veinmine:
+    description: "Bật/tắt tùy chọn khai thác mạch (lưu giữa các phiên)"
+    aliases: []
+
+safety-stopped: 'Khai thác mạch dừng sau {0} khối bổ sung: {1} cạnh quặng tại {2}, {3}, {4}. Hãy làm khu vực an toàn rồi thử lại.'
+safety-lava: 'dung nham'
+safety-water: 'nước'
+safety-falling: 'khối đang rơi phía trên'
+safety-unloaded: 'chunk lân cận chưa tải'
+status-safety-on: 'An toàn khai thác: bật.'
+status-safety-off: 'An toàn khai thác: tắt.'
+claim-made: "<green>⛏ Bạn đã chiếm mạch này: {0} khối trên {1} trong {2} phút. /veinclaim release để nhả."
+claim-taken: "<red>Mạch này đang được {0} chiếm thêm {1} phút nữa."
+claim-blocked: "<red>⛏ Được {0} chiếm – còn {1} phút."
+claim-disabled: "<gray>Chiếm mạch đã bị tắt trên máy chủ này."
+claim-released: "<green>Quyền chiếm mạch của bạn đã được nhả."
+claim-none: "<gray>Hiện bạn không chiếm mạch nào."
+claim-status: "<gold>Mạch bạn chiếm: {0} khối trên {1}, còn {2} phút. /veinclaim release để nhả."
+deep-needs: "<gold>⛏ Lõi mạch sâu cần {0} thợ mỏ trong tầm – có {1} ở đây, cần thêm {2}."
+deep-shared: "<aqua>⛏ Mạch sâu: +{0} XP cho mỗi người trong {1} thợ mỏ."
+map-panel-subtitle: "Chọn một chunk để xem quặng của nó. Danh sách chạy từ bắc xuống nam."
+map-panel-direction: "Hiện hướng trong chat"
+map-panel-expired: "Lần quét này không còn khả dụng. Hãy quét lại."
+map-panel-filter: "Bộ lọc quặng"
+feature-off: "<red>Tính năng này đã bị tắt trên máy chủ này."
+feature-needs: "<red>Việc này cần “{1}” ({0}), đang bị tắt trên máy chủ này."
+switch-names:
+  regrowth-master: Mọi sự mọc lại của quặng
+  generation: "Mạch quặng trong chunk mới"
+  replace-coal: "Thay quặng than vanilla"
+  replace-iron: "Thay quặng sắt vanilla"
+  replace-copper: "Thay quặng đồng vanilla"
+  replace-gold: "Thay quặng vàng vanilla"
+  replace-redstone: "Thay quặng Redstone vanilla"
+  replace-lapis: "Thay quặng ngọc lưu ly vanilla"
+  replace-diamond: "Thay quặng kim cương vanilla"
+  replace-emerald: "Thay quặng ngọc lục bảo vanilla"
+  replace-nether-gold: "Thay quặng vàng Nether vanilla"
+  replace-nether-quartz: "Thay quặng thạch anh Nether vanilla"
+  replace-ancient-debris: "Thay mảnh vỡ cổ đại vanilla"
+  chunk-preview: "Xem trước và áp dụng chunk"
+  prospecting: "Gậy thăm dò"
+  vein-mining: "Khai thác mạch"
+  mining-safety: "An toàn khai thác"
+  ore-map: "Bản đồ quặng"
+  claims: "Chiếm mạch"
+  deep-veins: "Mạch sâu"
+  regrowth: "Mạch mọc lại"
+  journal: "Nhật ký khai thác"
+  rankings: "Xếp hạng"
+  tutorial: "Hướng dẫn"
+switches:
+  regrowth-master: Tạm dừng hoặc tiếp tục sự mọc lại của mọi mỏ, kể cả ghi đè.
+  generation: "Đặt các mạch quặng vào chunk mới tạo"
+  replace-coal: "Xóa quặng than vanilla khỏi chunk mới"
+  replace-iron: "Xóa quặng sắt vanilla khỏi chunk mới"
+  replace-copper: "Xóa quặng đồng vanilla khỏi chunk mới"
+  replace-gold: "Xóa quặng vàng vanilla khỏi chunk mới"
+  replace-redstone: "Xóa quặng Redstone vanilla khỏi chunk mới"
+  replace-lapis: "Xóa quặng ngọc lưu ly vanilla khỏi chunk mới"
+  replace-diamond: "Xóa quặng kim cương vanilla khỏi chunk mới"
+  replace-emerald: "Xóa quặng ngọc lục bảo vanilla khỏi chunk mới"
+  replace-nether-gold: "Xóa quặng vàng Nether vanilla khỏi chunk mới"
+  replace-nether-quartz: "Xóa quặng thạch anh Nether vanilla khỏi chunk mới"
+  replace-ancient-debris: "Xóa mảnh vỡ cổ đại vanilla khỏi chunk mới"
+  chunk-preview: "Xem trước và áp dụng chunk cho quản trị viên"
+  prospecting: "Gậy thăm dò"
+  vein-mining: "Khai thác mạch"
+  mining-safety: "Khai thác mạch dừng trước dung nham, nước và khối đang rơi"
+  ore-map: "Quặng trong các chunk quanh bạn, dạng menu"
+  claims: "Chiếm mạch quặng"
+  deep-veins: "Mạch sâu cần nhiều thợ mỏ"
+  regrowth: "Mạch đã khai thác sẽ mọc lại sau một thời gian"
+  journal: "Nhật ký khai thác"
+  rankings: "Xếp hạng veins:mined cho bảng và placeholder"
+  tutorial: Hướng dẫn trong menu chính
+placeholder:
+  journal_total: "Mọi phát hiện quặng của người chơi"
+  journal_discovered: "Các họ quặng người chơi đã phát hiện"
+  journal_families: "Mọi họ quặng trong nhật ký"
+  journal_collection_tier: "Bậc sưu tập của người chơi (0 đến 3)"
+  journal_family: "Số phát hiện của họ quặng này"
+  journal_family_tier: "Bậc của họ quặng này (0 đến 4)"
+  claim_family: "Họ quặng của mạch người chơi đang chiếm, trống nếu không có"
+  claim_blocks_left: "Số khối còn lại trong mạch người chơi đang chiếm"
+  veins_tracked: "Các mạch mọc lại đang được theo dõi"
+  veins_renewable: "Các mạch được theo dõi vẫn có thể mọc lại"
+rankings:
+  mined:
+    label: "Thợ mỏ quặng"
+    description: "Số khối quặng người chơi đã đào, theo cách nhật ký khai thác đếm"
+mine-tab-map: "Bản đồ quặng"
+mine-tab: "Khai thác"
+mine-vein: "Khai thác mạch"
+mine-vein-text: "Ngồi xổm và phá một khối quặng bằng cúp để khai thác cả mạch."
+mine-vein-on: "<green>Khai thác mạch: bật"
+mine-vein-off: "<gray>Khai thác mạch: tắt"
+mine-click-switch: "<yellow>Nhấp để chuyển"
+mine-journal: "Nhật ký khai thác"
+mine-journal-row: "{0} đã tìm • bậc {1}/{2} • tiếp theo {3}"
+mine-claim: "Chiếm mạch"
+mine-claim-status: "Mạch bạn chiếm: {0} khối trên {1}, còn {2} phút."
+mine-release: "Nhả mạch"
+mine-release-confirm: "Nhả quyền chiếm {0} khối trên {1}? Người chơi khác sẽ đào được chúng."
+mine-release-click: "<yellow>Nhấp để nhả (hỏi thêm một lần)"
+mine-release-again: "<red>Nhấp lần nữa để nhả quyền chiếm"
+area-flag:
+  vein-mining: "Khai thác mạch"
+  vein-mining-desc: "Thợ mỏ ở đây chỉ phá được từng khối quặng một."
+  deep-veins: "Mạch sâu"
+  deep-veins-desc: "Lõi mạch sâu ở đây có thể đào một mình và không cho kinh nghiệm chung."
+  vein-regrowth: "Mạch mọc lại"
+  vein-regrowth-desc: "Khối quặng đã đào không mọc lại ở đây."
+  mining-claims: "Chiếm mạch"
+  mining-claims-desc: "Người chơi không thể giữ chỗ một mạch bằng cách nhấp vào quặng ở đây."
+  prospecting: "Thăm dò"
+  prospecting-desc: "Người chơi không thể dùng gậy thăm dò để tìm quặng ở đây."
+command-usage: "Cách dùng: {0}"
+claim-confirm: "Nhả {0} khối trên {1} cho thợ mỏ khác? Lặp lại /veinclaim release trong 15 giây."
+claim-changed: "Quyền chiếm của bạn đã đổi. Hãy kiểm tra lại."
+map-scanning: "Đang quét các chunk lân cận…"
+map-scanning-busy: "Đang quét."
+map-refresh-wait: "Quét lại ({0} giây)"
+map-filter-miss: "Không có {0}"
+map-hub: "Trung tâm"
+mine-description: "Xem tùy chọn khai thác, nhật ký và quyền chiếm của bạn."
+preview-apply: "Áp dụng tạo lại chunk?"
+preview-summary: "Chunk {0}/{1}: xóa {2} quặng và đặt {3} khối. Hãy sao lưu thế giới trước khi áp dụng."
+apply-button: "Áp dụng"
+cancel-button: "Hủy"
+claim-replace: "Nhấp lại vào quặng này trong 15 giây để thay quyền chiếm của bạn trên {0} {1} khối."
+prospect-incomplete: "Gậy không phát hiện gì trong {0} khối. Một số chunk chưa được tải."
+guard-override: "Để phá một khối đơn lẻ, hãy tắt khai thác mạch bằng /veinmine."
+batch-limit: "Đã đạt giới hạn lô {0} khối bổ sung."
+map-restricted: "Khu vực khảo sát bị hạn chế"
+journal-full: "Sổ phát hiện cũ của chunk này đã đầy."
+preview-inhabited: "Người chơi đã dùng chunk này. Công trình cũ có thể không phân biệt được với đá tự nhiên."
+journal-more: "Mọi họ quặng và quy tắc: /veinjournal full"
+core-contact: "Core cần {0} thợ mỏ trong {1} khối. Gần đây: {2}."
+feedback-on: "Đã bật {0}."
+feedback-off: "Đã tắt {0}."
+reward-xp: "Mạch sâu: +{0} XP"
+seed-warning: "Phá hạt này sẽ làm cạn mạch. Hãy chừa ít nhất {0}."
+staff-confirm: "Lặp lại /veinclaimadmin release để nhả quyền chiếm của {0}."
+staff-released: "Đã nhả quyền chiếm của {0}."
+claim-target-none: "Không có quyền chiếm nào ở khối đang nhắm."
+reconcile-usage: "Dùng /veinreconcile với tên người chơi trực tuyến khi bảng xếp hạng khả dụng."
+reconciled: "{0}: xếp hạng đã đổi từ {1} sang {2}."
+preset-plan: "{0} thay đổi. Áp dụng bằng /veinpreset {1} apply."
+guide-rod: "Nhấp chuột phải với {0} để thăm dò."
+guide-crouch: "Hãy ngồi xổm khi làm việc này."
+guide-mine: "Đào bằng cúp phù hợp để phá tối đa {0} khối quặng bổ sung. /veinmine để chuyển."
+scan-origin: "Điểm khảo sát: chunk {0}, {1}"
+veinmine-intro: "Khai thác mạch có thể phá tối đa {0} khối bổ sung và hao dụng cụ cho từng khối. Chuyển bằng /veinmine."
+map-panel-band: "Quặng từ Y {0} đến Y {1}, xếp từ bắc xuống nam."
+mine-journal-total: "{0} phát hiện, {1}/{2} họ quặng"
+mine-journal-goals: "Mục tiêu họ quặng (3, 6, 10): đạt {0}/3"

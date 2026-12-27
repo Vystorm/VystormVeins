@@ -1,0 +1,322 @@
+chat-prefix: "[VystormVeins] "
+journal-header: "<yellow>Mijnlogboek: {0} ontdekkingen, {1}/{2} ertsfamilies."
+journal-line: "<yellow>{0}: {1} ontdekkingen • niveau {2}/{3} • volgend doel: {4}"
+journal-unlocked: "<yellow>Verzameling ontgrendeld: {0}, {1} ontdekkingen (niveau {2})."
+journal-collection: "<yellow>Verzameldoel ontgrendeld: {0}/{1} ertsfamilies!"
+journal-goals: "<yellow>Familiedoelen: 3 / 6 / 10 • ontgrendeld: {0}/3. Cosmetische doelen; geen voorwerpbeloningen."
+journal-rules: "<yellow>Alleen eerste geslaagde oogsten in survival op verschillende posities tellen. Geplaatst/door zuigers verplaatst erts en herhaalde hergroei tellen niet."
+journal-complete: "compleet"
+denied: "<red>Je hebt hier geen toestemming voor."
+status: "<gray>Werelden: {0}; regels: {1}; nieuwe chunks: {2}; geplaatste blokken: {3}."
+reloaded: "<green>Configuratie gecontroleerd en herladen."
+player-only: "<red>Voer dit commando in het spel uit."
+world-disabled: "<red>Deze wereld is niet ingeschakeld of de chunk is niet geladen."
+preview: "<gold>Chunk {0}/{1}: {2} ertsen verwijderen, {3} blokken plaatsen. Maak een back-up van de wereld! Voer /vveins apply binnen 30 seconden in dezelfde chunk uit."
+preview-needed: "<red>Voer eerst /vveins preview uit en blijf in dezelfde chunk."
+preview-material: "<gray>  {0}: <yellow>{1}</yellow> geplande blokken"
+preview-material-more: "<gray>  Plus {0} andere materialen."
+applied: "<green>Klaar: {0} ertsen verwijderd, {1} blokken geplaatst."
+usage: "<gray>/{0} {1}"
+cancelled: "<gray>Voorbeeld verworpen. Geen blokken gewijzigd."
+failed: "<red>Dat is mislukt. Details staan in het serverlogboek."
+reload-failed: "<red>Configuratie ongeldig, de vorige instellingen blijven actief: {0}"
+reload-still-off: "<red>config.yml bevat nog een fout, ertsaders blijven uit: {0}"
+config-paused: "<red>Vystorm Veins is gepauzeerd: config.yml bevat een fout. Een beheerder kan dit herstellen en /vveins reload uitvoeren."
+no-preview: "<gray>Er is geen open voorbeeld."
+preview-expired: "<red>Voorbeeld verlopen (30 seconden). Voer /vveins preview opnieuw uit."
+regrowth-warning: "<gold>Let op: 80% van deze ader is gedolven. Laat minstens {0} ertsblok(ken) staan zodat hij terug kan groeien. Nu over: {1}."
+status-regrowth: "<gray>Hergroei: aan – {0} aders gevolgd, {1} daarvan hernieuwbaar ({2} van maximaal {3} oorspronkelijke blokken)."
+status-regrowth-off: "<gray>Hergroei: uit."
+status-prospecting: "<gray>Prospectiestaf: aan (sluipen + rechtsklik met {0}, straal {1} blokken)."
+status-prospecting-off: "<gray>Prospectiestaf: uit."
+status-prospecting-hidden: "<gray>Verborgen voor de staf: {0}."
+prospect-header: "<gold>De staf trilt (straal {0} blokken):"
+prospect-line: "<gray>  <yellow>{0}</yellow>: {1} blokken, {2} – {3} binnen bereik"
+prospect-none: "De staf heeft binnen {0} blokken niets gedetecteerd."
+prospect-cooldown: "<red>De staf heeft {0} s nodig om tot rust te komen."
+directions:
+  N: noorden
+  NE: noordoosten
+  E: oosten
+  SE: zuidoosten
+  S: zuiden
+  SW: zuidwesten
+  W: westen
+  NW: noordwesten
+  up: hoger
+  down: dieper
+  level: op jouw hoogte
+  above: recht boven je
+  below: recht onder je
+ore-names:
+  coal: Steenkool
+  iron: IJzer
+  copper: Koper
+  gold: Goud
+  redstone: Redstone
+  lapis: Lapis lazuli
+  diamond: Diamant
+  emerald: Smaragd
+  nether_gold: Nethergoud
+  nether_quartz: Netherkwarts
+  ancient_debris: Oeroud puin
+veinmine-regrowth: "<gray>Aderdelven liet {0} ertsblok(ken) staan zodat deze ader kan terug groeien."
+veinmine-tool: "<red>Aderdelven stopte na {0} blok(ken): je pikhouweel is bijna kapot."
+status-veinmine: "<gray>Aderdelven: aan (tot {0} blokken, {1})."
+status-veinmine-off: "<gray>Aderdelven: uit."
+status-sneak: "sluipen + een erts delven met een pikhouweel"
+status-no-sneak: "een erts delven met een pikhouweel"
+status-map: "<gray>Ertskaart: aan (/veinmap en /vmenu, {0} blokken boven en onder de speler)."
+status-map-off: "<gray>Ertskaart: uit."
+status-map-no-core: "<gray>Ertskaart: aan, maar vereist Vystorm Core 0.84.0 of nieuwer."
+status-claims: "<gray>Mijnclaims: aan ({0} minuten, tot {1} blokken per ader)."
+status-claims-off: "<gray>Mijnclaims: uit."
+status-deep: "<gray>Diepe aders: aan (kernblokken vereisen {0} spelers binnen {1} blokken, op Y {2} of lager)."
+status-deep-off: "<gray>Diepe aders: uit."
+map-off: "<red>De ertskaart staat uit op deze server."
+map-needs-core: "<red>De ertskaart vereist Vystorm Core op de server."
+map-cooldown: "<red>De ertskaart kan over {0} s opnieuw worden getekend."
+map-menu-title: "Ertskaart"
+map-menu-description: "Welke ertsen er in de chunks om je heen liggen"
+map-title: "Ertskaart - noord is boven"
+map-hint: "<gray>Wil je het grotere plaatje?"
+map-button: "[Ertskaart]"
+map-button-hover: "Toon de ertsen in de chunks om je heen"
+map-tile: "<yellow>{0}: {1}"
+map-here: "<green>Je bent hier – <yellow>{0}: {1}"
+map-empty: "<gray>Geen ertsen"
+map-here-empty: "<green>Je bent hier – <gray>geen ertsen"
+map-unloaded: "<dark_gray>Niet geladen"
+map-tile-line: "<gray>{0}: <white>{1}"
+map-tile-chunk: "<dark_gray>Chunk {0}/{1}"
+map-info: "<gold>Ertskaart"
+map-info-band: "<gray>Telt ertsen van Y {0} tot Y {1}."
+map-info-north: "<gray>Noord is boven, jij staat in het midden."
+map-info-click: "<gray>Klik op een chunk voor de richting in de chat."
+map-refresh: "<aqua>Opnieuw scannen"
+map-refresh-hint: "<gray>Scant opnieuw vanaf waar je nu staat (elke {0} s)."
+map-filter: "<yellow>Getoond: {0}"
+map-filter-all: "alle ertsen"
+map-filter-hint: "<gray>Linksklik: volgend erts, rechtsklik: vorig."
+map-close: "<red>Sluiten"
+map-none: "geen ertsen"
+map-chunk: "<gray>Chunk {0}/{1}: ongeveer {2} blokken {3}. <yellow>{4}"
+map-chunk-here: "<gray>Jouw chunk: <yellow>{0}"
+map-chunk-unloaded: "<gray>Die chunk is niet geladen en dus niet gescand."
+
+# /vveins en /veinmap via Vystorm Core 0.64.0+: beschrijving, hulp en tab-aanvulling per speler. "aliases" onder
+# commands.<command> zijn extra hoofdcommando's (serverbreed, de beheerder kiest welke talen: Core-config
+# commands.localized-aliases); "name" en "aliases" van een subcommando worden in elke taal geaccepteerd, Engels werkt altijd.
+veinmine-enabled: "<green>Aderdelven is voor jou ingeschakeld. Sluipen en gereedschapsvereisten volgen nog steeds de serverinstellingen."
+veinmine-disabled: "<gray>Aderdelven is voor jou uitgeschakeld. Je delft nu losse blokken."
+veinmine-server-off: "<gray>Aderdelven staat nu uit op deze server; je voorkeur is opgeslagen."
+veinmine-usage: "<gray>/veinmine"
+
+commands:
+  veinjournal:
+    sub:
+      full:
+        aliases: []
+        name: full
+        description: Toon elke familie en de logboekregels
+    aliases: []
+    usage: ""
+    name: veinjournal
+    description: "Lees je persoonlijke mijnontdekkingen en verzameldoelen"
+  vveins:
+    description: "Ertsaders: status, herladen, voorbeeld en toepassen op de huidige chunk"
+    aliases: []
+    sub:
+      status:
+        name: status
+        aliases: []
+        description: "Werelden, regels, gegenereerde chunks, hergroei, prospectie, aderdelven en ertskaart"
+      reload:
+        name: reload
+        aliases: []
+        description: "Controleer en herlaad config.yml (een ongeldig bestand behoudt de oude instellingen)"
+      preview:
+        name: preview
+        aliases: []
+        description: "Toon een voorbeeld van het opnieuw genereren van de ertsen van je chunk (30 seconden geldig)"
+        sub:
+          menu:
+            aliases: []
+            name: "menu"
+            description: "Open het chunkvoorbeeldmenu"
+      apply:
+        name: apply
+        aliases: []
+        description: "Pas het voorbeeld van je chunk toe – maak eerst een back-up van de wereld"
+      cancel:
+        name: cancel
+        aliases: []
+        description: "Verwerp je voorbeeld zonder blokken te wijzigen"
+  veinmap:
+    description: "Ertskaart van de chunks om je heen"
+    aliases: []
+  veinclaim:
+    description: "Toon of geef je mijnclaim vrij"
+    aliases: []
+    sub:
+      release:
+        name: "release"
+        aliases: []
+        description: "Geef je claim vrij"
+  veinmine:
+    description: "Schakel je aderdelfvoorkeur om (bewaard tussen sessies)"
+    aliases: []
+
+safety-stopped: 'Aderdelven stopte na {0} extra blokken: {1} naast erts op {2}, {3}, {4}. Maak het gebied veilig voordat je het opnieuw probeert.'
+safety-lava: 'lava'
+safety-water: 'water'
+safety-falling: 'vallend blok erboven'
+safety-unloaded: 'niet-geladen naburige chunk'
+status-safety-on: 'Mijnveiligheid: ingeschakeld.'
+status-safety-off: 'Mijnveiligheid: uitgeschakeld.'
+claim-made: "<green>⛏ Je hebt deze ader geclaimd: {0} blok(ken) van {1} voor {2} minuten. /veinclaim release geeft hem vrij."
+claim-taken: "<red>Deze ader is geclaimd door {0} voor nog {1} minu(u)t(en)."
+claim-blocked: "<red>⛏ Geclaimd door {0} – nog {1} minu(u)t(en)."
+claim-disabled: "<gray>Mijnclaims staan uit op deze server."
+claim-released: "<green>Je mijnclaim is vrijgegeven."
+claim-none: "<gray>Je hebt nu geen mijnclaim."
+claim-status: "<gold>Je claim: {0} blok(ken) van {1}, nog {2} minu(u)t(en). /veinclaim release geeft hem vrij."
+deep-needs: "<gold>⛏ Een diepe aderkern heeft {0} mijnwerkers in de buurt nodig – {1} hier, nog {2} nodig."
+deep-shared: "<aqua>⛏ Diepe ader: +{0} XP voor elk van {1} mijnwerkers."
+map-panel-subtitle: "Selecteer een chunk om de ertsen te zien. De lijst loopt van noord naar zuid."
+map-panel-direction: "Toon richting in de chat"
+map-panel-expired: "Deze scan is niet meer beschikbaar. Scan opnieuw."
+map-panel-filter: "Ertsfilter"
+feature-off: "<red>Deze functie staat uit op deze server."
+feature-needs: "<red>Dit vereist “{1}” ({0}), dat op deze server is uitgeschakeld."
+switch-names:
+  regrowth-master: Alle ertshergroei
+  generation: "Ertsaders in nieuwe chunks"
+  replace-coal: "Vanilla steenkoolerts vervangen"
+  replace-iron: "Vanilla ijzererts vervangen"
+  replace-copper: "Vanilla kopererts vervangen"
+  replace-gold: "Vanilla gouderts vervangen"
+  replace-redstone: "Vanilla redstone-erts vervangen"
+  replace-lapis: "Vanilla lapis lazuli-erts vervangen"
+  replace-diamond: "Vanilla diamanterts vervangen"
+  replace-emerald: "Vanilla smaragderts vervangen"
+  replace-nether-gold: "Vanilla nethergouderts vervangen"
+  replace-nether-quartz: "Vanilla netherkwartserts vervangen"
+  replace-ancient-debris: "Vanilla oeroud puin vervangen"
+  chunk-preview: "Chunkvoorbeeld en toepassen"
+  prospecting: "Prospectiestaf"
+  vein-mining: "Aderdelven"
+  mining-safety: "Mijnveiligheid"
+  ore-map: "Ertskaart"
+  claims: "Mijnclaims"
+  deep-veins: "Diepe aders"
+  regrowth: "Hergroeiende aders"
+  journal: "Mijnlogboek"
+  rankings: "Ranglijsten"
+  tutorial: "Tutorial"
+switches:
+  regrowth-master: Pauzeer of hervat de hergroei van elke afzetting, inclusief overschrijvingen.
+  generation: "Plaatst ertsaders in nieuw gegenereerde chunks"
+  replace-coal: "Verwijder vanilla steenkoolerts uit nieuwe chunks"
+  replace-iron: "Verwijder vanilla ijzererts uit nieuwe chunks"
+  replace-copper: "Verwijder vanilla kopererts uit nieuwe chunks"
+  replace-gold: "Verwijder vanilla gouderts uit nieuwe chunks"
+  replace-redstone: "Verwijder vanilla redstone-erts uit nieuwe chunks"
+  replace-lapis: "Verwijder vanilla lapis lazuli-erts uit nieuwe chunks"
+  replace-diamond: "Verwijder vanilla diamanterts uit nieuwe chunks"
+  replace-emerald: "Verwijder vanilla smaragderts uit nieuwe chunks"
+  replace-nether-gold: "Verwijder vanilla nethergouderts uit nieuwe chunks"
+  replace-nether-quartz: "Verwijder vanilla netherkwartserts uit nieuwe chunks"
+  replace-ancient-debris: "Verwijder vanilla oeroud puin uit nieuwe chunks"
+  chunk-preview: "Chunkvoorbeeld en toepassen voor beheerders"
+  prospecting: "Prospectiestaf"
+  vein-mining: "Aderdelven"
+  mining-safety: "Aderdelven stopt voor lava, water en vallende blokken"
+  ore-map: "De ertsen in de chunks om je heen, als menu"
+  claims: "Mijnclaims op aders"
+  deep-veins: "Diepe aders waarvoor meerdere mijnwerkers nodig zijn"
+  regrowth: "Gedolven aders groeien na een tijdje terug"
+  journal: "Mijnlogboek"
+  rankings: "Ranglijst veins:mined voor borden en placeholders"
+  tutorial: Tutorial in het hoofdmenu
+placeholder:
+  journal_total: "Alle ertsontdekkingen van de speler"
+  journal_discovered: "Ertsfamilies die de speler heeft ontdekt"
+  journal_families: "Alle ertsfamilies van het logboek"
+  journal_collection_tier: "Verzamelniveau van de speler (0 tot 3)"
+  journal_family: "Ontdekkingen van deze ertsfamilie"
+  journal_family_tier: "Niveau van deze ertsfamilie (0 tot 4)"
+  claim_family: "Ertsfamilie van de mijnclaim van de speler, leeg zonder claim"
+  claim_blocks_left: "Blokken over in de mijnclaim van de speler"
+  veins_tracked: "Gevolgde hergroeiende aders"
+  veins_renewable: "Gevolgde aders die nog kunnen terug groeien"
+rankings:
+  mined:
+    label: "Ertsdelvers"
+    description: "Ertsblokken die een speler heeft gedolven, zoals het mijnlogboek ze telt"
+mine-tab-map: "Ertskaart"
+mine-tab: "Mijn mijnbouw"
+mine-vein: "Aderdelven"
+mine-vein-text: "Sluip en breek een erts met een pikhouweel om de hele ader te delven."
+mine-vein-on: "<green>Aderdelven: aan"
+mine-vein-off: "<gray>Aderdelven: uit"
+mine-click-switch: "<yellow>Klik om te wisselen"
+mine-journal: "Mijnlogboek"
+mine-journal-row: "{0} gevonden • niveau {1}/{2} • volgend {3}"
+mine-claim: "Mijnclaim"
+mine-claim-status: "Je claim: {0} blok(ken) van {1}, nog {2} minu(u)t(en)."
+mine-release: "Claim loslaten"
+mine-release-confirm: "Je claim op {0} blok(ken) van {1} vrijgeven? Andere spelers kunnen ze dan delven."
+mine-release-click: "<yellow>Klik om vrij te geven (vraagt nog één keer)"
+mine-release-again: "<red>Klik nogmaals om de claim vrij te geven"
+area-flag:
+  vein-mining: "Aderdelven"
+  vein-mining-desc: "Mijnwerkers kunnen hier maar één ertsblok tegelijk breken."
+  deep-veins: "Diepe aders"
+  deep-veins-desc: "Diepe aderkernen kunnen hier alleen worden gedolven en geven geen gedeelde ervaring."
+  vein-regrowth: "Aderhergroei"
+  vein-regrowth-desc: "Gedolven ertsblokken groeien hier niet terug."
+  mining-claims: "Mijnclaims"
+  mining-claims-desc: "Spelers kunnen hier geen ader reserveren door op erts te klikken."
+  prospecting: "Prospectie"
+  prospecting-desc: "Spelers kunnen hier de prospectiestaf niet gebruiken om erts te zoeken."
+command-usage: "Gebruik: {0}"
+claim-confirm: "{0} blokken van {1} vrijgeven voor andere mijnwerkers? Herhaal /veinclaim release binnen 15 seconden."
+claim-changed: "Je claim is gewijzigd. Controleer hem opnieuw."
+map-scanning: "Nabije chunks scannen…"
+map-scanning-busy: "Scan bezig."
+map-refresh-wait: "Opnieuw scannen ({0} s)"
+map-filter-miss: "Geen {0}"
+map-hub: "Hub"
+mine-description: "Bekijk je mijnvoorkeuren, logboek en claim."
+preview-apply: "Chunkregeneratie toepassen?"
+preview-summary: "Chunk {0}/{1}: {2} ertsen verwijderen en {3} blokken plaatsen. Maak een back-up van de wereld voordat je toepast."
+apply-button: "Toepassen"
+cancel-button: "Annuleren"
+claim-replace: "Klik binnen 15 seconden nogmaals op dit erts om je claim op {0} {1} blokken te vervangen."
+prospect-incomplete: "De staf heeft binnen {0} blokken niets gedetecteerd. Sommige chunks waren niet geladen."
+guard-override: "Voor één enkel blok zet je aderdelven uit met /veinmine."
+batch-limit: "Batchlimiet van {0} extra blokken bereikt."
+map-restricted: "Beperkt onderzoeksgebied"
+journal-full: "Het oudere ontdekkingslogboek van deze chunk is vol."
+preview-inhabited: "Spelers hebben deze chunk gebruikt. Oudere bouwwerken zijn mogelijk niet van natuurlijke steen te onderscheiden."
+journal-more: "Alle families en regels: /veinjournal full"
+core-contact: "Core heeft {0} mijnwerkers binnen {1} blokken nodig. In de buurt: {2}."
+feedback-on: "{0} ingeschakeld."
+feedback-off: "{0} uitgeschakeld."
+reward-xp: "Diepe ader: +{0} XP"
+seed-warning: "Als je dit zaad breekt, is de ader uitgeput. Laat minstens {0} staan."
+staff-confirm: "Herhaal /veinclaimadmin release om de claim van {0} vrij te geven."
+staff-released: "Claim van {0} vrijgegeven."
+claim-target-none: "Geen actieve claim op het aangewezen blok."
+reconcile-usage: "Gebruik /veinreconcile met de naam van een online speler terwijl ranglijsten beschikbaar zijn."
+reconciled: "{0}: ranglijst gewijzigd van {1} naar {2}."
+preset-plan: "{0} wijzigingen. Toepassen met /veinpreset {1} apply."
+guide-rod: "Rechtsklik met {0} om te prospecteren."
+guide-crouch: "Sluip hierbij."
+guide-mine: "Delf met een geschikt pikhouweel om tot {0} extra ertsblokken te breken. /veinmine schakelt dit om."
+scan-origin: "Onderzoeksoorsprong: chunk {0}, {1}"
+veinmine-intro: "Aderdelven kan tot {0} extra blokken breken en gebruikt je gereedschap voor elk ervan. Schakel het om met /veinmine."
+map-panel-band: "Ertsen van Y {0} tot Y {1}, van noord naar zuid weergegeven."
+mine-journal-total: "{0} ontdekkingen, {1}/{2} ertsfamilies"
+mine-journal-goals: "Familiedoelen (3, 6, 10): {0}/3 bereikt"
